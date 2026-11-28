@@ -5,7 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://drbjwwtxjt4k0" path="res://objects/colliders/primitives/rect_collider.tscn" id="2_wdkuk"]
 [ext_resource type="Material" uid="uid://cnjdmo62lxpvu" path="res://assets/materials/WallpaperChevron/WallpaperChevronYellow.tres" id="3_qtfxj"]
 [ext_resource type="PackedScene" uid="uid://dgwmutwf473uv" path="res://objects/colliders/ceiling_static_body.tscn" id="3_twjph"]
+[ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="5_qtfxj"]
 [ext_resource type="Material" uid="uid://b3ofgrdcrwlk7" path="res://assets/materials/DropCeilingRectangle01/DropCeilingRectangle01.tres" id="7_sfcsh"]
+
+[sub_resource type="Resource" id="Resource_sfcsh"]
+script = ExtResource("5_qtfxj")
+pathInRoom = NodePath(".")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1bj7x"]
 resource_local_to_scene = true
@@ -29,6 +34,7 @@ innerEdgeEastMaterial = ExtResource("2_qtfxj")
 innerEdgeSouthMaterial = ExtResource("2_qtfxj")
 farEdgeNorthMaterial = ExtResource("3_qtfxj")
 farEdgeSouthMaterial = ExtResource("3_qtfxj")
+definition = SubResource("Resource_sfcsh")
 
 [node name="Adjacent" type="Area3D" parent="." unique_id=1101334803]
 

@@ -38,7 +38,6 @@ size = Vector3(0.1, 0.5082153, 0.57642823)
 
 [node name="GreenChairPhysics" unique_id=883044359 instance=ExtResource("1_4ow4n")]
 mass = 10.0
-heldDistance = 1.5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=507284230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4626956, 0.09170556)
