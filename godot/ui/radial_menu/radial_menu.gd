@@ -19,16 +19,16 @@ var buttonCount: int:
 
 # shader getter / setters
 var innerRadius: float:
-    get: return selectorRing.material["shader_parameter/inner_radius"] * diameter
+    get: return selectorRing.material.get_shader_parameter("inner_radius") * diameter
 var cursorEnabled: bool:
-    get: return selectorRing.material["shader_parameter/cursor_enabled"]
-    set(newCursorEnabled): selectorRing.material["shader_parameter/cursor_enabled"] = newCursorEnabled
+    get: return selectorRing.material.get_shader_parameter("cursor_enabled")
+    set(newCursorEnabled): selectorRing.material.set_shader_parameter("cursor_enabled", newCursorEnabled)
 var cursorPos: float:
-    get: return selectorRing.material["shader_parameter/cursor_pos"]
-    set(newCursorPos): selectorRing.material["shader_parameter/cursor_pos"] = newCursorPos
+    get: return selectorRing.material.get_shader_parameter("cursor_pos")
+    set(newCursorPos): selectorRing.material.set_shader_parameter("cursor_pos", newCursorPos)
 var cursorSize: float:
-    get: return selectorRing.material["shader_parameter/cursor_size"]
-    set(newCursorSize): selectorRing.material["shader_parameter/cursor_size"] = newCursorSize
+    get: return selectorRing.material.get_shader_parameter("cursor_size")
+    set(newCursorSize): selectorRing.material.set_shader_parameter("cursor_size", newCursorSize)
 
 ## buttons on the radial menu wheel
 var buttons: Array[BaseButton]
