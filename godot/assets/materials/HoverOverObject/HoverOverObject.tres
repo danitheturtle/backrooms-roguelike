@@ -61,7 +61,7 @@ void fragment() {
 [resource]
 render_priority = 0
 shader = SubResource("Shader_pobgx")
-shader_parameter/outline_color = Color(0.21727288, 0.34821242, 0.4298599, 1)
+shader_parameter/outline_color = Color(0.21568628, 0.34901962, 0.43137255, 1)
 shader_parameter/thickness = 0.010000000475
 shader_parameter/outline_energy = 3.0000001425
 shader_parameter/outline_transparency = 0.6000000285

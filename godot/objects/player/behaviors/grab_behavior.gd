@@ -42,6 +42,8 @@ func start_action() -> void:
     grabbedRef.angular_damp = p.GRABBED_DAMP_FACTOR
     grabArm.spring_length = pb.target.ref.heldDistance
     grabArm.shape.radius = pb.target.ref.heldCollisionRadius
+    if p.currentAction != Player.PlayerAction.HOLD:
+        SignalBus.player_action_switched.emit(Player.PlayerAction.HOLD)
     # causes visual bug as spring arm rapidly shifts if we don't wait a frame
     await p.get_tree().process_frame
     justGrabbed = true

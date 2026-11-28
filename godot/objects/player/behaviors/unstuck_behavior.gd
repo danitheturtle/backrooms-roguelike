@@ -1,6 +1,7 @@
 class_name UnstuckBehavior
 extends PlayerBehavior
 
+const mutuallyExclusiveWith: Array[StringName] = [&"vault", &"climb", &"rope"]
 const cannotTransitionFrom: Array[StringName] = [&"vault", &"climb", &"rope"]
 
 var exceptedBodies: Dictionary[CollisionObject3D, bool]
@@ -8,6 +9,9 @@ var exceptedBodies: Dictionary[CollisionObject3D, bool]
 func reinit() -> void:
     active = false
     exceptedBodies = {}
+
+func can_act() -> bool:
+    return !active && pb.none(mutuallyExclusiveWith) && !pb.jump.onFloorLastFrame && Utils.equalsf((p.lastPosition - p.global_transform.origin).length_squared(), 0.0, 0.00001)
 
 func start_action() -> void:
     if active: return
@@ -19,7 +23,7 @@ func start_action() -> void:
             nextCollider.add_collision_exception_with(p)
 
 func process_action(_delta: float) -> void:
-    if !active || pb.some(cannotTransitionFrom): return
+    if !active: return
     var remainingColliders: Dictionary[CollisionObject3D, bool] = p.get_colliding_bodies()
     for nextException: CollisionObject3D in exceptedBodies.keys():
         if !remainingColliders.has(nextException):

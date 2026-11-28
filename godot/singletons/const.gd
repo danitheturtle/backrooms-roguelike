@@ -71,6 +71,10 @@ enum MenuType { MAIN, SETTINGS, SAVE_SELECT, PAUSE, HUD }
 enum PopupType { INFO, WARNING, ERROR }
 enum InputType { STEAM, MOUSE_AND_KEYBOARD, JOYPAD, TOUCH }
 
+# Color consts
+const COLOR_OUTLINE_TARGETABLE = Color(0.216, 0.349, 0.431, 1.0)
+const COLOR_OUTLINE_ANCHORABLE = Color(0.789, 0.557, 0.235, 1.0)
+
 # Yellow Light Color OKHSL value ranges
 const YellowLight = {
     HUE_LOWER = 0.2889,

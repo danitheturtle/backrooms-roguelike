@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://clt4iyabv43li" path="res://assets/ui/crosshair.png" id="1_6k6t2"]
 [ext_resource type="Script" uid="uid://du6keckrlid2j" path="res://ui/hud_menu/hud_menu.gd" id="1_cg6vh"]
+[ext_resource type="PackedScene" uid="uid://p43j1n7j18gl" path="res://ui/hud_menu/action_menu/action_menu.tscn" id="3_cg6vh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_068i4"]
 content_margin_left = 16.0
@@ -62,6 +63,9 @@ size_flags_vertical = 3
 layout_mode = 2
 texture = ExtResource("1_6k6t2")
 stretch_mode = 2
+
+[node name="ActionMenu" parent="MarginContainer/GridContainer/CenterContainer" unique_id=688702504 instance=ExtResource("3_cg6vh")]
+layout_mode = 2
 
 [node name="CenterRightContainer" type="CenterContainer" parent="MarginContainer/GridContainer" unique_id=1407422479]
 layout_mode = 2
