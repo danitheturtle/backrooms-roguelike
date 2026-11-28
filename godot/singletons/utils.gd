@@ -15,8 +15,19 @@ func horizontal_rotatei(direction: Const.CardinalDirection, voxelPos: Vector3i) 
         _:
             return voxelPos
 
-func horizontal_oppose(direction0: Const.CardinalDirection, direction1: Const.CardinalDirection) -> Const.CardinalDirection:
-    return ((direction0 + 6 - direction1) % 4) as Const.CardinalDirection
+func horizontal_transform(direction: Const.CardinalDirection, worldOrigin: Vector3) -> Transform3D:
+    match direction:
+        Const.CardinalDirection.XNEG:
+            return Transform3D(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT, worldOrigin)
+        Const.CardinalDirection.XPOS:
+            return Transform3D(Vector3.BACK, Vector3.UP, Vector3.LEFT, worldOrigin)
+        Const.CardinalDirection.ZPOS:
+            return Transform3D(Vector3.LEFT, Vector3.UP, Vector3.FORWARD, worldOrigin)
+        _:
+            return Transform3D(Vector3.RIGHT, Vector3.UP, Vector3.BACK, worldOrigin)
+
+func horizontal_oppose(roomNormal: Const.CardinalDirection, curConnectorDefNormal: Const.CardinalDirection, newConnectorDefNormal: Const.CardinalDirection) -> Const.CardinalDirection:
+    return ((roomNormal + curConnectorDefNormal + 6 - newConnectorDefNormal) % 4) as Const.CardinalDirection
 
 ## Normalize a value in a range to 0.0-1.0
 func normf(_value: float, _rangeStart: float, _rangeEnd: float) -> float:

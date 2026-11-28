@@ -165,7 +165,7 @@ func resolve_generation() -> GeneratedRoom:
                     var newRoomNormal : Const.CardinalDirection
                     if conSetIdx == 0:
                         # the connection is horizontal, so reorient the room to face the connector
-                        newRoomNormal = Utils.horizontal_oppose(curRoom.placedNormal, newConnectorDef.normal)
+                        newRoomNormal = Utils.horizontal_oppose(curRoom.placedNormal, curConnectorDef.normal, newConnectorDef.normal)
                     else:
                         # the connection is vertical, so choose a random horizontal room orientation
                         newRoomNormal = tracker.rng.randi_range(0, 3) as Const.CardinalDirection
@@ -180,15 +180,13 @@ func resolve_generation() -> GeneratedRoom:
 
                     var newRoomPlacedPos := curRoom.placedPosition + curConnectorAlignment - newConnectorAlignment
                     var newRoomPos := Utils.voxel_to_world(newRoomPlacedPos)
+                    var transform := Utils.horizontal_transform(newRoomNormal, newRoomPos)
 
                     # check for intersection with any other existing room
-                    var newApproximateBounds := AABB(newRoomDef.approximateBounds)
-                    newApproximateBounds.position += newRoomPos
+                    var newApproximateBounds := transform * newRoomDef.approximateBounds
                     var newBounds : Array[AABB] = []
-                    for a in range(newRoomDef.bounds.size()):
-                        var bound := AABB(newRoomDef.bounds[a])
-                        bound.position += newRoomPos
-                        newBounds.append(bound)
+                    for bound in newRoomDef.bounds:
+                        newBounds.append(transform * bound)
 
                     var bound_start = Utils.world_to_chunk(newApproximateBounds.position)
                     var bound_end = Utils.world_to_chunk(newApproximateBounds.position + newApproximateBounds.size)
@@ -275,8 +273,8 @@ func check_bounds(newApproximateBounds: AABB, newBounds: Array[AABB], bound_star
                 if tracker != null:
                     for generated in tracker.generated:
                         if newApproximateBounds.intersection(generated.approximateBounds):
-                            for a in range(newBounds.size()):
-                                for b in range(generated.bounds.size()):
-                                    if newBounds[a].intersection(generated.bounds[b]):
+                            for newBound in newBounds:
+                                for oldBound in generated.bounds:
+                                    if newBound.intersection(oldBound):
                                         return false
     return true
