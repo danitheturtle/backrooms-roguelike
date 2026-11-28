@@ -54,6 +54,8 @@ func process_action(_delta: float) -> void:
                         ref.apply_hover_material(Const.COLOR_OUTLINE_ANCHORABLE)
                     elif pb.rope.active && ref is Holdable && ref.mass <= p.MAX_GRAB_MASS:
                         ref.apply_hover_material()
+                    elif ref.is_in_group(&"targetable") && !(ref is Holdable):
+                        ref.apply_hover_material()
                 Player.PlayerAction.FLASHLIGHT,Player.PlayerAction.HOLD:
                     ref.apply_hover_material()
     if pb.rope.can_place_rope():

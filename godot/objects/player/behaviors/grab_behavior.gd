@@ -31,6 +31,7 @@ func reinit() -> void:
 
 func can_act() -> bool:
     if (!active && pb.target.ref is Holdable && pb.none(cannotTransitionFrom) && pb.jump.onFloorLastFrame):
+        if p.currentAction == Player.PlayerAction.ROPE && !pb.rope.active: return false
         return not (pb.target.ref.mass > p.MAX_GRAB_MASS)
     else:
         return false

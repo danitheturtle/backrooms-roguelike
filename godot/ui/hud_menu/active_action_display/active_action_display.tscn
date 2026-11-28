@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cg48bi11w8pdl"]
+
+[ext_resource type="Texture2D" uid="uid://cfiyarx5phnm1" path="res://assets/ui/rope_icon.png" id="1_hhdkk"]
+[ext_resource type="Script" uid="uid://d1cuo6pb5wlml" path="res://ui/hud_menu/active_action_display/active_action_display.gd" id="1_q6ns8"]
+[ext_resource type="Texture2D" uid="uid://cr45waksrj0fs" path="res://assets/ui/hold_icon.png" id="2_ihtyg"]
+[ext_resource type="Texture2D" uid="uid://bb78gv4mgck61" path="res://assets/ui/flashlight_icon.png" id="3_15x03"]
+[ext_resource type="Texture2D" uid="uid://ck2lmjtqsav82" path="res://assets/ui/film_camera.png" id="5_fxpkn"]
+
+[node name="ActiveActionDisplay" type="MarginContainer" unique_id=1384642861 node_paths=PackedStringArray("holdActionHBox", "flashlightActionHBox", "ropeActionHBox", "ropeActionAmmoLabel", "filmCameraActionHBox", "filmCameraAmmoLabel")]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_q6ns8")
+holdActionHBox = NodePath("HoldActionHBox")
+flashlightActionHBox = NodePath("FlashlightActionHBox")
+ropeActionHBox = NodePath("RopeActionHBox")
+ropeActionAmmoLabel = NodePath("RopeActionHBox/RopeAmmoLabel")
+filmCameraActionHBox = NodePath("FilmCameraActionHBox")
+filmCameraAmmoLabel = NodePath("FilmCameraActionHBox/FilmCameraAmmoLabel")
+
+[node name="HoldActionHBox" type="HBoxContainer" parent="." unique_id=1735144791]
+layout_mode = 2
+
+[node name="HoldIcon" type="TextureRect" parent="HoldActionHBox" unique_id=870688342]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("2_ihtyg")
+expand_mode = 1
+
+[node name="FlashlightActionHBox" type="HBoxContainer" parent="." unique_id=587372080]
+visible = false
+layout_mode = 2
+
+[node name="FlashlightIcon" type="TextureRect" parent="FlashlightActionHBox" unique_id=413478836]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("3_15x03")
+expand_mode = 1
+
+[node name="RopeActionHBox" type="HBoxContainer" parent="." unique_id=727966898]
+visible = false
+layout_mode = 2
+
+[node name="RopeAmmoLabel" type="Label" parent="RopeActionHBox" unique_id=2132178681]
+layout_mode = 2
+text = "10.0m"
+
+[node name="RopeIcon" type="TextureRect" parent="RopeActionHBox" unique_id=2065992549]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("1_hhdkk")
+expand_mode = 1
+
+[node name="FilmCameraActionHBox" type="HBoxContainer" parent="." unique_id=1783169371]
+visible = false
+layout_mode = 2
+
+[node name="FilmCameraAmmoLabel" type="Label" parent="FilmCameraActionHBox" unique_id=424376202]
+layout_mode = 2
+
+[node name="FilmCameraIcon" type="TextureRect" parent="FilmCameraActionHBox" unique_id=168022626]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("5_fxpkn")
+expand_mode = 1
