@@ -66,12 +66,12 @@ func del_collision_exception(_body: Node3D) -> void:
     if existingSupportExceptions.has(_body):
         support.remove_collision_exception_with(_body)
 
-func apply_hover_self_only():
-    super.apply_hover_material()
+func apply_hover_self_only(_hoverColor: Color = Const.COLOR_OUTLINE_TARGETABLE):
+    super.apply_hover_material(_hoverColor)
 
-func apply_hover_material():
-    apply_hover_self_only()
-    support.apply_hover_self_only()
+func apply_hover_material(_hoverColor: Color = Const.COLOR_OUTLINE_TARGETABLE):
+    apply_hover_self_only(_hoverColor)
+    support.apply_hover_self_only(_hoverColor)
 
 func clear_hover_self_only():
     super.clear_hover_material()

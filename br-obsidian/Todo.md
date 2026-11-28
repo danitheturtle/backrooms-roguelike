@@ -14,6 +14,7 @@
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
 	- This lets us raise base light level while letting some areas be extra dark and some extra bright. Default should be midrange
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
+- 2 - dragging an object with ropes anchored to it automatically picks up the ropes
 - 5 - dragged object rotation (remove axis lock)
 - 8 - add position tweening, and don't make it linear or ease_in_out. currently the lack of animation between states plus lack of inertia makes the game feel like a prototype
 - 8 - loading screen, especially important for slower PCs and mobile

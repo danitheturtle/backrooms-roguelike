@@ -8,8 +8,8 @@ uniform bool snap = true;
 uniform bool cursor_enabled = false;
 uniform float cursor_pos = 0.0;
 uniform float cursor_size = 1.570796;
-uniform vec4 color_bg = vec4(0.3, 0.3, 0.3, 1.0);
-uniform vec4 color_fg = vec4(0.6, 0.6, 0.6, 1.0);
+uniform vec4 color_bg : source_color = vec4(0.3, 0.3, 0.3, 1.0);
+uniform vec4 color_fg : source_color = vec4(0.6, 0.6, 0.6, 1.0);
 
 // returns 1 if in circle, 0 if not
 float circle(vec2 _uv, float _radius) {
