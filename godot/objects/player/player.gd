@@ -162,7 +162,7 @@ func can_shape_change():
 
 func airtime_check(_delta: float):
     # if player is in the air for more than n seconds with very small velocity, stop colliding with game objects
-    if !b.unstuck.active && !b.jump.onFloorLastFrame && Utils.equalsf((lastPosition - global_transform.origin).length_squared(), 0.0, 0.00001):
+    if b.unstuck.can_act():
         airtimeAtZeroVelocity += _delta
         if airtimeAtZeroVelocity > MAX_UNMOVING_AIRTIME:
             b.unstuck.start_action()
@@ -239,6 +239,8 @@ func on_release_mouse():
 
 func on_player_action_switched(_nextAction: PlayerAction) -> void:
     currentAction = _nextAction
+    for nextBehavior: PlayerBehavior in b.all():
+        nextBehavior.on_player_action_switched(_nextAction)
 
 func handle_mouse_input(event: InputEventMouseMotion) -> void:
     if InputManager.mouseCaptured:
@@ -306,6 +308,11 @@ func handle_key_input(event: InputEvent ) -> void:
             b.grab.grabbedRef.activate()
         elif b.drag.active:
             b.drag.draggedRef.activate()
+        elif b.rope.active:
+            b.rope.toggle_extension_mode()
+        elif b.rope.can_place_rope():
+            adjacentRef = b.rope.place_new_rope(b.target.ref, b.target.ref.to_local(b.target.targetedPoint))
+            b.rope.start_action()
         eventHandled = true
     elif (event.is_action_released(&"action")):
         actionTimerStoppedAt = actionTimer.wait_time - actionTimer.time_left
@@ -319,14 +326,6 @@ func handle_key_input(event: InputEvent ) -> void:
                 b.flashlight.start_action()
             else:
                 b.flashlight.stop_action()
-        ## TODO action wheel
-        eventHandled = true
-    elif (event.is_action_released(&"rope_action")):
-        if b.rope.active:
-            b.rope.toggle_extension_mode()
-        elif b.rope.can_place_rope():
-            adjacentRef = b.rope.place_new_rope(b.target.ref, b.target.ref.to_local(b.target.targetedPoint))
-            b.rope.start_action()
         eventHandled = true
     elif (event.is_action_pressed(&"interact")):
         interactTimerStoppedAt = -1.0

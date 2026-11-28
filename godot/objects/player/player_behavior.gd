@@ -34,3 +34,5 @@ func process_action(_delta: float) -> void: pass
 func stop_action() -> void:
     if !active: return
     active = false
+
+func on_player_action_switched(_nextAction: Player.PlayerAction) -> void: pass

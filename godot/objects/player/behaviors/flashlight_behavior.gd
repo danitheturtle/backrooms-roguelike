@@ -17,7 +17,7 @@ func reinit() -> void:
         light.position = offset
 
 func can_act() -> bool:
-    return !active && pb.none(cannotTransitionFrom)
+    return p.currentAction == Player.PlayerAction.FLASHLIGHT && !active && pb.none(cannotTransitionFrom)
 
 func start_action() -> void:
     if active: return
@@ -28,3 +28,9 @@ func stop_action() -> void:
     if !active: return
     active = false
     light.visible = false
+
+func on_player_action_switched(_nextAction: Player.PlayerAction) -> void:
+    if active:
+        stop_action()
+    elif can_act():
+        start_action()

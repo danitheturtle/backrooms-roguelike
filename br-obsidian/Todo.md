@@ -6,10 +6,10 @@
 - 8 -&- action wheel
 - 5 -&- you can ledge grab up into a ceiling, especially by spamming space and positioning the raycast at an edge. definitely need shapecasting
 - 5 -&-parent/child relationship for connections so only one of them generates the edges (and also doors when we get there)
+- 3 -&- add a vertical extendable room
 - 5 -&- add a greybox exit room
 - 5 -&- add another greybox exit room
 - 5 -&- add a greybox start room
-- 3 -&- add a vertical extendable room
 - 8 - film photography player behavior
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
 	- This lets us raise base light level while letting some areas be extra dark and some extra bright. Default should be midrange

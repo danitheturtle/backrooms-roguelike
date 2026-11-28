@@ -31,6 +31,8 @@ func start_action() -> void:
     if active: return
     draggedRef = pb.target.ref.interact_start(player)
     justDragged = true
+    if p.currentAction != Player.PlayerAction.HOLD:
+        SignalBus.player_action_switched.emit(Player.PlayerAction.HOLD)
     draggedPoint = draggedRef.to_local(pb.target.targetedPoint)
     pb.stop(mutuallyExclusiveWith)
 

@@ -41,15 +41,20 @@ func start_action() -> void: pass
 
 func process_action(_delta: float) -> void:
     targetedPoint = targetRayCast.get_collision_point()
-    if can_act():
-        var nextTargetRef = targetRayCast.get_collider()
-        if ref != nextTargetRef:
-            stop_action()
-            if (nextTargetRef != null && nextTargetRef.is_in_group("targetable")):
-                ref = nextTargetRef
-                ref.apply_hover_material()
-    #if pb.rope.can_place_rope():
-        #Utils.draw_point("ropePlacement", targetedPoint, Color.YELLOW)
+    if !can_act(): return
+    var nextTargetRef = targetRayCast.get_collider()
+    if ref != nextTargetRef:
+        stop_action()
+        if nextTargetRef != null && nextTargetRef.is_in_group(&"targetable"):
+            ref = nextTargetRef
+            match p.currentAction:
+                Player.PlayerAction.ROPE:
+                    if pb.rope.can_place_rope():
+                        ref.apply_hover_material()
+                Player.PlayerAction.FLASHLIGHT,Player.PlayerAction.HOLD:
+                    ref.apply_hover_material()
+    if pb.rope.can_place_rope():
+        Utils.draw_point("ropePlacement", targetedPoint, Color.YELLOW)
 
 func stop_action() -> void:
     reinit()
