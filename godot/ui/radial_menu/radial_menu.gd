@@ -48,7 +48,9 @@ func _ready() -> void:
     arrange_buttons()
 
 func _input(_event: InputEvent) -> void:
+    if buttonCount < 1: return
     if _event.is_action_pressed(&"action_wheel"):
+        cursorEnabled = false
         show()
         get_tree().root.set_input_as_handled()
     if !visible: return
@@ -60,22 +62,24 @@ func _input(_event: InputEvent) -> void:
         cursorEnabled = cursor.length_squared() > deadzone * deadzone
         cursorPos = Vector2.RIGHT.angle_to(cursor)
         eventHandled = true
-    elif _event.is_action_released(&"action_wheel"):
+    elif _event.is_action_released(&"action_wheel") || _event.is_action_pressed(&"interact"):
         # select the hovered button and fire event
         if !InputManager.mouseCaptured:
             SignalBus.capture_mouse.emit()
         hide()
+        if cursorEnabled:
+            var cursorIndex: int = round(cursorPos / cursorSize)
+            buttons[cursorIndex].pressed.emit()
         eventHandled = true
     if eventHandled:
         get_tree().root.set_input_as_handled()
 
 func arrange_buttons() -> void:
     if buttonCount == 0: return
-    var angleIncrement: float = TAU / buttonCount
-    cursorSize = angleIncrement
+    cursorSize = TAU / buttonCount
     var angle: float = 0
     # midpoint radius of the selectorRing ring
     var buttonCenterRadius: float = radius - (radius - innerRadius) * 0.5
     for nextButton: BaseButton in buttons:
         nextButton.position = Vector2.from_angle(angle) * buttonCenterRadius - nextButton.size * 0.5
-        angle += angleIncrement
+        angle += cursorSize

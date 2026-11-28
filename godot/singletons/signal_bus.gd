@@ -22,3 +22,5 @@ extends Node
 
 @warning_ignore("unused_signal") signal popup_displayed
 @warning_ignore("unused_signal") signal popup_closed
+
+@warning_ignore("unused_signal") signal player_action_switched

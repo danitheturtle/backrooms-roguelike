@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Player
 
+enum PlayerAction { HOLD, FLASHLIGHT, ROPE, FILM_CAMERA }
+
 var behaviors: BehaviorState = BehaviorState.new(self)
 var b: BehaviorState:
     get: return behaviors
@@ -11,7 +13,7 @@ var b: BehaviorState:
 @export var SLOWED_SPEED: float = 1.5
 @export var EXTRA_SLOW_SPEED: float = 0.5
 @export var CLIMB_SPEED: float = 1.75
-@export var GRAB_SPEED: float = 2.0
+@export var GRAB_SPEED: float = 1.75
 @export var SPRINT_GRAB_SPEED: float = 4.0
 
 @export var SHOVING_FORCE: float = 2.0
@@ -63,6 +65,8 @@ var sprintTimerStoppedAt: float
 var nearbyBodies: Dictionary[Node3D, bool] = {}
 # some objects change player controls contextually based on adjacency, eg ladders
 var adjacentRef: Node3D
+# player can switch actions via the action wheel. track here
+var currentAction: PlayerAction
 
 # defaults stored at runtime
 var standingHeight: float
@@ -79,6 +83,7 @@ func reinit() -> void:
     interactTimerStoppedAt = -1.0
     sprintTimerStoppedAt = -1.0
     adjacentRef = null
+    currentAction = PlayerAction.HOLD
     global_position = Vector3.ZERO
     global_rotation = Vector3.ZERO
     actionTimer.stop()
@@ -106,6 +111,7 @@ func _ready() -> void:
     interactTimer.timeout.connect(on_interact_timer_ended)
     sprintTimer.timeout.connect(on_sprint_timer_ended)
     SignalBus.release_mouse.connect(on_release_mouse)
+    SignalBus.player_action_switched.connect(on_player_action_switched)
     for nextBehavior: PlayerBehavior in b.all(): nextBehavior.player_ready()
     reinit()
 
@@ -230,6 +236,9 @@ func on_sprint_timer_ended():
 
 func on_release_mouse():
     lookDir = Vector2.ZERO
+
+func on_player_action_switched(_nextAction: PlayerAction) -> void:
+    currentAction = _nextAction
 
 func handle_mouse_input(event: InputEventMouseMotion) -> void:
     if InputManager.mouseCaptured:

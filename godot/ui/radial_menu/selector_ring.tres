@@ -5,6 +5,7 @@
 [resource]
 shader = ExtResource("1_un4u2")
 shader_parameter/inner_radius = 0.25
+shader_parameter/snap = true
 shader_parameter/cursor_enabled = false
 shader_parameter/cursor_pos = 0.0
 shader_parameter/cursor_size = 1.570796
