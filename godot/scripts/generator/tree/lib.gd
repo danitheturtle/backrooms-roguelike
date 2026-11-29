@@ -272,9 +272,9 @@ func check_bounds(newApproximateBounds: AABB, newBounds: Array[AABB], bound_star
                 var tracker: ChunkTracker = chunkTracker.get(Vector3i(x, y, z))
                 if tracker != null:
                     for generated in tracker.generated:
-                        if newApproximateBounds.intersection(generated.approximateBounds):
+                        if newApproximateBounds.intersects(generated.approximateBounds):
                             for newBound in newBounds:
                                 for oldBound in generated.bounds:
-                                    if newBound.intersection(oldBound):
+                                    if newBound.intersects(oldBound):
                                         return false
     return true

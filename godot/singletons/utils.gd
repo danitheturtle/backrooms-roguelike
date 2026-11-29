@@ -6,23 +6,23 @@ func is_vertical(direction: Const.CardinalDirection) -> bool:
 
 func horizontal_rotatei(direction: Const.CardinalDirection, voxelPos: Vector3i) -> Vector3i:
     match direction:
-        Const.CardinalDirection.XNEG:
-            return Vector3i(-voxelPos.z, voxelPos.y, voxelPos.x)
         Const.CardinalDirection.XPOS:
-            return Vector3i(voxelPos.z, voxelPos.y, -voxelPos.x)
+            return Vector3i(-voxelPos.z, voxelPos.y, voxelPos.x)
         Const.CardinalDirection.ZPOS:
             return Vector3i(-voxelPos.x, voxelPos.y, -voxelPos.z)
+        Const.CardinalDirection.XNEG:
+            return Vector3i(voxelPos.z, voxelPos.y, -voxelPos.x)
         _:
             return voxelPos
 
 func horizontal_transform(direction: Const.CardinalDirection, worldOrigin: Vector3) -> Transform3D:
     match direction:
-        Const.CardinalDirection.XNEG:
-            return Transform3D(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT, worldOrigin)
         Const.CardinalDirection.XPOS:
             return Transform3D(Vector3.BACK, Vector3.UP, Vector3.LEFT, worldOrigin)
         Const.CardinalDirection.ZPOS:
             return Transform3D(Vector3.LEFT, Vector3.UP, Vector3.FORWARD, worldOrigin)
+        Const.CardinalDirection.XNEG:
+            return Transform3D(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT, worldOrigin)
         _:
             return Transform3D(Vector3.RIGHT, Vector3.UP, Vector3.BACK, worldOrigin)
 

@@ -36,7 +36,7 @@ func on_new_run_started() -> void:
     MenuManager.mainMenu.hide()
     MenuManager.saveSelectMenu.hide()
     create_level_root()
-    LevelManager.reinit()
+    LevelManager.reinit(12)
     get_tree().paused = false
     LevelManager.generate_initial_level()
     # TODO show loading screen here
