@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://cwdpx44gsaa6j"]
+[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://d3atjth8b8rse"]
 
 [ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="1_f0h28"]
 [ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_b3cd0"]
@@ -7,7 +7,7 @@
 script = ExtResource("1_f0h28")
 pathInRoom = NodePath("Connectors/WallConnectorXNeg")
 normal = 3
-cornerMin = Vector3i(0, -1, 1)
+cornerMin = Vector3i(-1, -1, 1)
 cornerMax = Vector3i(-1, 1, -1)
 aabb = AABB(-0.75, -0.5, -0.5, 0.5, 1, 1)
 

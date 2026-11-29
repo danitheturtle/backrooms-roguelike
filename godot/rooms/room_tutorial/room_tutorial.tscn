@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dxun115m4alsw" path="res://rooms/room_base.tscn" id="1_xl1nk"]
 [ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_ta4gn"]
-[ext_resource type="Resource" uid="uid://d24wl47hh6w0t" path="res://rooms/room_tutorial/defs/definition_0.tres" id="3_yk7cw"]
+[ext_resource type="Resource" uid="uid://dyl6xrutlmd2a" path="res://rooms/room_tutorial/defs/definition_0.tres" id="3_yk7cw"]
 [ext_resource type="PackedScene" uid="uid://b500l15l80jvq" path="res://objects/colliders/floor_static_body.tscn" id="5_2vefq"]
 [ext_resource type="PackedScene" uid="uid://dgwmutwf473uv" path="res://objects/colliders/ceiling_static_body.tscn" id="6_7xnmx"]
 [ext_resource type="PackedScene" uid="uid://drbjwwtxjt4k0" path="res://objects/colliders/primitives/rect_collider.tscn" id="6_py2y4"]
@@ -1149,7 +1149,7 @@ size = Vector3(0.22500001, 0.125, 1.225)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4fujs"]
 resource_local_to_scene = true
-size = Vector3(62.25, 20.25, 80.25)
+size = Vector3(62.25, 23.5, 80.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x27y6"]
 resource_local_to_scene = true
@@ -2921,7 +2921,7 @@ transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.
 physics_material_override = null
 
 [node name="BoundsAABB" parent="Bounds" parent_id_path=PackedInt32Array(1272779199) index="0" unique_id=415124710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.875, 2.125, 34.875)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.875, 0.5, 34.875)
 shape = SubResource("BoxShape3D_4fujs")
 
 [node name="LevelMeshes" parent="." index="6" unique_id=1646079298 instance=ExtResource("24_m6f5b")]

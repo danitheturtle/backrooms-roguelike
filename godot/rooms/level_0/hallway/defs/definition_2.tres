@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://c0p6ebgmwpufe"]
+[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://box5lf1hths1s"]
 
 [ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="1_mvj6r"]
 [ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_ukthj"]
 
-[sub_resource type="Resource" id="Resource_hw0un"]
+[sub_resource type="Resource" id="Resource_mvj6r"]
 script = ExtResource("1_mvj6r")
 pathInRoom = NodePath("Connectors/WallConnectorXPos")
 normal = 1
@@ -11,7 +11,7 @@ cornerMin = Vector3i(6, 0, -4)
 cornerMax = Vector3i(6, 6, 4)
 aabb = AABB(2.75, 0, -2, 0.5, 3, 4)
 
-[sub_resource type="Resource" id="Resource_k6doc"]
+[sub_resource type="Resource" id="Resource_ukthj"]
 script = ExtResource("1_mvj6r")
 pathInRoom = NodePath("Connectors/WallConnectorXNeg")
 normal = 3
@@ -29,7 +29,7 @@ biomes = Dictionary[int, bool]({
 })
 approximateBounds = AABB(-3, -2, -4, 6, 7, 8)
 bounds = Array[AABB]([AABB(-3, -2, -4, 6, 7, 8)])
-connectors = Array[ExtResource("1_mvj6r")]([SubResource("Resource_hw0un"), SubResource("Resource_k6doc")])
+connectors = Array[ExtResource("1_mvj6r")]([SubResource("Resource_mvj6r"), SubResource("Resource_ukthj")])
 dynamicRoomData = Dictionary[StringName, Variant]({
 &"voxelLength": 12
 })

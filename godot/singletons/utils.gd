@@ -103,10 +103,10 @@ func is_in_any_group(_node: Node, _groupList: Array[String]) -> bool:
 
 #region Voxel coordinates
 func world_to_chunk(world_pos: Vector3) -> Vector3i:
-    return Vector3i((world_pos / Const.CHUNK_WORLD_SIDE_LEN))
+    return Vector3i((world_pos / Const.CHUNK_WORLD_SIDE_LEN).floor())
 
 func world_to_voxel(world_pos: Vector3) -> Vector3i:
-    return Vector3i((world_pos / Const.VOXEL))
+    return Vector3i((world_pos / Const.VOXEL).round())
 
 func voxel_to_chunk(voxel_pos: Vector3i) -> Vector3i:
     @warning_ignore("integer_division")
