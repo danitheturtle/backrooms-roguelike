@@ -131,6 +131,7 @@ func bake_connector_definition() -> ConnectorDefinition:
     var worldCornerMax = connectorRelativeTransform * localCornerMax
     definition.cornerMin = Utils.world_to_voxel(worldCornerMin)
     definition.cornerMax = Utils.world_to_voxel(worldCornerMax)
+    assert(definition.cornerMin.x == definition.cornerMax.x || definition.cornerMin.y == definition.cornerMax.y || definition.cornerMin.z == definition.cornerMax.z, "non planar connection generated in room")
     var aabbStart = worldCornerMin + 0.25*connectorNormal
     var aabbEnd = worldCornerMax - 0.25*connectorNormal
     definition.aabb = AABB(aabbStart, aabbEnd - aabbStart).abs()

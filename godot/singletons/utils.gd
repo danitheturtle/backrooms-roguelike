@@ -4,19 +4,30 @@ extends Node
 func is_vertical(direction: Const.CardinalDirection) -> bool:
     return direction == Const.CardinalDirection.YPOS or direction == Const.CardinalDirection.YNEG
 
-func horizontal_rotatei(direction: Const.CardinalDirection, voxel_pos: Vector3i) -> Vector3i:
+func horizontal_rotatei(direction: Const.CardinalDirection, voxelPos: Vector3i) -> Vector3i:
     match direction:
-        Const.CardinalDirection.XNEG:
-            return Vector3i(-voxel_pos.z, voxel_pos.y, voxel_pos.x)
         Const.CardinalDirection.XPOS:
-            return Vector3i(voxel_pos.z, voxel_pos.y, -voxel_pos.x)
+            return Vector3i(-voxelPos.z, voxelPos.y, voxelPos.x)
         Const.CardinalDirection.ZPOS:
-            return Vector3i(-voxel_pos.x, voxel_pos.y, -voxel_pos.z)
+            return Vector3i(-voxelPos.x, voxelPos.y, -voxelPos.z)
+        Const.CardinalDirection.XNEG:
+            return Vector3i(voxelPos.z, voxelPos.y, -voxelPos.x)
         _:
-            return voxel_pos
+            return voxelPos
 
-func horizontal_oppose(direction0: Const.CardinalDirection, direction1: Const.CardinalDirection) -> Const.CardinalDirection:
-    return ((direction0 + 6 - direction1) % 4) as Const.CardinalDirection
+func horizontal_transform(direction: Const.CardinalDirection, worldOrigin: Vector3) -> Transform3D:
+    match direction:
+        Const.CardinalDirection.XPOS:
+            return Transform3D(Vector3.BACK, Vector3.UP, Vector3.LEFT, worldOrigin)
+        Const.CardinalDirection.ZPOS:
+            return Transform3D(Vector3.LEFT, Vector3.UP, Vector3.FORWARD, worldOrigin)
+        Const.CardinalDirection.XNEG:
+            return Transform3D(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT, worldOrigin)
+        _:
+            return Transform3D(Vector3.RIGHT, Vector3.UP, Vector3.BACK, worldOrigin)
+
+func horizontal_oppose(roomNormal: Const.CardinalDirection, curConnectorDefNormal: Const.CardinalDirection, newConnectorDefNormal: Const.CardinalDirection) -> Const.CardinalDirection:
+    return ((roomNormal + curConnectorDefNormal + 6 - newConnectorDefNormal) % 4) as Const.CardinalDirection
 
 ## Normalize a value in a range to 0.0-1.0
 func normf(_value: float, _rangeStart: float, _rangeEnd: float) -> float:
@@ -92,10 +103,10 @@ func is_in_any_group(_node: Node, _groupList: Array[String]) -> bool:
 
 #region Voxel coordinates
 func world_to_chunk(world_pos: Vector3) -> Vector3i:
-    return Vector3i((world_pos / Const.CHUNK_WORLD_SIDE_LEN))
+    return Vector3i((world_pos / Const.CHUNK_WORLD_SIDE_LEN).floor())
 
 func world_to_voxel(world_pos: Vector3) -> Vector3i:
-    return Vector3i((world_pos / Const.VOXEL))
+    return Vector3i((world_pos / Const.VOXEL).round())
 
 func voxel_to_chunk(voxel_pos: Vector3i) -> Vector3i:
     @warning_ignore("integer_division")

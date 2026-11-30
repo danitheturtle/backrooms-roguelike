@@ -345,8 +345,8 @@ orientation = 2
 script = ExtResource("3_imlrp")
 pathInRoom = NodePath("Connectors/WallConnector5")
 normal = 2
-cornerMin = Vector3i(5, 0, 20)
-cornerMax = Vector3i(0, 4, 20)
+cornerMin = Vector3i(6, 0, 20)
+cornerMax = Vector3i(1, 4, 20)
 aabb = AABB(0.25, 0, 9.75, 2.5, 2, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_amruw"]

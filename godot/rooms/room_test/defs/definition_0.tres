@@ -3,53 +3,9 @@
 [ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="1_2hanj"]
 [ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_vqn3w"]
 
-[sub_resource type="Resource" id="Resource_2hanj"]
-script = ExtResource("1_2hanj")
-pathInRoom = NodePath("SubRooms/RoomL0Hobbytown1/Connectors/CeilingConnector")
-normal = 5
-cornerMin = Vector3i(2, 8, -22)
-cornerMax = Vector3i(5, 8, -16)
-aabb = AABB(1.25, 3.75, -11, 1.5, 0.5, 3)
-
-[sub_resource type="Resource" id="Resource_vqn3w"]
-script = ExtResource("1_2hanj")
-pathInRoom = NodePath("SubRooms/RoomL0Hobbytown1/Connectors/WallConnector")
-cornerMin = Vector3i(2, 0, -42)
-cornerMax = Vector3i(6, 5, -42)
-aabb = AABB(1.25, 0, -21.25, 2, 2.5, 0.5)
-
-[sub_resource type="Resource" id="Resource_p0qrj"]
-script = ExtResource("1_2hanj")
-pathInRoom = NodePath("SubRooms/RoomL0Hobbytown1/Connectors/WallConnector2")
-normal = 3
-cornerMin = Vector3i(-11, 0, -34)
-cornerMax = Vector3i(-11, 4, -40)
-aabb = AABB(-6, 0, -20, 0.5, 2, 3)
-
-[sub_resource type="Resource" id="Resource_bxbtr"]
-script = ExtResource("1_2hanj")
-pathInRoom = NodePath("SubRooms/RoomL0Hobbytown1/Connectors/WallConnector3")
-normal = 1
-cornerMin = Vector3i(12, 0, -40)
-cornerMax = Vector3i(12, 6, -33)
-aabb = AABB(6, 0, -20, 0.5, 3, 3.5)
-
-[sub_resource type="Resource" id="Resource_sh2ve"]
-script = ExtResource("1_2hanj")
-pathInRoom = NodePath("SubRooms/RoomL0Hobbytown1/Connectors/WallConnector4")
-normal = 3
-cornerMin = Vector3i(-14, 0, -7)
-cornerMax = Vector3i(-14, 5, -19)
-aabb = AABB(-7.5, 0, -9.5, 0.5, 2.5, 6)
-
 [resource]
 script = ExtResource("2_vqn3w")
-excludeFromGeneration = true
 roomName = &"test"
 scenePath = "res://rooms/room_test/room_test.tscn"
-biomes = Dictionary[int, bool]({
-0: true
-})
-approximateBounds = AABB(-32.75, -7.5, -8.5, 49.5, 15, 19.75)
-bounds = Array[AABB]([AABB(-32.75, -7.5, -8.5, 49.5, 15, 19.75)])
-connectors = Array[ExtResource("1_2hanj")]([SubResource("Resource_2hanj"), SubResource("Resource_vqn3w"), SubResource("Resource_p0qrj"), SubResource("Resource_bxbtr"), SubResource("Resource_sh2ve")])
+approximateBounds = AABB(-32.75, -7.5, -27.5, 49.5, 15, 38.75)
+bounds = Array[AABB]([AABB(-32.75, -7.5, -27.5, 49.5, 15, 38.75)])

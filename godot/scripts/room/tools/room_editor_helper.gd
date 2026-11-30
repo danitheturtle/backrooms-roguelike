@@ -56,10 +56,15 @@ func bake_room_definitions() -> void:
             var nextConnectorDefinition := nextConnector.definition
             if definitionIndex != 0: nextConnectorDefinition = nextConnectorDefinition.duplicate()
             var atBoundsEdge = true
+            var intersectsAtLeastOne = false
             for nextBoundingAABB: AABB in boundingAABBs:
                 if nextBoundingAABB.encloses(nextConnectorDefinition.aabb):
                     atBoundsEdge = false
+                    intersectsAtLeastOne = true
                     break
+                if nextBoundingAABB.intersects(nextConnectorDefinition.aabb) && !intersectsAtLeastOne:
+                    intersectsAtLeastOne = true
+            assert(intersectsAtLeastOne, "Connector found outside of room bounds: " + str(nextConnectorDefinition.pathInRoom))
             if atBoundsEdge:
                 connectorDefinitions.append(nextConnectorDefinition)
                 allBiomes[nextConnectorDefinition.biome] = true
