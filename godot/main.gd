@@ -20,7 +20,8 @@ func _ready() -> void:
     State.reinit()
     LevelManager.reinit()
     # debug
-    mainMenu.on_tutorial_pressed.call_deferred()
+    #mainMenu.on_tutorial_pressed.call_deferred()
+    #mainMenu.on_new_game_pressed.call_deferred()
 
 func create_level_root() -> void:
     LevelManager.root = LevelRootScene.instantiate()
@@ -35,7 +36,7 @@ func on_new_run_started() -> void:
     MenuManager.mainMenu.hide()
     MenuManager.saveSelectMenu.hide()
     create_level_root()
-    LevelManager.reinit()
+    LevelManager.reinit(12)
     get_tree().paused = false
     LevelManager.generate_initial_level()
     # TODO show loading screen here
@@ -44,6 +45,9 @@ func on_new_run_started() -> void:
     MenuManager.hudMenu.show()
     MenuManager.hudMenu.process_mode = Node.PROCESS_MODE_PAUSABLE
     SignalBus.capture_mouse.emit()
+    # debug
+    #get_tree().paused = true
+    #SignalBus.release_mouse.emit()
 
 func on_tutorial_started() -> void:
     create_level_root()
@@ -68,4 +72,5 @@ func on_game_unpaused() -> void:
     SignalBus.goto_hud_menu.emit()
 
 func on_goto_main_menu() -> void:
+    LevelManager.reinit()
     LevelManager.root.queue_free()

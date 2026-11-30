@@ -7,7 +7,7 @@
 script = ExtResource("1_f0h28")
 pathInRoom = NodePath("Connectors/WallConnectorXNeg")
 normal = 3
-cornerMin = Vector3i(0, -1, 1)
+cornerMin = Vector3i(-1, -1, 1)
 cornerMax = Vector3i(-1, 1, -1)
 aabb = AABB(-0.75, -0.5, -0.5, 0.5, 1, 1)
 
