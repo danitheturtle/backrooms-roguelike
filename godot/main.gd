@@ -44,10 +44,10 @@ func on_new_run_started() -> void:
     # once ready, put player in game
     MenuManager.hudMenu.show()
     MenuManager.hudMenu.process_mode = Node.PROCESS_MODE_PAUSABLE
-    InputManager.capture_mouse.call_deferred()
+    SignalBus.capture_mouse.emit()
     # debug
     #get_tree().paused = true
-    #InputManager.release_mouse.call_deferred()
+    #SignalBus.release_mouse.emit()
 
 func on_tutorial_started() -> void:
     create_level_root()
