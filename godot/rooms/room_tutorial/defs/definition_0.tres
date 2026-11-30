@@ -7,5 +7,5 @@
 script = ExtResource("2_hh7no")
 roomName = &"tutorial"
 scenePath = "res://rooms/room_tutorial/room_tutorial.tscn"
-approximateBounds = AABB(-8.25, -8, -5.25, 62.25, 20.25, 80.25)
-bounds = Array[AABB]([AABB(-8.25, -8, -5.25, 62.25, 20.25, 80.25)])
+approximateBounds = AABB(-4.75, -14.5, -3, 58.75, 26.75, 78)
+bounds = Array[AABB]([AABB(-4.75, -14.5, -3, 58.75, 26.75, 78)])

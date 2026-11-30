@@ -29,6 +29,10 @@ MenuManager="*uid://bs5ma0q16kqqt"
 InputManager="*uid://dnq3ufc8ue3gu"
 LevelManager="*uid://c6t0rnlliqoe7"
 
+[debug]
+
+gdscript/warnings/integer_division=0
+
 [display]
 
 window/size/viewport_width=1920
@@ -203,5 +207,4 @@ anti_aliasing/quality/screen_space_aa=2
 occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_size=16384
 lights_and_shadows/positional_shadow/atlas_size.mobile=8192
-lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=3
 lights_and_shadows/positional_shadow/atlas_quadrant_1_subdiv=3

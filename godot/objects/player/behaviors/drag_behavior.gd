@@ -22,7 +22,7 @@ func reinit() -> void:
         draggedRef = null
 
 func can_act() -> bool:
-    if (p.currentAction == Player.PlayerAction.HOLD && !active && pb.target.ref is Holdable && pb.none(cannotTransitionFrom) && pb.jump.onFloorLastFrame):
+    if ((p.currentAction == Player.PlayerAction.HOLD || p.currentAction == Player.PlayerAction.FLASHLIGHT) && !active && pb.target.ref is Holdable && pb.none(cannotTransitionFrom) && pb.jump.onFloorLastFrame):
         return not (pb.target.ref.mass > p.MAX_DRAG_MASS || pb.target.ref.mass <= p.MAX_GRAB_MASS)
     else:
         return false
