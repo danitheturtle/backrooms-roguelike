@@ -686,10 +686,10 @@ bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
 
 [node name="CeilingLight3" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="4" unique_id=2004857402 instance=ExtResource("7_2q5ry")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0122864, 3, -6.01237)
+lightOn = false
 primaryEnabled = false
 bounceEnabled = false
 bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
-lightOn = false
 
 [node name="CeilingLightRectangle2" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="5" unique_id=1448031801 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -0.7490746)
@@ -698,11 +698,11 @@ bounceColor = Color(0.932776, 0.89490616, 0.4793694, 1)
 
 [node name="CeilingLightRectangle9" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="6" unique_id=70452542 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, 2.2509255)
-primaryEnabled = false
-bounceEnabled = false
-lightColor = Color(0.95229834, 0.9697712, 0.69144666, 1)
-bounceColor = Color(0.932776, 0.89490616, 0.4793694, 1)
 lightOn = false
+primaryEnabled = false
+lightColor = Color(0.95229834, 0.9697712, 0.69144666, 1)
+bounceEnabled = false
+bounceColor = Color(0.932776, 0.89490616, 0.4793694, 1)
 
 [node name="CeilingLightRectangle7" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="7" unique_id=1835566268 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3, 0.75092554)

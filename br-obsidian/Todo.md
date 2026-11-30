@@ -2,9 +2,7 @@
 
 - 3 -&- fix connections
 	- temporarily disable uv offset at runtime, then add it back in once things are actually connecting
-- 5 -&- you can ledge grab up into a ceiling, especially by spamming space and positioning the raycast at an edge. definitely need shapecasting
 - 5 -&-parent/child relationship for connections so only one of them generates the edges (and also doors when we get there)
-- 3 -&- add a vertical extendable room
 - 5 -&- add a greybox exit room
 - 5 -&- add another greybox exit room
 - 5 -&- add a greybox start room

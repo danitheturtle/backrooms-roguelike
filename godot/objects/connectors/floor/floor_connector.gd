@@ -1,5 +1,5 @@
 @tool
-extends "res://scripts/room/room_connector.gd"
+extends RoomConnector
 class_name FloorConnector
 
 var depthDirection: float = 1.0

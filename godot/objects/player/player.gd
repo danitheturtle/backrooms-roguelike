@@ -38,6 +38,8 @@ var b: BehaviorState:
 @export var ROTATED_INERTIA: Vector3 = Vector3(0.25,0.25,0.25)
 @export var GRABBED_DAMP_FACTOR: float = 50.0
 @export var STARTING_ROPE_AMMO: int = 5
+@export var VAULT_RAYCAST_DIST: float = -0.45
+@export var VAULT_RAYCAST_AIR_DIST: float = -1.0
 
 # child nodes
 @onready var camera: Camera3D = $Camera

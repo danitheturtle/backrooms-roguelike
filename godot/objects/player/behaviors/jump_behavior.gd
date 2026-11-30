@@ -20,6 +20,7 @@ func start_action() -> void:
     active = true
     pb.stop(mutuallyExclusiveWith)
     pb.target.stop_if_target_is_holdable()
+    pb.vault.vaultRayCast.target_position.y = p.VAULT_RAYCAST_AIR_DIST
     # TODO reduce if player just stopped climbing
     p.velocity += Vector3(0,p.JUMP_IMPULSE,0)
 
@@ -43,3 +44,4 @@ func stop_action() -> void:
     unhandledInput = false
     onFloorLastFrame = true
     pb.vault.unhandledInput = false
+    pb.vault.vaultRayCast.target_position.y = p.VAULT_RAYCAST_DIST
