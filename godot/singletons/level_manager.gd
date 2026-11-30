@@ -70,6 +70,7 @@ func generate_initial_level() -> void:
     firstRoom.setup(firstRoomInstance)
     root.add_child(firstRoom)
     firstRoom.owner = root
+    roomInstances[firstRoomInstance.roomInstanceId] = firstRoom
     generationActive = true
     on_level_ready()
 

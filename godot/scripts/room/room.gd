@@ -34,11 +34,11 @@ var connectors: Dictionary[NodePath, RoomConnector]
 var subRooms: Array[Room]
 
 # per-instance levelgen output
-var GeneratedConnectionPair: GeneratedRoom = null
+var generatedRoom: GeneratedRoom = null
 var instanceId: StringName:
     get:
-        if GeneratedConnectionPair == null: return ""
-        return GeneratedConnectionPair.roomInstanceId
+        if generatedRoom == null: return ""
+        return generatedRoom.roomInstanceId
 
 # runtime calculated
 var parentRoom: Room = null
@@ -90,6 +90,7 @@ func try_clear_definitions() -> void:
 
 # called after initialization but before being added to the tree
 func setup(_generatedRoom: GeneratedRoom) -> void:
+    generatedRoom = _generatedRoom
     var chosenDefinition = definitions[_generatedRoom.indexInScene]
     apply_room_dynamics(chosenDefinition.dynamicRoomData)
     # setup sub-rooms first. not sure if needed?

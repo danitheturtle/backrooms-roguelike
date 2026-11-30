@@ -46,8 +46,8 @@ func on_new_run_started() -> void:
     MenuManager.hudMenu.process_mode = Node.PROCESS_MODE_PAUSABLE
     InputManager.capture_mouse.call_deferred()
     # debug
-    get_tree().paused = true
-    InputManager.release_mouse.call_deferred()
+    #get_tree().paused = true
+    #InputManager.release_mouse.call_deferred()
 
 func on_tutorial_started() -> void:
     create_level_root()
