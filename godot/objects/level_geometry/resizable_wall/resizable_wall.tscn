@@ -47,10 +47,20 @@ size = Vector2(0.95, 0.95)
 resource_local_to_scene = true
 size = Vector2(0.95, 0.95)
 
-[node name="ResizeableWall" unique_id=237774776 instance=ExtResource("1_71u5h")]
+[node name="ResizeableWall" unique_id=237774776 node_paths=PackedStringArray("meshXNeg", "meshXPos", "meshYNeg", "meshYPos", "meshZNeg", "meshZPos", "occluderXY", "occluderZY", "occluderXZ", "collider") instance=ExtResource("1_71u5h")]
 script = ExtResource("2_io7lg")
 showYNeg = false
 showYPos = false
+meshXNeg = NodePath("MeshXNeg")
+meshXPos = NodePath("MeshXPos")
+meshYNeg = NodePath("MeshYNeg")
+meshYPos = NodePath("MeshYPos")
+meshZNeg = NodePath("MeshZNeg")
+meshZPos = NodePath("MeshZPos")
+occluderXY = NodePath("OccluderXY")
+occluderZY = NodePath("OccluderZY")
+occluderXZ = NodePath("OccluderXZ")
+collider = NodePath("CollisionShape3D")
 defaultMaterial = ExtResource("3_71u5h")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0" unique_id=1479096797]

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://cicrkioso4gcb"]
+[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://c4agy68fbsgu3"]
 
 [ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="1_hm10v"]
 [ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_w7mwl"]

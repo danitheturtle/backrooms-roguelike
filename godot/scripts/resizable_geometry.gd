@@ -3,6 +3,7 @@
 class_name ResizableGeometry
 extends StaticBody3D
 
+@export var collider: CollisionShape3D
 @export_range(0.5,24.0,0.5, "prefer_slider", "or_greater") var voxelWidth: float = 2.0: set = set_voxel_width
 @export_range(0.5,24.0,0.5, "prefer_slider", "or_greater") var voxelHeight: float = 2.0: set = set_voxel_height
 @export_range(0.5,24.0,0.5, "prefer_slider", "or_greater") var voxelDepth: float = 2.0: set = set_voxel_depth
@@ -44,15 +45,6 @@ func set_extend_collision_y(val: bool):
 func set_extend_collision_z(val: bool):
     extendCollisionZ = val
     set_depth(depth)
-
-var collider: CollisionShape3D
-
-# refs to resize before node enters tree
-func _notification(what: int):
-    if what == Node.NOTIFICATION_SCENE_INSTANTIATED: grab_refs()
-
-func grab_refs() -> void:
-    collider = get_node("CollisionShape3D")
 
 func _ready() -> void:
     if Engine.is_editor_hint():

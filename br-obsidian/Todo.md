@@ -36,5 +36,4 @@ Object Placement puzzles:
 - 3 -&- Make the code reusable
 
 Tutorial Layout Updates:
-- 5 -&- Add dedicated vault tutorial before combining mechanics with the ladder
 - 5 -&- add rope climb, pickup, attach, descend section to final part of tutorial

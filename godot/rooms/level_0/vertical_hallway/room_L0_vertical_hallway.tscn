@@ -1,0 +1,512 @@
+[gd_scene format=3 uid="uid://jabsrcn8ifw1"]
+
+[ext_resource type="PackedScene" uid="uid://dxun115m4alsw" path="res://rooms/room_base.tscn" id="1_mp54y"]
+[ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_f40db"]
+[ext_resource type="Script" uid="uid://cu35xnestlfad" path="res://rooms/level_0/vertical_hallway/room_L0_vertical_hallway.gd" id="2_guq4s"]
+[ext_resource type="Resource" uid="uid://b23bd35c0p8w5" path="res://rooms/level_0/vertical_hallway/defs/definition_0.tres" id="3_fyxto"]
+[ext_resource type="PackedScene" uid="uid://dkaflqjkli2wg" path="res://objects/connectors/ceiling/ceiling_connector.tscn" id="4_slfm1"]
+[ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="5_of66c"]
+[ext_resource type="Resource" uid="uid://dpy0hhvf1jgg" path="res://rooms/level_0/vertical_hallway/defs/definition_1.tres" id="5_u4g4g"]
+[ext_resource type="Resource" uid="uid://cg011lv8k0d5g" path="res://rooms/level_0/vertical_hallway/defs/definition_2.tres" id="6_3forw"]
+[ext_resource type="PackedScene" uid="uid://cnapbejxxdkpf" path="res://objects/connectors/floor/floor_connector.tscn" id="6_u4g4g"]
+[ext_resource type="PackedScene" uid="uid://b8dgwpoftvv36" path="res://objects/level_geometry/resizable_wall/resizable_wall.tscn" id="7_3forw"]
+[ext_resource type="Resource" uid="uid://ubo6gp6yuy8c" path="res://rooms/level_0/vertical_hallway/defs/definition_3.tres" id="7_6yt4a"]
+
+[sub_resource type="Resource" id="Resource_bxtmp"]
+script = ExtResource("5_of66c")
+pathInRoom = NodePath("Connectors/FloorConnector")
+normal = 4
+cornerMin = Vector3i(-6, -2, -6)
+cornerMax = Vector3i(6, -2, 6)
+aabb = AABB(-3, -1.25, -3, 6, 0.5, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f40db"]
+resource_local_to_scene = true
+size = Vector3(6, 0.5, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fyxto"]
+resource_local_to_scene = true
+size = Vector3(6, 0.5, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_slfm1"]
+resource_local_to_scene = true
+size = Vector2(6.002, 6.002)
+
+[sub_resource type="Resource" id="Resource_4d7kb"]
+script = ExtResource("5_of66c")
+pathInRoom = NodePath("Connectors/CeilingConnector")
+normal = 5
+cornerMin = Vector3i(-6, 2, -6)
+cornerMax = Vector3i(6, 2, 6)
+aabb = AABB(-3, 0.75, -3, 6, 0.5, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_of66c"]
+resource_local_to_scene = true
+size = Vector3(6, 0.5, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u4g4g"]
+resource_local_to_scene = true
+size = Vector3(6, 0.5, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3forw"]
+resource_local_to_scene = true
+flip_faces = true
+size = Vector2(6.002, 6.002)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6yt4a"]
+resource_local_to_scene = true
+size = Vector3(8, 2, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bc2e7"]
+resource_local_to_scene = true
+size = Vector3(1, 2, 7)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l8hip"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l7wkd"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8g0pl"]
+resource_local_to_scene = true
+size = Vector2(1, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_35uah"]
+resource_local_to_scene = true
+size = Vector2(1, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4r8t7"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p12xx"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 2
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_rr2o2"]
+resource_local_to_scene = true
+size = Vector2(0.95, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_jlesu"]
+resource_local_to_scene = true
+size = Vector2(5.7, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_odpko"]
+resource_local_to_scene = true
+size = Vector2(0.95, 5.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wmu8i"]
+resource_local_to_scene = true
+size = Vector3(1, 2, 7)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5ub4y"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_esoyp"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ukgxe"]
+resource_local_to_scene = true
+size = Vector2(1, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2muwu"]
+resource_local_to_scene = true
+size = Vector2(1, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_s38b8"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_14m4h"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 2
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_3yyri"]
+resource_local_to_scene = true
+size = Vector2(0.95, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_5ckip"]
+resource_local_to_scene = true
+size = Vector2(5.7, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_odidl"]
+resource_local_to_scene = true
+size = Vector2(0.95, 5.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhxyk"]
+resource_local_to_scene = true
+size = Vector3(7, 2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7uc2l"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7t87l"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qkrhr"]
+resource_local_to_scene = true
+size = Vector2(6, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xd5vt"]
+resource_local_to_scene = true
+size = Vector2(6, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nni06"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ec6v0"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 2
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_7ewvc"]
+resource_local_to_scene = true
+size = Vector2(5.7, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_fnqfx"]
+resource_local_to_scene = true
+size = Vector2(0.95, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_3ir8f"]
+resource_local_to_scene = true
+size = Vector2(5.7, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x7tba"]
+resource_local_to_scene = true
+size = Vector3(7, 2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ur8on"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dfk6j"]
+resource_local_to_scene = true
+size = Vector2(1, 2)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_46o8k"]
+resource_local_to_scene = true
+size = Vector2(6, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a7om8"]
+resource_local_to_scene = true
+size = Vector2(6, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p4w1r"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5qvj7"]
+resource_local_to_scene = true
+size = Vector2(6, 2)
+orientation = 2
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_sf585"]
+resource_local_to_scene = true
+size = Vector2(5.7, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_5ockj"]
+resource_local_to_scene = true
+size = Vector2(0.95, 1.9)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_mlidh"]
+resource_local_to_scene = true
+size = Vector2(5.7, 0.95)
+
+[node name="RoomL0VerticalHallway" unique_id=1900576414 node_paths=PackedStringArray("floorConnector", "ceilingConnector", "resizableWallXNeg", "resizableWallXPos", "resizableWallZNeg", "resizableWallZPos", "boundsAABB") instance=ExtResource("1_mp54y")]
+script = ExtResource("2_guq4s")
+voxelStartHeight = 4
+voxelHeight = 4
+floorConnector = NodePath("Connectors/FloorConnector")
+ceilingConnector = NodePath("Connectors/CeilingConnector")
+resizableWallXNeg = NodePath("LevelGeometry/ResizeableWallXNeg")
+resizableWallXPos = NodePath("LevelGeometry/ResizeableWallXPos")
+resizableWallZNeg = NodePath("LevelGeometry/ResizeableWallZNeg")
+resizableWallZPos = NodePath("LevelGeometry/ResizeableWallZPos")
+boundsAABB = NodePath("Bounds/BoundsAABB")
+definitionCount = 4
+definitions = Array[ExtResource("2_f40db")]([ExtResource("3_fyxto"), ExtResource("5_u4g4g"), ExtResource("6_3forw"), ExtResource("7_6yt4a")])
+
+[node name="FloorConnector" parent="Connectors" parent_id_path=PackedInt32Array(1690603826) index="0" unique_id=674166013 instance=ExtResource("6_u4g4g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+voxelWidth = 12
+voxelHeight = 12
+voxelDepth = 1.0
+edgeGenWest = false
+edgeGenNorth = false
+edgeGenEast = false
+edgeGenSouth = false
+definition = SubResource("Resource_bxtmp")
+
+[node name="RectCollider" parent="Connectors/FloorConnector/Adjacent" parent_id_path=PackedInt32Array(674166013, 1418678597) index="0" unique_id=415124710]
+shape = SubResource("BoxShape3D_f40db")
+
+[node name="RectCollider" parent="Connectors/FloorConnector/Collider" parent_id_path=PackedInt32Array(674166013, 446596967) index="0" unique_id=813981425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_fyxto")
+
+[node name="Mesh" parent="Connectors/FloorConnector" index="2" unique_id=240402684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_slfm1")
+
+[node name="CeilingConnector" parent="Connectors" parent_id_path=PackedInt32Array(1690603826) index="1" unique_id=407118955 instance=ExtResource("4_slfm1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+voxelWidth = 12
+voxelHeight = 12
+voxelDepth = 1.0
+edgeGenWest = false
+edgeGenNorth = false
+edgeGenEast = false
+edgeGenSouth = false
+definition = SubResource("Resource_4d7kb")
+
+[node name="RectCollider" parent="Connectors/CeilingConnector/Adjacent" parent_id_path=PackedInt32Array(407118955, 1101334803) index="0" unique_id=415124710]
+shape = SubResource("BoxShape3D_of66c")
+
+[node name="RectCollider" parent="Connectors/CeilingConnector/Collider" parent_id_path=PackedInt32Array(407118955, 1707928833) index="0" unique_id=350048483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_u4g4g")
+
+[node name="Mesh" parent="Connectors/CeilingConnector" index="2" unique_id=103419973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("PlaneMesh_3forw")
+
+[node name="BoundsAABB" parent="Bounds" parent_id_path=PackedInt32Array(1272779199) index="0" unique_id=415124710]
+shape = SubResource("BoxShape3D_6yt4a")
+
+[node name="LevelGeometry" type="Node3D" parent="." index="6" unique_id=651681780]
+
+[node name="ResizeableWallXNeg" parent="LevelGeometry" index="0" unique_id=237774776 instance=ExtResource("7_3forw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 0)
+showXNeg = false
+showZNeg = false
+showZPos = false
+occludeZY = true
+voxelHeight = 4.0
+voxelDepth = 12.0
+extendCollisionZ = true
+
+[node name="CollisionShape3D" parent="LevelGeometry/ResizeableWallXNeg" index="0" unique_id=1479096797]
+shape = SubResource("BoxShape3D_bc2e7")
+
+[node name="MeshXNeg" parent="LevelGeometry/ResizeableWallXNeg" index="1" unique_id=1554681253]
+process_mode = 4
+visible = false
+mesh = SubResource("PlaneMesh_l8hip")
+
+[node name="MeshXPos" parent="LevelGeometry/ResizeableWallXNeg" index="2" unique_id=1811081783]
+mesh = SubResource("PlaneMesh_l7wkd")
+
+[node name="MeshYNeg" parent="LevelGeometry/ResizeableWallXNeg" index="3" unique_id=1238171000]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -1, 0)
+mesh = SubResource("PlaneMesh_8g0pl")
+
+[node name="MeshYPos" parent="LevelGeometry/ResizeableWallXNeg" index="4" unique_id=1955971628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("PlaneMesh_35uah")
+
+[node name="MeshZNeg" parent="LevelGeometry/ResizeableWallXNeg" index="5" unique_id=1109840084]
+process_mode = 4
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -3)
+visible = false
+mesh = SubResource("PlaneMesh_4r8t7")
+
+[node name="MeshZPos" parent="LevelGeometry/ResizeableWallXNeg" index="6" unique_id=764429269]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+visible = false
+mesh = SubResource("PlaneMesh_p12xx")
+
+[node name="OccluderXY" parent="LevelGeometry/ResizeableWallXNeg" index="7" unique_id=1522577169]
+occluder = SubResource("QuadOccluder3D_rr2o2")
+
+[node name="OccluderZY" parent="LevelGeometry/ResizeableWallXNeg" index="8" unique_id=867313267]
+process_mode = 0
+visible = true
+occluder = SubResource("QuadOccluder3D_jlesu")
+
+[node name="OccluderXZ" parent="LevelGeometry/ResizeableWallXNeg" index="9" unique_id=1263472784]
+occluder = SubResource("QuadOccluder3D_odpko")
+
+[node name="ResizeableWallXPos" parent="LevelGeometry" index="1" unique_id=125621079 instance=ExtResource("7_3forw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0)
+showXPos = false
+showZNeg = false
+showZPos = false
+occludeZY = true
+voxelHeight = 4.0
+voxelDepth = 12.0
+extendCollisionZ = true
+
+[node name="CollisionShape3D" parent="LevelGeometry/ResizeableWallXPos" index="0" unique_id=1479096797]
+shape = SubResource("BoxShape3D_wmu8i")
+
+[node name="MeshXNeg" parent="LevelGeometry/ResizeableWallXPos" index="1" unique_id=1554681253]
+mesh = SubResource("PlaneMesh_5ub4y")
+
+[node name="MeshXPos" parent="LevelGeometry/ResizeableWallXPos" index="2" unique_id=1811081783]
+process_mode = 4
+visible = false
+mesh = SubResource("PlaneMesh_esoyp")
+
+[node name="MeshYNeg" parent="LevelGeometry/ResizeableWallXPos" index="3" unique_id=1238171000]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -1, 0)
+mesh = SubResource("PlaneMesh_ukgxe")
+
+[node name="MeshYPos" parent="LevelGeometry/ResizeableWallXPos" index="4" unique_id=1955971628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("PlaneMesh_2muwu")
+
+[node name="MeshZNeg" parent="LevelGeometry/ResizeableWallXPos" index="5" unique_id=1109840084]
+process_mode = 4
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -3)
+visible = false
+mesh = SubResource("PlaneMesh_s38b8")
+
+[node name="MeshZPos" parent="LevelGeometry/ResizeableWallXPos" index="6" unique_id=764429269]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+visible = false
+mesh = SubResource("PlaneMesh_14m4h")
+
+[node name="OccluderXY" parent="LevelGeometry/ResizeableWallXPos" index="7" unique_id=1522577169]
+occluder = SubResource("QuadOccluder3D_3yyri")
+
+[node name="OccluderZY" parent="LevelGeometry/ResizeableWallXPos" index="8" unique_id=867313267]
+process_mode = 0
+visible = true
+occluder = SubResource("QuadOccluder3D_5ckip")
+
+[node name="OccluderXZ" parent="LevelGeometry/ResizeableWallXPos" index="9" unique_id=1263472784]
+occluder = SubResource("QuadOccluder3D_odidl")
+
+[node name="ResizeableWallZNeg" parent="LevelGeometry" index="2" unique_id=490344012 instance=ExtResource("7_3forw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+showXNeg = false
+showXPos = false
+showZNeg = false
+occludeXY = true
+voxelWidth = 12.0
+voxelHeight = 4.0
+extendCollisionX = true
+
+[node name="CollisionShape3D" parent="LevelGeometry/ResizeableWallZNeg" index="0" unique_id=1479096797]
+shape = SubResource("BoxShape3D_fhxyk")
+
+[node name="MeshXNeg" parent="LevelGeometry/ResizeableWallZNeg" index="1" unique_id=1554681253]
+process_mode = 4
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_7uc2l")
+
+[node name="MeshXPos" parent="LevelGeometry/ResizeableWallZNeg" index="2" unique_id=1811081783]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_7t87l")
+
+[node name="MeshYNeg" parent="LevelGeometry/ResizeableWallZNeg" index="3" unique_id=1238171000]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -1, 0)
+mesh = SubResource("PlaneMesh_qkrhr")
+
+[node name="MeshYPos" parent="LevelGeometry/ResizeableWallZNeg" index="4" unique_id=1955971628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("PlaneMesh_xd5vt")
+
+[node name="MeshZNeg" parent="LevelGeometry/ResizeableWallZNeg" index="5" unique_id=1109840084]
+process_mode = 4
+visible = false
+mesh = SubResource("PlaneMesh_nni06")
+
+[node name="MeshZPos" parent="LevelGeometry/ResizeableWallZNeg" index="6" unique_id=764429269]
+mesh = SubResource("PlaneMesh_ec6v0")
+
+[node name="OccluderXY" parent="LevelGeometry/ResizeableWallZNeg" index="7" unique_id=1522577169]
+process_mode = 0
+visible = true
+occluder = SubResource("QuadOccluder3D_7ewvc")
+
+[node name="OccluderZY" parent="LevelGeometry/ResizeableWallZNeg" index="8" unique_id=867313267]
+occluder = SubResource("QuadOccluder3D_fnqfx")
+
+[node name="OccluderXZ" parent="LevelGeometry/ResizeableWallZNeg" index="9" unique_id=1263472784]
+occluder = SubResource("QuadOccluder3D_3ir8f")
+
+[node name="ResizeableWallZPos" parent="LevelGeometry" index="3" unique_id=1086861235 instance=ExtResource("7_3forw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+showXNeg = false
+showXPos = false
+showZPos = false
+occludeXY = true
+voxelWidth = 12.0
+voxelHeight = 4.0
+extendCollisionX = true
+
+[node name="CollisionShape3D" parent="LevelGeometry/ResizeableWallZPos" index="0" unique_id=1479096797]
+shape = SubResource("BoxShape3D_x7tba")
+
+[node name="MeshXNeg" parent="LevelGeometry/ResizeableWallZPos" index="1" unique_id=1554681253]
+process_mode = 4
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_ur8on")
+
+[node name="MeshXPos" parent="LevelGeometry/ResizeableWallZPos" index="2" unique_id=1811081783]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_dfk6j")
+
+[node name="MeshYNeg" parent="LevelGeometry/ResizeableWallZPos" index="3" unique_id=1238171000]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -1, 0)
+mesh = SubResource("PlaneMesh_46o8k")
+
+[node name="MeshYPos" parent="LevelGeometry/ResizeableWallZPos" index="4" unique_id=1955971628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("PlaneMesh_a7om8")
+
+[node name="MeshZNeg" parent="LevelGeometry/ResizeableWallZPos" index="5" unique_id=1109840084]
+mesh = SubResource("PlaneMesh_p4w1r")
+
+[node name="MeshZPos" parent="LevelGeometry/ResizeableWallZPos" index="6" unique_id=764429269]
+process_mode = 4
+visible = false
+mesh = SubResource("PlaneMesh_5qvj7")
+
+[node name="OccluderXY" parent="LevelGeometry/ResizeableWallZPos" index="7" unique_id=1522577169]
+process_mode = 0
+visible = true
+occluder = SubResource("QuadOccluder3D_sf585")
+
+[node name="OccluderZY" parent="LevelGeometry/ResizeableWallZPos" index="8" unique_id=867313267]
+occluder = SubResource("QuadOccluder3D_5ockj")
+
+[node name="OccluderXZ" parent="LevelGeometry/ResizeableWallZPos" index="9" unique_id=1263472784]
+occluder = SubResource("QuadOccluder3D_mlidh")
+
+[editable path="Connectors/FloorConnector"]
+[editable path="Connectors/CeilingConnector"]
+[editable path="LevelGeometry/ResizeableWallXNeg"]
+[editable path="LevelGeometry/ResizeableWallXPos"]
+[editable path="LevelGeometry/ResizeableWallZNeg"]
+[editable path="LevelGeometry/ResizeableWallZPos"]

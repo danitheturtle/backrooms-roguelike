@@ -15,8 +15,11 @@ size = Vector2(1, 1)
 resource_local_to_scene = true
 size = Vector2(0.95, 0.95)
 
-[node name="ResizableFloor" unique_id=446596967 instance=ExtResource("1_v8bcu")]
+[node name="ResizableFloor" unique_id=446596967 node_paths=PackedStringArray("visibleMesh", "occluder", "collider") instance=ExtResource("1_v8bcu")]
 script = ExtResource("2_lcqnj")
+visibleMesh = NodePath("MeshInstance3D")
+occluder = NodePath("OccluderInstance3D")
+collider = NodePath("CollisionShape3D")
 defaultMaterial = ExtResource("3_an8xy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0" unique_id=1960740315]

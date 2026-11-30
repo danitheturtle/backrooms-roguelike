@@ -16,8 +16,11 @@ size = Vector2(1, 1)
 resource_local_to_scene = true
 size = Vector2(0.95, 0.95)
 
-[node name="ResizableCeiling" unique_id=446596967 instance=ExtResource("1_kl0oh")]
+[node name="ResizableCeiling" unique_id=446596967 node_paths=PackedStringArray("visibleMesh", "occluder", "collider") instance=ExtResource("1_kl0oh")]
 script = ExtResource("2_wpnce")
+visibleMesh = NodePath("MeshInstance3D")
+occluder = NodePath("OccluderInstance3D")
+collider = NodePath("CollisionShape3D")
 defaultMaterial = ExtResource("3_mge58")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="0" unique_id=2009969633]

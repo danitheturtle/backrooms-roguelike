@@ -4,24 +4,14 @@ extends Room
 
 @export var voxelStartLength: int = 4
 @export_range(2,32,1, "prefer_slider", "or_greater") var voxelLength: int = voxelStartLength: set = set_voxel_length
-
-var wallConnectorXPos: WallConnector
-var wallConnectorXNeg: WallConnector
-var resizableFloor: ResizableFloor
-var resizableCeiling: ResizableCeiling
-var resizableWallZPos: ResizableWall
-var resizableWallZNeg: ResizableWall
-var boundsAABB: CollisionShape3D
-
-func grab_refs() -> void:
-    super.grab_refs()
-    wallConnectorXPos = get_node("Connectors/WallConnectorXPos")
-    wallConnectorXNeg = get_node("Connectors/WallConnectorXNeg")
-    resizableFloor = get_node("LevelMeshes/ResizableFloor")
-    resizableCeiling = get_node("LevelMeshes/ResizableCeiling")
-    resizableWallZPos = get_node("LevelMeshes/ResizeableWallZPos")
-    resizableWallZNeg = get_node("LevelMeshes/ResizeableWallZNeg")
-    boundsAABB = get_node("Bounds/BoundsAABB")
+@export_group("Refs")
+@export var wallConnectorXPos: WallConnector
+@export var wallConnectorXNeg: WallConnector
+@export var resizableFloor: ResizableFloor
+@export var resizableCeiling: ResizableCeiling
+@export var resizableWallZPos: ResizableWall
+@export var resizableWallZNeg: ResizableWall
+@export var boundsAABB: CollisionShape3D
 
 func set_voxel_length(val: int) -> void:
     voxelLength = val

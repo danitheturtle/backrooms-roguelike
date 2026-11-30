@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://dpy0hhvf1jgg"]
+
+[ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="1_t1uis"]
+[ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_lcna2"]
+
+[sub_resource type="Resource" id="Resource_t1uis"]
+script = ExtResource("1_t1uis")
+pathInRoom = NodePath("Connectors/FloorConnector")
+normal = 4
+cornerMin = Vector3i(-6, -3, -6)
+cornerMax = Vector3i(6, -3, 6)
+aabb = AABB(-3, -1.75, -3, 6, 0.5, 6)
+
+[sub_resource type="Resource" id="Resource_lcna2"]
+script = ExtResource("1_t1uis")
+pathInRoom = NodePath("Connectors/CeilingConnector")
+normal = 5
+cornerMin = Vector3i(-6, 3, -6)
+cornerMax = Vector3i(6, 3, 6)
+aabb = AABB(-3, 1.25, -3, 6, 0.5, 6)
+
+[resource]
+script = ExtResource("2_lcna2")
+roomName = &"L0_vertical_hallway"
+scenePath = "res://rooms/level_0/vertical_hallway/room_L0_vertical_hallway.tscn"
+indexInScene = 1
+biomes = Dictionary[int, bool]({
+0: true
+})
+approximateBounds = AABB(-4, -1.5, -4, 8, 3, 8)
+bounds = Array[AABB]([AABB(-4, -1.5, -4, 8, 3, 8)])
+connectors = Array[ExtResource("1_t1uis")]([SubResource("Resource_t1uis"), SubResource("Resource_lcna2")])
+dynamicRoomData = Dictionary[StringName, Variant]({
+&"voxelHeight": 6
+})

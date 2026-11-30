@@ -27,29 +27,16 @@ extends ResizableGeometry
 @export var occludeXY: bool = false: set = set_occlude_xy
 @export var occludeZY: bool = false: set = set_occlude_zy
 @export var occludeXZ: bool = false: set = set_occlude_xz
-
-# each axis shares a surface mesh, only need to change one to change size
-var meshXNeg: MeshInstance3D
-var meshXPos: MeshInstance3D
-var meshYNeg: MeshInstance3D
-var meshYPos: MeshInstance3D
-var meshZNeg: MeshInstance3D
-var meshZPos: MeshInstance3D
-var occluderXY: OccluderInstance3D
-var occluderZY: OccluderInstance3D
-var occluderXZ: OccluderInstance3D
-
-func grab_refs() -> void:
-    super.grab_refs()
-    meshXNeg = get_node("MeshXNeg")
-    meshXPos = get_node("MeshXPos")
-    meshYNeg = get_node("MeshYNeg")
-    meshYPos = get_node("MeshYPos")
-    meshZNeg = get_node("MeshZNeg")
-    meshZPos = get_node("MeshZPos")
-    occluderXY = get_node("OccluderXY")
-    occluderZY = get_node("OccluderZY")
-    occluderXZ = get_node("OccluderXZ")
+@export_group("Refs")
+@export var meshXNeg: MeshInstance3D
+@export var meshXPos: MeshInstance3D
+@export var meshYNeg: MeshInstance3D
+@export var meshYPos: MeshInstance3D
+@export var meshZNeg: MeshInstance3D
+@export var meshZPos: MeshInstance3D
+@export var occluderXY: OccluderInstance3D
+@export var occluderZY: OccluderInstance3D
+@export var occluderXZ: OccluderInstance3D
 
 func set_width(val: float):
     width = val
@@ -57,6 +44,8 @@ func set_width(val: float):
     collider.shape.size.x = val + (0.0 if !extendCollisionX else 2.0 * extendCollisionLength)
     meshZNeg.mesh.size.x = val
     meshYNeg.mesh.size.x = val
+    meshZPos.mesh.size.x = val
+    meshYPos.mesh.size.x = val
     occluderXY.occluder.size.x = val * 0.95
     occluderXZ.occluder.size.x = val * 0.95
     meshXNeg.transform.origin.x = -val/2.0
