@@ -9,6 +9,7 @@ static func get_hover_materials(mesh: MeshInstance3D) -> Array[Material]:
     for nextMaterial in Utils.get_materials_on_mesh(mesh):
         var dupedHoverMaterial = HoverMaterialRef.duplicate()
         dupedHoverMaterial.next_pass = nextMaterial
+        dupedHoverMaterial.set_shader_parameter("outline_color", Const.COLOR_OUTLINE_TARGETABLE)
         hoverMaterials.append(dupedHoverMaterial)
     return hoverMaterials
 
@@ -41,15 +42,24 @@ func start_action() -> void: pass
 
 func process_action(_delta: float) -> void:
     targetedPoint = targetRayCast.get_collision_point()
-    if can_act():
-        var nextTargetRef = targetRayCast.get_collider()
-        if ref != nextTargetRef:
-            stop_action()
-            if (nextTargetRef != null && nextTargetRef.is_in_group("targetable")):
-                ref = nextTargetRef
-                ref.apply_hover_material()
-    #if pb.rope.can_place_rope():
-        #Utils.draw_point("ropePlacement", targetedPoint, Color.YELLOW)
+    if !can_act(): return
+    var nextTargetRef = targetRayCast.get_collider()
+    if ref != nextTargetRef:
+        stop_action()
+        if nextTargetRef != null && nextTargetRef.is_in_group(&"targetable"):
+            ref = nextTargetRef
+            match p.currentAction:
+                Player.PlayerAction.ROPE:
+                    if pb.rope.can_place_rope():
+                        ref.apply_hover_material(Const.COLOR_OUTLINE_ANCHORABLE)
+                    elif pb.rope.active && ref is Holdable && ref.mass <= p.MAX_GRAB_MASS:
+                        ref.apply_hover_material()
+                    elif ref.is_in_group(&"targetable") && !(ref is Holdable):
+                        ref.apply_hover_material()
+                Player.PlayerAction.FLASHLIGHT,Player.PlayerAction.HOLD:
+                    ref.apply_hover_material()
+    if pb.rope.can_place_rope():
+        Utils.draw_point("ropePlacement", targetedPoint, Color.YELLOW)
 
 func stop_action() -> void:
     reinit()
@@ -57,3 +67,12 @@ func stop_action() -> void:
 # some targetable things like buttons might be actavatable in states where holding isn't possible
 func stop_if_target_is_holdable():
     if ref is Holdable: stop_action()
+
+func on_player_action_switched(_nextAction: Player.PlayerAction) -> void:
+    if _nextAction == Player.PlayerAction.HOLD && ref != null && ref.is_in_group(&"targetable"):
+        ref.apply_hover_material(Const.COLOR_OUTLINE_TARGETABLE)
+    elif _nextAction == Player.PlayerAction.ROPE && !pb.rope.active && ref != null:
+        if ref.is_in_group(&"anchorable"):
+            ref.apply_hover_material(Const.COLOR_OUTLINE_ANCHORABLE)
+        elif ref.is_in_group(&"targetable"):
+            ref.clear_hover_material()

@@ -21,7 +21,7 @@ func _ready() -> void:
     LevelManager.reinit()
     # debug
     #mainMenu.on_tutorial_pressed.call_deferred()
-    mainMenu.on_new_game_pressed.call_deferred()
+    #mainMenu.on_new_game_pressed.call_deferred()
 
 func create_level_root() -> void:
     LevelManager.root = LevelRootScene.instantiate()
@@ -59,7 +59,7 @@ func on_tutorial_started() -> void:
     MenuManager.mainMenu.hide()
     MenuManager.hudMenu.show()
     MenuManager.hudMenu.process_mode = Node.PROCESS_MODE_PAUSABLE
-    InputManager.capture_mouse.call_deferred()
+    SignalBus.capture_mouse.emit()
 
 func on_game_exited() -> void:
     get_tree().quit()

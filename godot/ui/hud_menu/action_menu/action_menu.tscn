@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://p43j1n7j18gl"]
+
+[ext_resource type="PackedScene" uid="uid://cpes14py4coqc" path="res://ui/radial_menu/radial_menu.tscn" id="1_vvbu3"]
+[ext_resource type="Script" uid="uid://cbqi35p2emg8a" path="res://ui/hud_menu/action_menu/rope_button.gd" id="2_3kejb"]
+[ext_resource type="Texture2D" uid="uid://cfiyarx5phnm1" path="res://assets/ui/rope_icon.png" id="2_wrxpw"]
+[ext_resource type="Script" uid="uid://ct76tdoo58iys" path="res://ui/hud_menu/action_menu/hold_button.gd" id="3_jwmnd"]
+[ext_resource type="Script" uid="uid://o7tp6lrxgygl" path="res://ui/hud_menu/action_menu/flashlight_button.gd" id="4_c78kr"]
+[ext_resource type="Script" uid="uid://cn88d4jmo4mre" path="res://ui/hud_menu/action_menu/film_camera_button.gd" id="4_fntyk"]
+[ext_resource type="Texture2D" uid="uid://cr45waksrj0fs" path="res://assets/ui/hold_icon.png" id="4_jgk75"]
+[ext_resource type="Texture2D" uid="uid://ck2lmjtqsav82" path="res://assets/ui/film_camera.png" id="4_uvbf5"]
+[ext_resource type="Texture2D" uid="uid://bb78gv4mgck61" path="res://assets/ui/flashlight_icon.png" id="6_fntyk"]
+
+[node name="ActionMenu" unique_id=688702504 instance=ExtResource("1_vvbu3")]
+
+[node name="HoldButton" type="TextureButton" parent="." index="1" unique_id=54455696]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = ExtResource("4_jgk75")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_jwmnd")
+
+[node name="FilmCameraButton" type="TextureButton" parent="." index="2" unique_id=1157414642]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = ExtResource("4_uvbf5")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_fntyk")
+
+[node name="FlashlightButton" type="TextureButton" parent="." index="3" unique_id=1035956315]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = ExtResource("6_fntyk")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_c78kr")
+
+[node name="RopeButton" type="TextureButton" parent="." index="4" unique_id=43239450]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+action_mode = 0
+texture_normal = ExtResource("2_wrxpw")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_3kejb")

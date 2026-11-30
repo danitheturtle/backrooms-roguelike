@@ -2,18 +2,17 @@
 
 - 3 -&- fix connections
 	- temporarily disable uv offset at runtime, then add it back in once things are actually connecting
-	- ensure room definitions are accurate. potentially write tests and early-exit the bake if the room is invalid. Don't fail to save room, just set a default def with exclude from gen true
-- 8 -&- action wheel
 - 5 -&- you can ledge grab up into a ceiling, especially by spamming space and positioning the raycast at an edge. definitely need shapecasting
 - 5 -&-parent/child relationship for connections so only one of them generates the edges (and also doors when we get there)
+- 3 -&- add a vertical extendable room
 - 5 -&- add a greybox exit room
 - 5 -&- add another greybox exit room
 - 5 -&- add a greybox start room
-- 3 -&- add a vertical extendable room
 - 8 - film photography player behavior
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
 	- This lets us raise base light level while letting some areas be extra dark and some extra bright. Default should be midrange
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
+- 2 - dragging an object with ropes anchored to it automatically picks up the ropes
 - 5 - dragged object rotation (remove axis lock)
 - 8 - add position tweening, and don't make it linear or ease_in_out. currently the lack of animation between states plus lack of inertia makes the game feel like a prototype
 - 8 - loading screen, especially important for slower PCs and mobile

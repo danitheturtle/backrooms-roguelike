@@ -8,8 +8,6 @@ const cannotTransitionFrom: Array[StringName] = [&"climb", &"crawl", &"film_came
 const mutuallyExclusiveWith: Array[StringName] = [&"flashlight", &"jump", &"crouch"]
 
 var ropeRef: Rope
-## tracks whether this is the active action on the action wheel
-var ropeActionActive: bool = true
 ## player's carried rope ammo
 var ammo: float = 20.0
 ## track the toggle state of adjusting rope length while climbing or just swinging
@@ -27,7 +25,6 @@ func get_active() -> bool:
 func reinit() -> void:
     ropeRef = null
     ropeExtensionLocked = false
-    ropeActionActive = true # TODO action wheel shit
     minLength = 0.0
     maxLength = 1.0
 
@@ -103,7 +100,7 @@ func stop_action() -> void:
     reinit()
 
 func can_place_rope() -> bool:
-    return ropeActionActive && !active && pb.target.active && pb.target.ref.is_in_group(&"anchorable")
+    return p.currentAction == Player.PlayerAction.ROPE && !active && pb.target.active && pb.target.ref.is_in_group(&"anchorable")
 
 func place_new_rope(_anchoredToRef: PhysicsBody3D, _offset: Vector3) -> Rope:
     var newRope: Rope = RopeRes.instantiate()

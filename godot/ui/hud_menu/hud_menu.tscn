@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://clt4iyabv43li" path="res://assets/ui/crosshair.png" id="1_6k6t2"]
 [ext_resource type="Script" uid="uid://du6keckrlid2j" path="res://ui/hud_menu/hud_menu.gd" id="1_cg6vh"]
+[ext_resource type="PackedScene" uid="uid://p43j1n7j18gl" path="res://ui/hud_menu/action_menu/action_menu.tscn" id="3_cg6vh"]
+[ext_resource type="PackedScene" uid="uid://cg48bi11w8pdl" path="res://ui/hud_menu/active_action_display/active_action_display.tscn" id="4_40s3l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_068i4"]
 content_margin_left = 16.0
@@ -14,9 +16,11 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="HUDMenu" type="CanvasLayer" unique_id=401719110]
+[node name="HUDMenu" type="CanvasLayer" unique_id=401719110 node_paths=PackedStringArray("crosshair", "popup")]
 process_mode = 4
 script = ExtResource("1_cg6vh")
+crosshair = NodePath("MarginContainer/GridContainer/CenterContainer/Crosshair")
+popup = NodePath("MarginContainer/GridContainer/BottomContainer/PopupPanel")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1941558731]
 anchors_preset = 15
@@ -63,6 +67,9 @@ layout_mode = 2
 texture = ExtResource("1_6k6t2")
 stretch_mode = 2
 
+[node name="ActionMenu" parent="MarginContainer/GridContainer/CenterContainer" unique_id=688702504 instance=ExtResource("3_cg6vh")]
+layout_mode = 2
+
 [node name="CenterRightContainer" type="CenterContainer" parent="MarginContainer/GridContainer" unique_id=1407422479]
 layout_mode = 2
 size_flags_horizontal = 10
@@ -72,10 +79,6 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 10
-
-[node name="RopeAmmoLabel" type="Label" parent="MarginContainer/GridContainer/BottomLeftContainer" unique_id=1402411484]
-layout_mode = 2
-text = "Rope: 10"
 
 [node name="BottomContainer" type="FlowContainer" parent="MarginContainer/GridContainer" unique_id=1328831306]
 layout_mode = 2
@@ -93,3 +96,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_068i4")
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 10
+
+[node name="ActiveActionDisplay" parent="MarginContainer/GridContainer/BottomRightContainer" unique_id=1384642861 instance=ExtResource("4_40s3l")]
+layout_mode = 2

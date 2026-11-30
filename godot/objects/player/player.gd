@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Player
 
+enum PlayerAction { HOLD, FLASHLIGHT, ROPE, FILM_CAMERA }
+
 var behaviors: BehaviorState = BehaviorState.new(self)
 var b: BehaviorState:
     get: return behaviors
@@ -11,8 +13,8 @@ var b: BehaviorState:
 @export var SLOWED_SPEED: float = 1.5
 @export var EXTRA_SLOW_SPEED: float = 0.5
 @export var CLIMB_SPEED: float = 1.75
-@export var GRAB_SPEED: float = 2.0
-@export var SPRINT_GRAB_SPEED: float = 4.0
+@export var GRAB_SPEED: float = 2.5
+@export var SPRINT_GRAB_SPEED: float = 1.75
 
 @export var SHOVING_FORCE: float = 2.0
 @export var STRONGER_DOWNWARD_GRAVITY_THRESHOLD: float = 5.0
@@ -63,6 +65,8 @@ var sprintTimerStoppedAt: float
 var nearbyBodies: Dictionary[Node3D, bool] = {}
 # some objects change player controls contextually based on adjacency, eg ladders
 var adjacentRef: Node3D
+# player can switch actions via the action wheel. track here
+var currentAction: PlayerAction
 
 # defaults stored at runtime
 var standingHeight: float
@@ -79,6 +83,7 @@ func reinit() -> void:
     interactTimerStoppedAt = -1.0
     sprintTimerStoppedAt = -1.0
     adjacentRef = null
+    currentAction = PlayerAction.HOLD
     global_position = Vector3.ZERO
     global_rotation = Vector3.ZERO
     actionTimer.stop()
@@ -105,6 +110,8 @@ func _ready() -> void:
     actionTimer.timeout.connect(on_action_timer_ended)
     interactTimer.timeout.connect(on_interact_timer_ended)
     sprintTimer.timeout.connect(on_sprint_timer_ended)
+    SignalBus.release_mouse.connect(on_release_mouse)
+    SignalBus.player_action_switched.connect(on_player_action_switched)
     for nextBehavior: PlayerBehavior in b.all(): nextBehavior.player_ready()
     reinit()
 
@@ -155,7 +162,7 @@ func can_shape_change():
 
 func airtime_check(_delta: float):
     # if player is in the air for more than n seconds with very small velocity, stop colliding with game objects
-    if !b.unstuck.active && !b.jump.onFloorLastFrame && Utils.equalsf((lastPosition - global_transform.origin).length_squared(), 0.0, 0.00001):
+    if b.unstuck.can_act():
         airtimeAtZeroVelocity += _delta
         if airtimeAtZeroVelocity > MAX_UNMOVING_AIRTIME:
             b.unstuck.start_action()
@@ -227,6 +234,14 @@ func on_interact_timer_ended():
 func on_sprint_timer_ended():
     sprintTimerStoppedAt = sprintTimer.wait_time
 
+func on_release_mouse():
+    lookDir = Vector2.ZERO
+
+func on_player_action_switched(_nextAction: PlayerAction) -> void:
+    currentAction = _nextAction
+    for nextBehavior: PlayerBehavior in b.all():
+        nextBehavior.on_player_action_switched(_nextAction)
+
 func handle_mouse_input(event: InputEventMouseMotion) -> void:
     if InputManager.mouseCaptured:
         lookDir = event.screen_relative / 100.0
@@ -293,6 +308,11 @@ func handle_key_input(event: InputEvent ) -> void:
             b.grab.grabbedRef.activate()
         elif b.drag.active:
             b.drag.draggedRef.activate()
+        elif b.rope.active:
+            b.rope.toggle_extension_mode()
+        elif b.rope.can_place_rope():
+            adjacentRef = b.rope.place_new_rope(b.target.ref, b.target.ref.to_local(b.target.targetedPoint))
+            b.rope.start_action()
         eventHandled = true
     elif (event.is_action_released(&"action")):
         actionTimerStoppedAt = actionTimer.wait_time - actionTimer.time_left
@@ -306,14 +326,6 @@ func handle_key_input(event: InputEvent ) -> void:
                 b.flashlight.start_action()
             else:
                 b.flashlight.stop_action()
-        ## TODO action wheel
-        eventHandled = true
-    elif (event.is_action_released(&"rope_action")):
-        if b.rope.active:
-            b.rope.toggle_extension_mode()
-        elif b.rope.can_place_rope():
-            adjacentRef = b.rope.place_new_rope(b.target.ref, b.target.ref.to_local(b.target.targetedPoint))
-            b.rope.start_action()
         eventHandled = true
     elif (event.is_action_pressed(&"interact")):
         interactTimerStoppedAt = -1.0

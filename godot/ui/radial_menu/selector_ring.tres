@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cxrukx4vto81h"]
+
+[ext_resource type="Shader" uid="uid://cc1rla5koy2lr" path="res://ui/radial_menu/selector_ring.gdshader" id="1_un4u2"]
+
+[resource]
+shader = ExtResource("1_un4u2")
+shader_parameter/inner_radius = 0.25
+shader_parameter/snap = true
+shader_parameter/cursor_enabled = false
+shader_parameter/cursor_pos = 0.0
+shader_parameter/cursor_size = 1.570796
+shader_parameter/color_bg = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/color_fg = Color(0.6, 0.6, 0.6, 1)

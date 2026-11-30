@@ -31,6 +31,7 @@ func reinit() -> void:
 
 func can_act() -> bool:
     if (!active && pb.target.ref is Holdable && pb.none(cannotTransitionFrom) && pb.jump.onFloorLastFrame):
+        if p.currentAction == Player.PlayerAction.ROPE && !pb.rope.active: return false
         return not (pb.target.ref.mass > p.MAX_GRAB_MASS)
     else:
         return false
@@ -42,6 +43,8 @@ func start_action() -> void:
     grabbedRef.angular_damp = p.GRABBED_DAMP_FACTOR
     grabArm.spring_length = pb.target.ref.heldDistance
     grabArm.shape.radius = pb.target.ref.heldCollisionRadius
+    if p.currentAction != Player.PlayerAction.HOLD:
+        SignalBus.player_action_switched.emit(Player.PlayerAction.HOLD)
     # causes visual bug as spring arm rapidly shifts if we don't wait a frame
     await p.get_tree().process_frame
     justGrabbed = true

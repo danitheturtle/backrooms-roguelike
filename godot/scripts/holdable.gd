@@ -92,7 +92,13 @@ func on_rotate_start(): pass
 
 func on_rotate_stop(): pass
 
-func apply_hover_material() -> void:
+func update_hover_color(_hoverColor: Color) -> void:
+    for nextHoverMaterial: Material in hoverMaterials:
+        if nextHoverMaterial is ShaderMaterial:
+            nextHoverMaterial.set_shader_parameter("outline_color", _hoverColor)
+
+func apply_hover_material(_hoverColor: Color = Const.COLOR_OUTLINE_TARGETABLE) -> void:
+    update_hover_color(_hoverColor)
     Utils.apply_surface_overrides(meshInstance, hoverMaterials)
 
 func clear_hover_material() -> void:

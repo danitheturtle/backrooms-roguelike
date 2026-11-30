@@ -18,6 +18,14 @@ Asset sources:
 - Ceiling Vent 01 by Mehdi Shahsavan - CCA - https://skfb.ly/oZRwz
 - Wall Outlet 01 by Saandy - CCA - https://skfb.ly/oGwvY
 - Original wallpaper reference - RegularalyBlue - https://www.reddit.com/r/backrooms/comments/1knpsgp/i_found_a_roll_of_the_original_backrooms/
+- Cancel Icon by sbed - CC BY 3.0 - https://game-icons.net/1x1/sbed/cancel.html
+- Hand Icon by sbed - CC BY 3.0 - https://game-icons.net/1x1/sbed/hand.html
+- Plus Icon by sbed - CC BY 3.0 - https://game-icons.net/1x1/sbed/health-normal.html
+- Film Camera Icon by Delapouite - CC BY 3.0 - https://game-icons.net/1x1/delapouite/photo-camera.html
+- Flashlight Icon by Delapouite - CC BY 3.0 - https://game-icons.net/1x1/delapouite/flashlight.html
+- Info Icon by Delapouite - CC BY 3.0 - https://game-icons.net/1x1/delapouite/info.html
+- Reset Icon by Delapouite - CC BY 3.0 - https://game-icons.net/1x1/delapouite/anticlockwise-rotation.html
+- Rope Coil Icon by Delapouite - CC BY 3.0 - https://game-icons.net/1x1/delapouite/rope-coil.html
 - lowercase - song for OST by TheHugoCollective - using repo license
 - spookymallsong - song for OST by TheHugoCollective - using repo license
 - ambi-v3 (WIP title) - song for OST by Nola Drift - using repo license

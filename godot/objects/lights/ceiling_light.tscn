@@ -9,8 +9,11 @@ flip_faces = true
 size = Vector2(0.75, 0.75)
 center_offset = Vector3(0.375, -0.005, -0.375)
 
-[node name="CeilingLight" type="Node3D" unique_id=1957474247]
+[node name="CeilingLight" type="Node3D" unique_id=1957474247 node_paths=PackedStringArray("lightMesh", "primary", "bounce")]
 script = ExtResource("1_baok3")
+lightMesh = NodePath("Mesh")
+primary = NodePath("Primary")
+bounce = NodePath("Bounce")
 onMaterial = ExtResource("2_baok3")
 offMaterial = ExtResource("3_idj2a")
 
@@ -35,7 +38,7 @@ spot_range = 7.5
 spot_angle = 82.5
 
 [node name="Bounce" type="OmniLight3D" parent="." unique_id=2129061489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, -1.1, -0.375)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, -0.6, -0.375)
 light_color = Color(0.966, 0.929, 0.516, 1)
 light_energy = 0.5
 light_specular = 0.0

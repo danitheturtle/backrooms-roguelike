@@ -22,7 +22,7 @@ func reinit() -> void:
         draggedRef = null
 
 func can_act() -> bool:
-    if (!active && pb.target.ref is Holdable && pb.none(cannotTransitionFrom) && pb.jump.onFloorLastFrame):
+    if ((p.currentAction == Player.PlayerAction.HOLD || p.currentAction == Player.PlayerAction.FLASHLIGHT) && !active && pb.target.ref is Holdable && pb.none(cannotTransitionFrom) && pb.jump.onFloorLastFrame):
         return not (pb.target.ref.mass > p.MAX_DRAG_MASS || pb.target.ref.mass <= p.MAX_GRAB_MASS)
     else:
         return false
@@ -31,6 +31,8 @@ func start_action() -> void:
     if active: return
     draggedRef = pb.target.ref.interact_start(player)
     justDragged = true
+    if p.currentAction != Player.PlayerAction.HOLD:
+        SignalBus.player_action_switched.emit(Player.PlayerAction.HOLD)
     draggedPoint = draggedRef.to_local(pb.target.targetedPoint)
     pb.stop(mutuallyExclusiveWith)
 
