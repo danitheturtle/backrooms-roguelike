@@ -1,14 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://d1lrwgc8w1ni3"]
 
-[ext_resource type="Texture2D" uid="uid://da8x6xxqdjelg" path="res://assets/materials/Carpet01/Carpet01_albedo.png" id="1_l4s2p"]
-[ext_resource type="Texture2D" uid="uid://c4kl8eqykhiok" path="res://assets/materials/Carpet01/Carpet01_normal.png" id="2_t26y6"]
-[ext_resource type="Texture2D" uid="uid://bd2inbq16imyb" path="res://assets/materials/Carpet01/Carpet01_orm.png" id="3_5yu2p"]
+[ext_resource type="Texture2D" uid="uid://c47wbplv6obic" path="res://assets/materials/Carpet01/Carpet01_albedo.webp" id="1_mwt0v"]
+[ext_resource type="Texture2D" uid="uid://bx3bn1nwhr205" path="res://assets/materials/Carpet01/Carpet01_normal.webp" id="2_dm2y0"]
+[ext_resource type="Texture2D" uid="uid://bn4qlxko28l2w" path="res://assets/materials/Carpet01/Carpet01_orm.webp" id="3_qeex7"]
 
 [resource]
 albedo_color = Color(0.7294118, 0.6313726, 0.32941177, 1)
-albedo_texture = ExtResource("1_l4s2p")
-roughness_texture = ExtResource("3_5yu2p")
+albedo_texture = ExtResource("1_mwt0v")
+roughness_texture = ExtResource("3_qeex7")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("2_t26y6")
+normal_texture = ExtResource("2_dm2y0")
 uv1_triplanar = true

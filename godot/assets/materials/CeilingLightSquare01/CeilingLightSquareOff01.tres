@@ -1,16 +1,20 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cwstn063leu4l"]
 
-[ext_resource type="Texture2D" uid="uid://by1l5jjdlxfcm" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Color.jpg" id="1_3fcpd"]
-[ext_resource type="Texture2D" uid="uid://nxkbtd7dkdvb" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Metallic.jpg" id="3_4mps3"]
-[ext_resource type="Texture2D" uid="uid://cg1jou2i1bxik" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Normal.jpg" id="4_q2yil"]
-[ext_resource type="Texture2D" uid="uid://d12k5nn6nkey" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Roughness.jpg" id="5_6akob"]
+[ext_resource type="Texture2D" uid="uid://dijddq8y2hq6p" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Albedo.webp" id="1_j1op6"]
+[ext_resource type="Texture2D" uid="uid://cgacq8qfuspbg" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Emissive.webp" id="2_4mps3"]
+[ext_resource type="Texture2D" uid="uid://bw45pv6l1bbwn" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Height.webp" id="3_q2yil"]
+[ext_resource type="Texture2D" uid="uid://nqfi8q2eepnb" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Metallic.webp" id="4_6akob"]
+[ext_resource type="Texture2D" uid="uid://b4k0ix2vtgwyp" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Normal.webp" id="5_73wtr"]
+[ext_resource type="Texture2D" uid="uid://cnbslj5364s6" path="res://assets/materials/CeilingLightSquare01/CeilingLightSquare01_Roughness.webp" id="6_ji5yr"]
 
 [resource]
-albedo_texture = ExtResource("1_3fcpd")
+albedo_texture = ExtResource("1_j1op6")
 metallic = 1.0
-metallic_texture = ExtResource("3_4mps3")
-roughness_texture = ExtResource("5_6akob")
+metallic_texture = ExtResource("4_6akob")
+roughness_texture = ExtResource("6_ji5yr")
+emission_texture = ExtResource("2_4mps3")
 normal_enabled = true
-normal_texture = ExtResource("4_q2yil")
+normal_texture = ExtResource("5_73wtr")
+heightmap_texture = ExtResource("3_q2yil")
 uv1_scale = Vector3(0.665, 0.665, 0.665)
 uv1_triplanar = true

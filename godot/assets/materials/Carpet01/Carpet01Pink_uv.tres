@@ -1,8 +1,9 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://c8xi01tir8jqe"]
 
-[ext_resource type="Texture2D" uid="uid://da8x6xxqdjelg" path="res://assets/materials/Carpet01/Carpet01_albedo.png" id="1_j2a3q"]
-[ext_resource type="Texture2D" uid="uid://c4kl8eqykhiok" path="res://assets/materials/Carpet01/Carpet01_normal.png" id="2_5x5py"]
-[ext_resource type="Texture2D" uid="uid://bd2inbq16imyb" path="res://assets/materials/Carpet01/Carpet01_orm.png" id="3_y0sk7"]
+[ext_resource type="Texture2D" uid="uid://c47wbplv6obic" path="res://assets/materials/Carpet01/Carpet01_albedo.webp" id="1_j2a3q"]
+[ext_resource type="Texture2D" uid="uid://bx3bn1nwhr205" path="res://assets/materials/Carpet01/Carpet01_normal.webp" id="2_5x5py"]
+[ext_resource type="Texture2D" uid="uid://cnpiedb5btsby" path="res://assets/materials/Carpet01/Carpet01_height.webp" id="2_y0sk7"]
+[ext_resource type="Texture2D" uid="uid://bn4qlxko28l2w" path="res://assets/materials/Carpet01/Carpet01_orm.webp" id="3_y0sk7"]
 
 [resource]
 albedo_color = Color(0.65433514, 0.5569378, 0.48353893, 1)
@@ -11,4 +12,9 @@ roughness_texture = ExtResource("3_y0sk7")
 roughness_texture_channel = 1
 normal_enabled = true
 normal_texture = ExtResource("2_5x5py")
+heightmap_scale = 2.5
+heightmap_deep_parallax = true
+heightmap_min_layers = 8
+heightmap_max_layers = 32
+heightmap_texture = ExtResource("2_y0sk7")
 uv1_scale = Vector3(10, 10, 10)

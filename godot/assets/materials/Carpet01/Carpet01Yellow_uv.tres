@@ -1,17 +1,18 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dkub5aq63keux"]
 
-[ext_resource type="Texture2D" uid="uid://da8x6xxqdjelg" path="res://assets/materials/Carpet01/Carpet01_albedo.png" id="1_5c0kh"]
-[ext_resource type="Texture2D" uid="uid://cr45tqwp6daym" path="res://assets/materials/Carpet01/Carpet01_heightmap.png" id="2_roc6g"]
-[ext_resource type="Texture2D" uid="uid://c4kl8eqykhiok" path="res://assets/materials/Carpet01/Carpet01_normal.png" id="3_rt11b"]
-[ext_resource type="Texture2D" uid="uid://bd2inbq16imyb" path="res://assets/materials/Carpet01/Carpet01_orm.png" id="4_xf137"]
+[ext_resource type="Texture2D" uid="uid://c47wbplv6obic" path="res://assets/materials/Carpet01/Carpet01_albedo.webp" id="1_roc6g"]
+[ext_resource type="Texture2D" uid="uid://cnpiedb5btsby" path="res://assets/materials/Carpet01/Carpet01_height.webp" id="2_roc6g"]
+[ext_resource type="Texture2D" uid="uid://bx3bn1nwhr205" path="res://assets/materials/Carpet01/Carpet01_normal.webp" id="3_hxwkd"]
+[ext_resource type="Texture2D" uid="uid://bn4qlxko28l2w" path="res://assets/materials/Carpet01/Carpet01_orm.webp" id="4_f5c5n"]
 
 [resource]
 albedo_color = Color(0.7294118, 0.6313726, 0.32941177, 1)
-albedo_texture = ExtResource("1_5c0kh")
-roughness_texture = ExtResource("4_xf137")
+albedo_texture = ExtResource("1_roc6g")
+roughness_texture = ExtResource("4_f5c5n")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("3_rt11b")
+normal_texture = ExtResource("3_hxwkd")
+heightmap_enabled = true
 heightmap_scale = 2.5
 heightmap_deep_parallax = true
 heightmap_min_layers = 8

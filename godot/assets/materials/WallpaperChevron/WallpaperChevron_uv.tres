@@ -1,8 +1,8 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b68dmlxoefao5"]
 
-[ext_resource type="Texture2D" uid="uid://ccro3b8xqhc6a" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_albedo.png" id="1_51il2"]
-[ext_resource type="Texture2D" uid="uid://c84qrbuu8chgs" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_normal.png" id="2_381uy"]
-[ext_resource type="Texture2D" uid="uid://c30adbe706grk" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_orm.png" id="3_brysi"]
+[ext_resource type="Texture2D" uid="uid://b27aylv3egtjt" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_albedo.webp" id="1_51il2"]
+[ext_resource type="Texture2D" uid="uid://dteyjxuyepjsc" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_normal.webp" id="2_381uy"]
+[ext_resource type="Texture2D" uid="uid://bwimgpfh0meun" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_orm.webp" id="3_brysi"]
 
 [resource]
 albedo_texture = ExtResource("1_51il2")

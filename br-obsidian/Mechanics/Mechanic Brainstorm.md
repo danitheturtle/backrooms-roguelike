@@ -14,6 +14,7 @@
 * scan action that reveals all interactable objects color-coded by use
 * meta-progression ARG where the user has to do real cryptography and put clues together across many runs. once solved, similar to animal well, unlocks a way to teleport and spawn specific parts of the map. basically a cheat code but you've gotta unlock it.
 * Game is about finding unique "exits" and Finding one gives you a huge score boost
+* Something that can corrupt film to incentivize leaving shot film behind for later retrieval
 
 ##### Lighting
 Every light has a small chance to start flickering and/or go out. Some lights are permanently like this, others only start flickering once the player begins exploration.

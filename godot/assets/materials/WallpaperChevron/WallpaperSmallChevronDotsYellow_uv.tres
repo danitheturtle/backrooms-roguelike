@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ys38a6uiaw32"]
+
+[ext_resource type="Texture2D" uid="uid://p36tpj0dxgv6" path="res://assets/materials/WallpaperChevron/res/WallpaperSmallChevronDotsYellow_albedo.webp" id="1_u52k4"]
+[ext_resource type="Texture2D" uid="uid://dteyjxuyepjsc" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_normal.webp" id="2_jyy5l"]
+[ext_resource type="Texture2D" uid="uid://bn3id7xjfg3h3" path="res://assets/materials/WallpaperChevron/res/WallpaperSmallChevronDotsYellow_orm.webp" id="3_ew0vu"]
+
+[resource]
+albedo_texture = ExtResource("1_u52k4")
+roughness_texture = ExtResource("3_ew0vu")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("2_jyy5l")
+uv1_scale = Vector3(10, 10, 10)

@@ -1,14 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cjr3g3extn1fy"]
 
-[ext_resource type="Texture2D" uid="uid://ccro3b8xqhc6a" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_albedo.png" id="1"]
-[ext_resource type="Texture2D" uid="uid://c30adbe706grk" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_orm.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://c84qrbuu8chgs" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b27aylv3egtjt" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_albedo.webp" id="1_ueygf"]
+[ext_resource type="Texture2D" uid="uid://dteyjxuyepjsc" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_normal.webp" id="2_4q88y"]
+[ext_resource type="Texture2D" uid="uid://bwimgpfh0meun" path="res://assets/materials/WallpaperChevron/res/WallpaperChevron_orm.webp" id="3_3av3p"]
 
 [resource]
-albedo_texture = ExtResource("1")
-roughness_texture = ExtResource("2")
+albedo_texture = ExtResource("1_ueygf")
+roughness_texture = ExtResource("3_3av3p")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("3")
+normal_texture = ExtResource("2_4q88y")
 uv1_scale = Vector3(2, 2, 2)
 uv1_triplanar = true

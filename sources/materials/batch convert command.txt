@@ -1,0 +1,5 @@
+Single file for tuning:
+magick mogrify -format webp -quality 87 -define webp:filter-strength=10 -define webp:filter-sharpness=6 -define webp:sns-strength=25 -resize 50% fullres.png
+
+Batch job:
+find . -type f -regex ".*\.\(jpg\|jpeg\|png\)" -exec magick mogrify -format webp -quality 87 -define webp:filter-strength=10 -define webp:filter-sharpness=6 -define webp:sns-strength=25 -resize 50% {} \;

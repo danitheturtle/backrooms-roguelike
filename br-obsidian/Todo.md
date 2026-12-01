@@ -1,14 +1,22 @@
 & = targeting next update
 
-- 3 -&- fix connections
-	- temporarily disable uv offset at runtime, then add it back in once things are actually connecting
-- 5 -&-parent/child relationship for connections so only one of them generates the edges (and also doors when we get there)
+- fix connections
+	- 3 -&- vertical connections aren't forming
+	- 5 -&- combine connectionpair with adjacency detection for consistent hole punching
+	- 1 -&- remove UV offset wherever it exists on connections. it breaks hole punching
+	- 5 - incorporate UV offset into hole punching
+	- 5 -&-parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
+- 5 -&- Extend vault behavior for crawling into a hole that's above floor but below jump height
 - 5 -&- add a greybox exit room
-- 5 -&- add another greybox exit room
 - 5 -&- add a greybox start room
-- 8 - film photography player behavior
+- 8 - film photography player behavior that understands whats being photographed
+- 8 - Photo scoring system with tagging and multipliers
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
 	- This lets us raise base light level while letting some areas be extra dark and some extra bright. Default should be midrange
+* 5 - Material palettes.
+	* Each biome has a set of material slots (wall1, wall2, floor, ceiling, etc.) and a material palette tells those slots which material to use. One palette per room
+	* how do drop ceiling lights work? may need to exclude them 
+	* rooms get a palette whitelist and blacklist
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
 - 2 - dragging an object with ropes anchored to it automatically picks up the ropes
 - 5 - dragged object rotation (remove axis lock)
@@ -16,8 +24,9 @@
 - 8 - loading screen, especially important for slower PCs and mobile
 - 8 - add bhopping and adjust how sprint/jump speeds work https://adrianb.io/2015/02/14/bunnyhop.html
 * 8 - tutorial log from pause menu that shows you all tutorials you've seen
-- 13 - sound systems
+- 13 - sound systems, including music,sfx and spacial audio
 - 13 - navmesh + runtime generation for connections
+- 13 - Sub-generation
 - 13 - localization
 - 5 - save slot rename, sort by save time
 - 13 - final ui

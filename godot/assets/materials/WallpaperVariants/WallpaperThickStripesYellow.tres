@@ -1,8 +1,8 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cgcm030wj0q86"]
 
-[ext_resource type="Texture2D" uid="uid://ctxkh5e0k2bex" path="res://assets/materials/WallpaperVariants/res/WallpaperThickStripesYellow_albedo.png" id="1_edvrc"]
-[ext_resource type="Texture2D" uid="uid://c5nkm3t72oeq7" path="res://assets/materials/WallpaperVariants/res/Wallpaper_normal.png" id="2_wwcmg"]
-[ext_resource type="Texture2D" uid="uid://btyerfng8iy4p" path="res://assets/materials/WallpaperVariants/res/WallpaperThickStripes_orm.png" id="3_8ovgy"]
+[ext_resource type="Texture2D" uid="uid://dcp7r3jvbxsux" path="res://assets/materials/WallpaperVariants/res/WallpaperThickStripesYellow_albedo.webp" id="1_edvrc"]
+[ext_resource type="Texture2D" uid="uid://1h2rnr0ch7cl" path="res://assets/materials/WallpaperVariants/res/Wallpaper_normal.webp" id="2_wwcmg"]
+[ext_resource type="Texture2D" uid="uid://28cmi7gx81yl" path="res://assets/materials/WallpaperVariants/res/WallpaperThickStripes_orm.webp" id="3_8ovgy"]
 
 [resource]
 albedo_texture = ExtResource("1_edvrc")

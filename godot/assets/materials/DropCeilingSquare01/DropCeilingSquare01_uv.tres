@@ -1,15 +1,18 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cf2e4a2ek2mmg"]
 
-[ext_resource type="Texture2D" uid="uid://rs122om4fukd" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Color.jpg" id="1_gybn2"]
-[ext_resource type="Texture2D" uid="uid://baei1nfjjhxlu" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Metallic.jpg" id="2_mtu2f"]
-[ext_resource type="Texture2D" uid="uid://bye4u7b7krjye" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Normal.jpg" id="3_4eqp4"]
-[ext_resource type="Texture2D" uid="uid://2pgm5i7g3idl" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Roughness.jpg" id="4_ha0pp"]
+[ext_resource type="Texture2D" uid="uid://dl1lh35q2wp76" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Albedo.webp" id="1_mtu2f"]
+[ext_resource type="Texture2D" uid="uid://c50lljew3e1el" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Height.webp" id="2_4eqp4"]
+[ext_resource type="Texture2D" uid="uid://co31totkg71x8" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Metallic.webp" id="3_ha0pp"]
+[ext_resource type="Texture2D" uid="uid://ckn001c43m0jj" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Normal.webp" id="4_78l1t"]
+[ext_resource type="Texture2D" uid="uid://xbfbp6x11mt5" path="res://assets/materials/DropCeilingSquare01/DropCeilingSquare01_Roughness.webp" id="5_8fqig"]
 
 [resource]
-albedo_texture = ExtResource("1_gybn2")
+albedo_texture = ExtResource("1_mtu2f")
 metallic = 1.0
-metallic_texture = ExtResource("2_mtu2f")
-roughness_texture = ExtResource("4_ha0pp")
+metallic_texture = ExtResource("3_ha0pp")
+roughness_texture = ExtResource("5_8fqig")
 normal_enabled = true
-normal_texture = ExtResource("3_4eqp4")
+normal_texture = ExtResource("4_78l1t")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_4eqp4")
 uv1_scale = Vector3(6.65, 6.65, 6.65)

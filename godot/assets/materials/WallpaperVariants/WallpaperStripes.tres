@@ -1,12 +1,12 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b006v5gs3h365"]
 
-[ext_resource type="Texture2D" uid="uid://bilgwi6o35wby" path="res://assets/materials/WallpaperVariants/res/WallpaperStripes_albedo.png" id="1_sh7es"]
-[ext_resource type="Texture2D" uid="uid://c5nkm3t72oeq7" path="res://assets/materials/WallpaperVariants/res/Wallpaper_normal.png" id="2_y5bkt"]
-[ext_resource type="Texture2D" uid="uid://dulne7ip7k5cq" path="res://assets/materials/WallpaperVariants/res/WallpaperStripes_orm.png" id="3_y5bkt"]
+[ext_resource type="Texture2D" uid="uid://s6t8ecey5hjn" path="res://assets/materials/WallpaperVariants/res/WallpaperStripes_albedo.webp" id="1_sh7es"]
+[ext_resource type="Texture2D" uid="uid://1h2rnr0ch7cl" path="res://assets/materials/WallpaperVariants/res/Wallpaper_normal.webp" id="2_y5bkt"]
+[ext_resource type="Texture2D" uid="uid://ta0n3avdl07r" path="res://assets/materials/WallpaperVariants/res/WallpaperStripes_orm.webp" id="3_w7swc"]
 
 [resource]
 albedo_texture = ExtResource("1_sh7es")
-roughness_texture = ExtResource("3_y5bkt")
+roughness_texture = ExtResource("3_w7swc")
 roughness_texture_channel = 1
 normal_enabled = true
 normal_texture = ExtResource("2_y5bkt")
