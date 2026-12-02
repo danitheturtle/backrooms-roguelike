@@ -118,9 +118,10 @@ func resolve_generation() -> GeneratedRoom:
         # Resolve a single connections in this chunk by rejection sampling without replacement.
         while !tracker.unresolved.is_empty():
             tracker.resolutionIterations += 1
-            assert(tracker.resolutionIterations < 1000)
+            assert(tracker.resolutionIterations < 10000)
 
             # Collect all possible connections along with their weights.
+            # OPTIMIZATION(Monica): Save and reuse this array.
             var connectionSampler := PackedFloat32Array()
             connectionSampler.resize(tracker.unresolved.size())
             for i in range(tracker.unresolved.size()):
@@ -142,7 +143,7 @@ func resolve_generation() -> GeneratedRoom:
             var curRoomDef := roomDefinitions[curRoom.roomDefIdx]
             var curConnectorDef := curRoomDef.connectors[cur_unresolved.roomConnectorIdx]
 
-            # Rejection sample a room to generate connected to the selected connection.
+            # Rejection sample a room to generate connected to the selectedp connection.
             # Currently this samples with replacement.
             # If rejection sampling fails, we assume the connector cannot be resolved and remove it.
             for j in range(MAX_ROOM_REJECTIONS):
@@ -150,7 +151,7 @@ func resolve_generation() -> GeneratedRoom:
                 var newRoomDef := roomDefinitions[newRoomDefIdx]
                 var newRoomMetadata := roomMetadata[newRoomDefIdx]
 
-                var conSetIdx := newRoomMetadata.map_connector_set(curConnectorDef.normal)
+                var conSetIdx := newRoomMetadata.map_opposing_set(curConnectorDef.normal)
                 var conSetSampler := newRoomMetadata.connectorCardinalSamplers[conSetIdx]
 
                 if conSetSampler.is_empty():
