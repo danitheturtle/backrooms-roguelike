@@ -140,12 +140,6 @@ target_position = Vector3(0, -0.25, 0)
 collision_mask = 12
 hit_back_faces = false
 
-[node name="VaultSolverRayCast" type="RayCast3D" parent="." unique_id=565288757]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -0.65)
-target_position = Vector3(0, -0.45, 0)
-collision_mask = 13
-hit_back_faces = false
-
 [node name="ActionTimer" type="Timer" parent="." unique_id=946343371]
 process_callback = 0
 wait_time = 0.5
@@ -160,3 +154,5 @@ one_shot = true
 process_callback = 0
 wait_time = 0.5
 one_shot = true
+
+[node name="VaultPoint" type="Marker3D" parent="." unique_id=46822452]
