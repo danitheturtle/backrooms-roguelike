@@ -448,9 +448,9 @@ func handle_axis_input(event: InputEventJoypadMotion) -> void:
         eventHandled = true
     #If vectors are tiny, set to zero
     if (moveDir.length_squared() < 0.01):
-        moveDir = Vector2(0.0,0.0)
+        moveDir = Vector2.ZERO
     if (lookDir.length_squared() < 0.01):
-        lookDir = Vector2(0.0,0.0)
+        lookDir = Vector2.ZERO
     # tell game event was handled and stop propagating
     if (eventHandled):
         get_tree().root.set_input_as_handled()

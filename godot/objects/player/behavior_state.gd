@@ -13,6 +13,7 @@ var climb: ClimbBehavior
 var sprint: SprintBehavior
 var look: LookBehavior
 var move: MoveBehavior
+var shimmy: ShimmyBehavior
 var gravity: GravityBehavior
 var stairstep: StairstepBehavior
 var rope: RopeBehavior
@@ -41,6 +42,7 @@ func _init(_player: Player) -> void:
     sprint = SprintBehavior.new(_player)
     look = LookBehavior.new(_player)
     move = MoveBehavior.new(_player)
+    shimmy = ShimmyBehavior.new(_player)
     gravity = GravityBehavior.new(_player)
     rope = RopeBehavior.new(_player)
     stairstep = StairstepBehavior.new(_player)
@@ -59,7 +61,7 @@ func all() -> Array[PlayerBehavior]:
     return [
         stand, crouch, crawl, squeeze, # mutually-exclusive player size and collision changers
         vault, jump, # call order dependant; vaulting prevents jump
-        climb, sprint, look, move, gravity, rope, stairstep, # velocity modifying behaviors
+        climb, sprint, look, move, shimmy, gravity, rope, stairstep, # velocity modifying behaviors
         shove, target, throw, grab, rotate, drag, unstuck, # velocity inheriting behaviors
         film_camera, flashlight # non-physics behaviors
     ]

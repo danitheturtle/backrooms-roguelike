@@ -87,10 +87,6 @@ func vault_movement_query() -> VaultMovementQueryResult:
     var rampedLedgeRayQueryResult := spaceState.intersect_ray(rampedLedgeRayQuery)
     if !rampedLedgeRayQueryResult.is_empty():
         ledgePoint = Vector3(ledgePoint.x, rampedLedgeRayQueryResult.position.y, ledgePoint.z)
-    #debug draw
-    Utils.draw_point("ledgePoint", ledgePoint, Color.RED)
-    Utils.draw_line("ledgePointQuery", ledgePointRayQuery.from, ledgePointRayQuery.to, Color.AQUA)
-    Utils.draw_line("stairstepQuery", rampedLedgeRayQuery.from, rampedLedgeRayQuery.to, Color.BLUE_VIOLET)
     # raycast up from ledge point to determine if there's a ceiling
     var ceilingRayQuery: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
         ledgePoint + Vector3(0.0,MARGIN,0.0),
@@ -137,7 +133,7 @@ func vault_movement_query() -> VaultMovementQueryResult:
                 if shimmyQueryResult.is_empty():
                     ledgePoint = Vector3(radiusOffsetFromCollision.x, ledgePoint.y, radiusOffsetFromCollision.z)
                     # ledge size is 0.15 units
-                    var rayOffsetFromCollision: Vector3 = squeezeVaultQueryResult.point + squeezeVaultQueryResult.normal * 0.14
+                    var rayOffsetFromCollision: Vector3 = squeezeVaultQueryResult.point + squeezeVaultQueryResult.normal * (Const.LEDGE_WIDTH - MARGIN)
                     var rayCenterPos: Vector3 = Vector3(rayOffsetFromCollision.x, ledgePoint.y, rayOffsetFromCollision.z)
                     var ledgeRayQuery: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
                         rayCenterPos + Vector3.UP*0.1,

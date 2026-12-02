@@ -1,7 +1,6 @@
 & = targeting next update
 
 - fix connections
-	- 3 -&- vertical connections aren't forming
 	- 5 -&- combine connectionpair with adjacency detection for consistent hole punching
 	- 1 -&- remove UV offset wherever it exists on connections. it breaks hole punching
 	- 5 - incorporate UV offset into hole punching
