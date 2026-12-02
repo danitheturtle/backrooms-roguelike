@@ -1,6 +1,6 @@
 extends Node
 
-const oldestCompatibleConfigVersion: Array[int] = [0,0,2]
+const oldestCompatibleConfigVersion: Array[int] = [0,0,3]
 
 const defaults = {
     "General": {

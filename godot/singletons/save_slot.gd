@@ -1,6 +1,6 @@
 extends Node
 
-const oldestCompatibleSaveVersion: Array[int] = [0,0,2]
+const oldestCompatibleSaveVersion: Array[int] = [0,0,3]
 
 const savesRootPath = "user://saves"
 func slot_name(slotIndex: int) -> String:
