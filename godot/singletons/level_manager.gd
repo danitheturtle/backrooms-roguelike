@@ -65,7 +65,7 @@ func load_tutorial() -> void:
 
 # called at the start of a run
 func generate_initial_level() -> void:
-    var firstRoomInstance: GeneratedRoom = generator.reinit(0, State.rng.seed, 3)
+    var firstRoomInstance: GeneratedRoom = generator.reinit(0, State.rng.seed, 1)
     var firstRoom: Room = rooms[firstRoomInstance.roomName].instantiate()
     firstRoom.setup(firstRoomInstance)
     root.add_child(firstRoom)

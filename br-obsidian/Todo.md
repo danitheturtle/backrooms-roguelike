@@ -5,7 +5,6 @@
 	- 1 -&- remove UV offset wherever it exists on connections. it breaks hole punching
 	- 5 - incorporate UV offset into hole punching
 	- 5 -&-parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
-- 5 -&- Extend vault behavior for crawling into a hole that's above floor but below jump height
 - 5 -&- add a greybox exit room
 - 5 -&- add a greybox start room
 - 8 - film photography player behavior that understands whats being photographed
@@ -31,9 +30,11 @@
 - 13 - final ui
 
 Squeeze / Shimmy updates:
-- 5 -&- Hold key until in the state, then keep player squeezing until  there's enough space for them to stand. Even up on ledges
+- 2 - let player jump on ledges
+- 1 - a second squeeze input will unsqueeze even if still on ledge when there's room, causing the player to fall. running and jumping should also exit the shimmy state
+- 1 - players can enter and exit shimmy differently than they exit squeeze; figure out how to decouple the systems
 - 5 - When squeezing, constrain player camera 160 degrees along the axis of squeezing. For gaps where both sides are geometry, rotate towards player camera normal
-- 5 - if the player has room to unsqueeze but is against a wall they will stay squeezed, preventing other actions
+- 3 - unsqueeze the player once ledge detection finds a floor to stand on in the last point check
 
 Object Placement puzzles:
 - 1 -&- snap held prop into puzzle solution while still grabbing it if its close and within 30 deg
