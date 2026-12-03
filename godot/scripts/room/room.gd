@@ -11,6 +11,8 @@ var editorHelper: RoomEditorHelper = null
 var roomName: StringName = ""
 # change environmental ambient based on number of active lights
 @export var affectsAmbient: bool = true
+# prevent disabling this room based on distance to player
+@export var preventDisable: bool = false
 # more than 1 definition requires custom room class inheriting this one
 @export var definitionCount: int = 1
 # should the first definition's non-baked props be copied to other definitions
@@ -97,7 +99,7 @@ func _ready() -> void:
                     ownedPhysicsObjects.append(nextPhysicsObject)
 
 func _process(_delta: float) -> void:
-    if Engine.is_editor_hint() || isSubRoom: return
+    if Engine.is_editor_hint() || isSubRoom || preventDisable: return
     disableCheckCooldown -= _delta
     if disableCheckCooldown <= 0.0:
         disableCheckCooldown = DISTANCE_TO_PLAYER_CHECK_COOLDOWN
@@ -113,6 +115,7 @@ func enable_room() -> void:
         nextPhysicsObject.set_deferred("disabled", Node.PROCESS_MODE_INHERIT)
 
 func disable_room() -> void:
+    if preventDisable: return
     roomDisabled = true
     for nextPhysicsObject: CollisionObject3D in ownedPhysicsObjects:
         nextPhysicsObject.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)

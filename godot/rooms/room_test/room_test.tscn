@@ -27,6 +27,7 @@ resource_local_to_scene = true
 size = Vector3(49.5, 15, 38.75)
 
 [node name="RoomTest" unique_id=1900576414 instance=ExtResource("1_xurkv")]
+preventDisable = true
 definitions = Array[ExtResource("2_gwgcl")]([ExtResource("4_1f6oh")])
 
 [node name="Sofa03Physics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="0" unique_id=1565635138 instance=ExtResource("5_1f6oh")]
