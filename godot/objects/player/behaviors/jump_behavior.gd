@@ -1,8 +1,9 @@
 class_name JumpBehavior
 extends PlayerBehavior
 
-const cannotTransitionFrom: Array[StringName] = [&"vault", &"crouch", &"crawl", &"squeeze", &"film_camera", &"squeeze"]
-const mutuallyExclusiveWith: Array[StringName] = [&"drag", &"climb", &"rope"]
+const maybeTransitionFrom: Array[StringName] = [&"squeeze"]
+const cannotTransitionFrom: Array[StringName] = [&"vault", &"crouch", &"crawl", &"film_camera"]
+const mutuallyExclusiveWith: Array[StringName] = [&"drag", &"climb", &"rope", &"squeeze"]
 
 var unhandledInput: bool
 var onFloorLastFrame: bool
@@ -13,12 +14,18 @@ func reinit() -> void:
     onFloorLastFrame = true
 
 func can_act() -> bool:
-    return !active && pb.none(cannotTransitionFrom) && (onFloorLastFrame || pb.climb.active || pb.rope.active)
+    if active || pb.some(cannotTransitionFrom): return false
+    if (pb.climb.active || pb.rope.active): return true
+    if pb.some(maybeTransitionFrom):
+        return pb.shimmy.active
+    else:
+        return onFloorLastFrame
 
 func start_action() -> void:
     if active || unhandledInput: return
     active = true
     pb.stop(mutuallyExclusiveWith)
+    pb.stand.start_action()
     pb.target.stop_if_target_is_holdable()
     # TODO reduce if player just stopped climbing
     p.velocity += Vector3(0,p.JUMP_IMPULSE,0)

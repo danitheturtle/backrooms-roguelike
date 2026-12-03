@@ -181,7 +181,7 @@ func build_connectors() -> bool:
     return coplanarConnectors.size() > 0
 
 # duplicate reference collider and move it into position
-func new_collider(_position: Vector3, _size: Vector3):
+func new_collider(_position: Vector3, _size: Vector3) -> CollisionShape3D:
     var newCollider: CollisionShape3D = collider.duplicate()
     newCollider.shape = collider.shape.duplicate()
     staticBody.add_child(newCollider)

@@ -4,6 +4,12 @@ extends PlayerBehavior
 const cannotTransitionFrom: Array[StringName] = [&"crawl", &"vault", &"climb", &"rope", &"drag", &"grab"]
 const mutuallyExclusiveWith: Array[StringName] = [&"stand", &"sprint", &"crouch"]
 
+var justSqueezed: bool
+
+func reinit() -> void:
+    super.reinit()
+    justSqueezed = false
+
 func can_act() -> bool:
     if active: return false
     if (pb.none(cannotTransitionFrom) && !pb.crouch.active):
@@ -16,9 +22,14 @@ func can_act() -> bool:
 func start_action() -> void:
     if active: return
     active = true
+    justSqueezed = true
     pb.stop(mutuallyExclusiveWith)
     pb.target.stop_if_target_is_holdable()
     set_positions()
+
+func stop_action() -> void:
+    super.stop_action()
+    pb.shimmy.stop_action()
 
 func set_positions() -> void:
     p.set_default_positions()

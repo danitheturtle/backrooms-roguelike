@@ -10,7 +10,7 @@ func can_act() -> bool:
     if (pb.some(cannotTransitionFrom)):
         return false
     elif (pb.some(maybeTransitionFrom)):
-        return pb.stand.can_act()
+        return pb.shimmy.active || pb.stand.can_act()
     else:
         return pb.jump.onFloorLastFrame
 

@@ -300,7 +300,10 @@ func handle_key_input(event: InputEvent ) -> void:
             b.squeeze.start_action()
         eventHandled = true
     elif (event.is_action_released(&"squeeze")):
-        if (b.squeeze.active && b.stand.can_act()):
+        # shimmy works on a toggle
+        if (b.squeeze.justSqueezed && b.shimmy.active):
+            b.squeeze.justSqueezed = false
+        elif (b.squeeze.active && (b.stand.can_act() || b.shimmy.active)):
             b.stand.start_action()
         eventHandled = true
     elif (event.is_action_pressed(&"action")):

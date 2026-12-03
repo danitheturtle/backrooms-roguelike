@@ -8,7 +8,8 @@ const PLAYER_JUMP_HEIGHT: float = 3.0 * Const.VOXEL
 ## cast from above and in front of player
 const LEDGE_CAST_START_POS: Vector3 = Vector3(0.0,2.0,-0.65)
 ## cast to just below step height
-const LEDGE_CAST_END_POS: Vector3 = Vector3(0.0,0.249,-0.65)
+const LEDGE_CAST_END_POS: Vector3 = Vector3(0.0,0.20,-0.65)
+const LEDGE_CAST_MID_POS: Vector3 = LEDGE_CAST_START_POS + (LEDGE_CAST_END_POS - LEDGE_CAST_START_POS) * 0.5
 ## cast from step height
 const STAIR_CAST_START_POS: Vector3 = Vector3(0.0, 0.25, -0.5)
 ## cast to floor
@@ -62,13 +63,18 @@ func process_action(_delta: float) -> void:
 ## A series of shape and ray casts at the calculated destination to determine if player can vault. Expensive worst case
 func vault_movement_query() -> VaultMovementQueryResult:
     var spaceState = p.get_world_3d().direct_space_state
+    # cast from middle first to detect low-down holes
     var ledgePointRayQuery: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-        p.to_global(LEDGE_CAST_START_POS),
+        p.to_global(LEDGE_CAST_MID_POS),
         p.to_global(LEDGE_CAST_END_POS),
         0b00000000000000001101
     )
     ledgePointRayQuery.hit_back_faces = false
     var ledgePointRayQueryResult := spaceState.intersect_ray(ledgePointRayQuery)
+    # if nothing found from mid pos, cast again using full ray height
+    if ledgePointRayQueryResult.is_empty():
+        ledgePointRayQuery.from = LEDGE_CAST_START_POS
+        ledgePointRayQueryResult = spaceState.intersect_ray(ledgePointRayQuery)
     # make sure raycast has hit static geometry at a valid angle for floors ( > 40 deg)
     if ledgePointRayQueryResult.is_empty() || ledgePointRayQueryResult.normal.dot(Vector3.UP) < 0.66 || ledgePointRayQueryResult.collider is RigidBody3D:
         return VaultMovementQueryResult.INVALID

@@ -5,7 +5,6 @@
 	- 1 -&- remove UV offset wherever it exists on connections. it breaks hole punching
 	- 5 - incorporate UV offset into hole punching
 	- 5 -&-parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
-- 5 -&- collision performance problems
 - 5 -&- add a greybox exit room
 - 5 -&- add a greybox start room
 - 8 - film photography player behavior that understands whats being photographed
@@ -23,19 +22,13 @@
 - 8 - loading screen, especially important for slower PCs and mobile
 - 8 - add bhopping and adjust how sprint/jump speeds work https://adrianb.io/2015/02/14/bunnyhop.html
 * 8 - tutorial log from pause menu that shows you all tutorials you've seen
+- 5 - When squeezing, constrain player camera 160 degrees along the axis of squeezing. For gaps where both sides are geometry, rotate towards player camera normal
 - 13 - sound systems, including music,sfx and spacial audio
 - 13 - navmesh + runtime generation for connections
 - 13 - Sub-generation
 - 13 - localization
 - 5 - save slot rename, sort by save time
 - 13 - final ui
-
-Squeeze / Shimmy updates:
-- 2 - let player jump on ledges
-- 1 - a second squeeze input will unsqueeze even if still on ledge when there's room, causing the player to fall. running and jumping should also exit the shimmy state
-- 1 - players can enter and exit shimmy differently than they exit squeeze; figure out how to decouple the systems
-- 5 - When squeezing, constrain player camera 160 degrees along the axis of squeezing. For gaps where both sides are geometry, rotate towards player camera normal
-- 3 - unsqueeze the player once ledge detection finds a floor to stand on in the last point check
 
 Object Placement puzzles:
 - 1 -&- snap held prop into puzzle solution while still grabbing it if its close and within 30 deg
