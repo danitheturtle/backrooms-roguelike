@@ -1360,7 +1360,6 @@ size = Vector3(2.25, 2.5, 2.25)
 albedo_color = Color(0.8765005, 0, 0.06118556, 1)
 
 [node name="RoomTutorial" unique_id=1900576414 instance=ExtResource("1_xl1nk")]
-preventDisable = true
 definitions = Array[ExtResource("2_ta4gn")]([ExtResource("3_yk7cw")])
 
 [node name="FloorStaticBody" parent="Colliders" parent_id_path=PackedInt32Array(1940976534) index="0" unique_id=446596967 instance=ExtResource("5_2vefq")]

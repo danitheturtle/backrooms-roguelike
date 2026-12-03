@@ -3,7 +3,6 @@ extends Node3D
 class_name Room
 
 const DISTANCE_TO_PLAYER_CHECK_COOLDOWN: float = 0.25
-const DISABLE_RADIUS_SQUARED: float = Const.DISABLE_AROUND_PLAYER_RADIUS * Const.DISABLE_AROUND_PLAYER_RADIUS
 
 var editorHelper: RoomEditorHelper = null
 
@@ -40,6 +39,7 @@ var subRooms: Array[Room]
 var disableCheckCooldown: float
 var roomDisabled: bool
 var ownedPhysicsObjects: Array[CollisionObject3D]
+var disableRadiusSquared: float
 
 # per-instance levelgen output
 var generatedRoom: GeneratedRoom = null
@@ -71,6 +71,7 @@ func grab_refs() -> void:
     connectors = {}
     subRooms = []
     roomDisabled = false
+    disableRadiusSquared = 999999.0
     disableCheckCooldown = DISTANCE_TO_PLAYER_CHECK_COOLDOWN
     for nextConnector in get_node("%Connectors").get_children():
         if nextConnector is RoomConnector:
@@ -93,6 +94,8 @@ func _ready() -> void:
             editorHelper = RoomEditorHelper.new(self)
     else:
         if !isSubRoom:
+            var maxBoundsRadius = max(definitions[0].approximateBounds.size.x, definitions[0].approximateBounds.size.y, definitions[0].approximateBounds.size.z) * 0.5
+            disableRadiusSquared = Const.DISABLE_AROUND_PLAYER_RADIUS * Const.DISABLE_AROUND_PLAYER_RADIUS + maxBoundsRadius * maxBoundsRadius
             ownedPhysicsObjects = []
             for nextPhysicsObject in Utils.get_children_of_type(self, CollisionObject3D, true):
                 if nextPhysicsObject is CollisionObject3D:
@@ -104,9 +107,9 @@ func _process(_delta: float) -> void:
     if disableCheckCooldown <= 0.0:
         disableCheckCooldown = DISTANCE_TO_PLAYER_CHECK_COOLDOWN
         var toPlayerLengthSq = (State.player.global_position - global_position).length_squared()
-        if !roomDisabled && toPlayerLengthSq >= DISABLE_RADIUS_SQUARED:
+        if !roomDisabled && toPlayerLengthSq >= disableRadiusSquared:
             disable_room()
-        elif roomDisabled && toPlayerLengthSq <= DISABLE_RADIUS_SQUARED:
+        elif roomDisabled && toPlayerLengthSq <= disableRadiusSquared:
             enable_room()
 
 func enable_room() -> void:
