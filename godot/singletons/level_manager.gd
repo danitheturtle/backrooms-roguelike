@@ -118,8 +118,18 @@ func spawn_room(_generatedRoom: GeneratedRoom) -> void:
     # TODO why do we need to wait two frames on room spawn?
     await get_tree().process_frame
     await get_tree().process_frame
+    var storedProcessMode: Array[ProcessMode] = []
     for nextConnector: RoomConnector in connectorsToUpdate:
-        nextConnector.build_connectors()
+        storedProcessMode.append(nextConnector.staticBody.process_mode)
+        if nextConnector.staticBody.process_mode == Node.PROCESS_MODE_DISABLED:
+            nextConnector.adjacent.process_mode = Node.PROCESS_MODE_ALWAYS
+            nextConnector.staticBody.process_mode = Node.PROCESS_MODE_ALWAYS
+    await get_tree().process_frame
+    await get_tree().process_frame
+    for i: int in connectorsToUpdate.size():
+        connectorsToUpdate[i].build_connectors()
+        connectorsToUpdate[i].adjacent.set_deferred("process_mode", storedProcessMode[i])
+        connectorsToUpdate[i].staticBody.set_deferred("process_mode", storedProcessMode[i])
     spawningRoom = false
     room_spawned.emit(spawnedRoom)
 

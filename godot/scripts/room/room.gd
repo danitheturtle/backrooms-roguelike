@@ -94,7 +94,7 @@ func _ready() -> void:
             editorHelper = RoomEditorHelper.new(self)
     else:
         if !isSubRoom:
-            var maxBoundsRadius = max(definitions[0].approximateBounds.size.x, definitions[0].approximateBounds.size.y, definitions[0].approximateBounds.size.z) * 0.5
+            var maxBoundsRadius = max(definitions[generatedRoom.indexInScene].approximateBounds.size.x, definitions[generatedRoom.indexInScene].approximateBounds.size.y, definitions[generatedRoom.indexInScene].approximateBounds.size.z) * 0.5
             disableRadiusSquared = Const.DISABLE_AROUND_PLAYER_RADIUS * Const.DISABLE_AROUND_PLAYER_RADIUS + maxBoundsRadius * maxBoundsRadius
             ownedPhysicsObjects = []
             for nextPhysicsObject in Utils.get_children_of_type(self, CollisionObject3D, true):
@@ -115,7 +115,7 @@ func _process(_delta: float) -> void:
 func enable_room() -> void:
     roomDisabled = false
     for nextPhysicsObject: CollisionObject3D in ownedPhysicsObjects:
-        nextPhysicsObject.set_deferred("disabled", Node.PROCESS_MODE_INHERIT)
+        nextPhysicsObject.set_deferred("process_mode", Node.PROCESS_MODE_INHERIT)
 
 func disable_room() -> void:
     if preventDisable: return
