@@ -19,12 +19,8 @@ const mutuallyExclusiveWith: Array[StringName] = [&"sprint", &"flashlight"]
 
 enum VaultMovementQueryResult { VALID, CROUCH, SQUEEZE, INVALID }
 
-var vaultPoint: Marker3D
 var ledgePoint: Vector3
 var unhandledInput: bool
-
-func player_ready() -> void:
-    vaultPoint = p.get_node("VaultPoint")
 
 func reinit() -> void:
     active = false

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://b20vbfbaplyr6"]
+
+[ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="1_ahlum"]
+[ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_wksct"]
+
+[resource]
+script = ExtResource("2_wksct")
+excludeFromGeneration = true
+roomName = &"tutorial"
+scenePath = "res://rooms/room_tutorial/room_tutorial.tscn"
+approximateBounds = AABB(-4.75, -14.5, -3, 58.75, 26.75, 78)
+bounds = Array[AABB]([AABB(-4.75, -14.5, -3, 58.75, 26.75, 78)])

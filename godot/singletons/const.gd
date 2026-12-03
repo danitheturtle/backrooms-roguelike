@@ -4,12 +4,11 @@ extends Node
 const VOXEL: float = 0.5
 const HALF_VOXEL: float = VOXEL / 2.0
 const QUARTER_VOXEL: float = VOXEL / 4.0
+const CHUNK_VOXEL_SIDE_LEN: int = 128
+const CHUNK_WORLD_SIDE_LEN: float = CHUNK_VOXEL_SIDE_LEN * VOXEL
 const LEDGE_WIDTH: float = 0.15
 const AMBIENT_MAX: float = 0.4
-
-# generator constants
-const CHUNK_VOXEL_SIDE_LEN: int = 64
-const CHUNK_WORLD_SIDE_LEN: float = CHUNK_VOXEL_SIDE_LEN * VOXEL
+const DISABLE_AROUND_PLAYER_RADIUS: float = Const.CHUNK_WORLD_SIDE_LEN * 0.5
 
 # constant project settings (treat as const at runtime)
 var GAME_VERSION = ProjectSettings.get_setting("application/config/version")

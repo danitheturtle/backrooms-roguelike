@@ -2,6 +2,9 @@
 extends Node3D
 class_name Room
 
+const DISTANCE_TO_PLAYER_CHECK_COOLDOWN: float = 0.25
+const DISABLE_RADIUS_SQUARED: float = Const.DISABLE_AROUND_PLAYER_RADIUS * Const.DISABLE_AROUND_PLAYER_RADIUS
+
 var editorHelper: RoomEditorHelper = null
 
 # every room scene in the game has a unique name based on its filename
@@ -32,6 +35,9 @@ var props: Node3D
 var boundsArea: Area3D
 var connectors: Dictionary[NodePath, RoomConnector]
 var subRooms: Array[Room]
+var disableCheckCooldown: float
+var roomDisabled: bool
+var ownedPhysicsObjects: Array[CollisionObject3D]
 
 # per-instance levelgen output
 var generatedRoom: GeneratedRoom = null
@@ -62,6 +68,8 @@ func grab_refs() -> void:
     boundsArea = get_node("%Bounds")
     connectors = {}
     subRooms = []
+    roomDisabled = false
+    disableCheckCooldown = DISTANCE_TO_PLAYER_CHECK_COOLDOWN
     for nextConnector in get_node("%Connectors").get_children():
         if nextConnector is RoomConnector:
             connectors.set(get_path_to(nextConnector), nextConnector)
@@ -81,6 +89,33 @@ func _ready() -> void:
     if Engine.is_editor_hint():
         if !isSubRoom && editorHelper == null:
             editorHelper = RoomEditorHelper.new(self)
+    else:
+        if !isSubRoom:
+            ownedPhysicsObjects = []
+            for nextPhysicsObject in Utils.get_children_of_type(self, CollisionObject3D, true):
+                if nextPhysicsObject is CollisionObject3D:
+                    ownedPhysicsObjects.append(nextPhysicsObject)
+
+func _process(_delta: float) -> void:
+    if Engine.is_editor_hint() || isSubRoom: return
+    disableCheckCooldown -= _delta
+    if disableCheckCooldown <= 0.0:
+        disableCheckCooldown = DISTANCE_TO_PLAYER_CHECK_COOLDOWN
+        var toPlayerLengthSq = (State.player.global_position - global_position).length_squared()
+        if !roomDisabled && toPlayerLengthSq >= DISABLE_RADIUS_SQUARED:
+            disable_room()
+        elif roomDisabled && toPlayerLengthSq <= DISABLE_RADIUS_SQUARED:
+            enable_room()
+
+func enable_room() -> void:
+    roomDisabled = false
+    for nextPhysicsObject: CollisionObject3D in ownedPhysicsObjects:
+        nextPhysicsObject.set_deferred("disabled", Node.PROCESS_MODE_INHERIT)
+
+func disable_room() -> void:
+    roomDisabled = true
+    for nextPhysicsObject: CollisionObject3D in ownedPhysicsObjects:
+        nextPhysicsObject.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 
 func try_bake_definitions() -> void:
     if editorHelper != null: editorHelper.bake_room_definitions()
