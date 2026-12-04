@@ -1335,7 +1335,7 @@ rings = 4
 [sub_resource type="Curve3D" id="Curve3D_xqmaq"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3.7455015, 2.75, 4.36631, 0, 0, 0, 0, 0, 0, -5.276, 4.8633976, 7.390999, 0, 0, 0, 0, 0, 0, -5.5759983, 4.873971, 10.44445, 0, 0, 0, 0, 0, 0, -6.0759983, -5.3310003, 10.744003),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3.832921, 2.75, 4.306282, 0, 0, 0, 0, 0, 0, -5.276, 4.8633976, 7.390999, 0, 0, 0, 0, 0, 0, -5.5759983, 4.8578196, 10.426376, 0, 0, 0, 0, 0, 0, -6.0759983, -5.3310003, 11.494003),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0)
 }
 point_count = 5
@@ -2959,7 +2959,10 @@ shape = SubResource("BoxShape3D_xjy2d")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4749985, 6.625, -1.25)
 shape = SubResource("BoxShape3D_dxt4b")
 
-[node name="GeneratedOccluder" type="OccluderInstance3D" parent="Occluders" parent_id_path=PackedInt32Array(2028419292) index="0" unique_id=1408160546]
+[node name="Occluders" parent="." index="1" unique_id=2028419292]
+visible = false
+
+[node name="GeneratedOccluder" type="OccluderInstance3D" parent="Occluders" index="0" unique_id=1408160546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.75, 3.5, 38)
 occluder = ExtResource("8_7xnmx")
 
@@ -3201,19 +3204,7 @@ primaryRange = 9.5
 bounceRange = 10.0
 bounceOffset = Vector3(0.75, -0.8, -0.375)
 
-[node name="CeilingLight3" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="39" unique_id=905054539 instance=ExtResource("29_e7o7i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.225327, 7.25, 64.31612)
-lightOn = false
-primaryEnabled = false
-bounceEnabled = false
-
-[node name="CeilingLight4" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="40" unique_id=781038258 instance=ExtResource("29_e7o7i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.225327, 7.25, 67.31612)
-lightOn = false
-primaryEnabled = false
-bounceEnabled = false
-
-[node name="CeilingLight5" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="41" unique_id=1041599650 instance=ExtResource("29_e7o7i")]
+[node name="CeilingLight5" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="39" unique_id=1041599650 instance=ExtResource("29_e7o7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.025, 1.6, 54.75)
 lightColor = Color(0.8668276, 0.85949457, 0.4256445, 1)
 primaryIntensity = 2.0
@@ -3222,6 +3213,24 @@ shadowBias = 0.12
 bounceColor = Color(0.8887782, 0.8503176, 0.43175876, 1)
 bounceAttenuation = 0.8
 bounceRange = 5.0
+
+[node name="CeilingLightRectangle42" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="40" unique_id=1336772049 instance=ExtResource("8_iii1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.225, 7.25, 70.325)
+primaryRange = 8.5
+bounceRange = 9.5
+
+[node name="CeilingLightRectangle40" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="41" unique_id=1471030575 instance=ExtResource("8_iii1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.225, 7.25, 65.825)
+
+[node name="CeilingLightRectangle41" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="42" unique_id=1940148150 instance=ExtResource("8_iii1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.225, 17, 76.325)
+primaryRange = 11.0
+bounceRange = 11.0
+
+[node name="CeilingLightRectangle43" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="43" unique_id=1139890759 instance=ExtResource("8_iii1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.675, 11.75, 84.625)
+primaryRange = 7.0
+bounceRange = 8.5
 
 [node name="Sofa02" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="0" unique_id=308446481 instance=ExtResource("15_an542")]
 transform = Transform3D(-0.3125, 0.08373415, 1.2074072, -0.32352388, -1.2074072, -4.1750012e-09, 1.1662658, -0.31250012, 0.32352373, 38.25, -1.175, 47)
