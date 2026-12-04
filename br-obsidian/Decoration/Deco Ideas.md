@@ -28,6 +28,8 @@ those doors made of drywall that are flush with the wall that always look really
 printer that just keeps printing paper
 ceiling connector variant that requires the player to physically move a ceiling tile out of the way
 fax machine in the backrooms that spawns and people can just send shit to
+blockbuster video
+radioshack
 
 
 video:

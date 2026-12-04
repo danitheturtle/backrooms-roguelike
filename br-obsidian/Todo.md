@@ -4,7 +4,7 @@
 	- 5 -&- combine connectionpair with adjacency detection for consistent hole punching
 	- 1 -&- remove UV offset wherever it exists on connections. it breaks hole punching
 	- 5 - incorporate UV offset into hole punching
-	- 5 -&-parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
+	- 5 -parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
 - 5 -&- add a greybox exit room
 - 5 -&- add a greybox start room
 - 8 - film photography player behavior that understands whats being photographed
