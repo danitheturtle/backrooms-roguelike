@@ -94,12 +94,14 @@ func process_action(_delta: float) -> void:
     var scaledClimbSpeed: float = 0.0
     if !ropeExtensionLocked:
         scaledClimbSpeed = p.CLIMB_SPEED * velocityFromInput.normalized().dot(ropeRef.pivotArmDir)
+    
     # update target length based on input speed, clamp to current min/max
     targetLength = clamp(
         targetLength + scaledClimbSpeed * _delta, 
         max(minLength, ropeRef.length - MAX_TARGET_DIST_FROM_PLAYER),
         min(ropeRef.length + MAX_TARGET_DIST_FROM_PLAYER, maxLength)
     )
+    
     # keep player at target length of rope
     var speedOnRopeAxis: float = nextPlayerVelocity.dot(ropeRef.pivotArmDir)
     var nextFrameLength = ropeRef.length + speedOnRopeAxis * _delta
@@ -110,7 +112,6 @@ func process_action(_delta: float) -> void:
     
     # directly set final player velocity for this behavior
     p.velocity = nextPlayerVelocity
-    #Utils.draw_vector("playerVelocityEndOfRope", ropeRef.lastPoint, p.velocity, Color.BLUE)
 
 func stop_action() -> void:
     if !active: return
@@ -136,12 +137,10 @@ func get_harness_position() -> Vector3:
 
 ## get rope climb velocity from player input
 func get_velocity_from_input(_delta: float) -> Vector3:
+    #var pivotCenterAtLastHeight: Vector3 = Vector3(ropeRef.pivotPoint.x, ropeRef.lastPoint.y, ropeRef.pivotPoint.z)
     var pivotXZComponent: Vector3 = (ropeRef.pivotArmDir - pivotArmDotGravity * Const.GRAVITY_VECTOR)
     var pivotXZLength: float = pivotXZComponent.length()
-    var pivotXZNormalized: Vector3 = p.basis.z # use basis for pivot dir if close to center line
-    var atCenterLine: bool = pivotXZLength <= 0.01
-    if !atCenterLine:
-        pivotXZNormalized = pivotXZComponent / pivotXZLength
+    var pivotXZNormalized: Vector3 = pivotXZComponent / pivotXZLength
     # normal of plane player is climbing against. 
     var climbingAgainstNormal: Vector3 = pivotXZNormalized
     var moveComponent: Vector3 = Vector3(p.basis.x * p.moveDir.x + p.basis.z * p.moveDir.y).limit_length() * p.CLIMB_SPEED
@@ -149,20 +148,21 @@ func get_velocity_from_input(_delta: float) -> Vector3:
     var spaceState := p.get_world_3d().direct_space_state
     var wallClimbQuery := PhysicsRayQueryParameters3D.create(
         ropeRef.lastPoint,
-        ropeRef.lastPoint - pivotXZNormalized * 10.0,
+        ropeRef.lastPoint - pivotXZNormalized * 2.0,
         0b00000000000000001111
     )
     var wallClimbQueryResult := spaceState.intersect_ray(wallClimbQuery)
     if !wallClimbQueryResult.is_empty():
         climbingAgainstNormal = (wallClimbQueryResult.normal - wallClimbQueryResult.normal.dot(Const.GRAVITY_VECTOR) * Const.GRAVITY_VECTOR).normalized()
+    # found normal must be within 90 degrees of pivot dir
     var climbingAgainstDotPivotXZ: float = climbingAgainstNormal.dot(pivotXZNormalized)
     var validClimbWall: bool = climbingAgainstDotPivotXZ > 0.01
     var climbingAgainstDotMove: float = climbingAgainstNormal.dot(moveComponentNormalized)
     var ropeDirFullVelocity := (ropeRef.pivotArmDir * p.moveDirLength).limit_length() * p.CLIMB_SPEED
     var ropeDirVelocityComponent = ropeDirFullVelocity * climbingAgainstDotMove
+    if wallClimbQueryResult.is_empty():
+        ropeDirVelocityComponent = (ropeRef.pivotArmDir * p.moveDir.y).limit_length() * p.CLIMB_SPEED
     var movingTowardsPivot: bool = ropeDirVelocityComponent.dot(ropeRef.pivotArmDir) < 0
-    
-    
     # if length locked or above pivot, move normally at climb speed
     if (ropeExtensionLocked && !pb.jump.onFloorLastFrame) || !ropeRef.lastPointBelowPivot:
         return moveComponent
@@ -170,28 +170,17 @@ func get_velocity_from_input(_delta: float) -> Vector3:
         # activate vault if near to pivot and stop climbing up. vault behavior handles the last portion of climbup
         if !pb.vault.active && movingTowardsPivot && yDiff > p.standingHeight * 0.5 && yDiff < pb.vault.LEDGE_CAST_LENGTH:
             pb.vault.unhandledInput = true
-        
         if !pb.jump.onFloorLastFrame:
             if yDiff > p.standingHeight && climbAngleValid && validClimbWall || !movingTowardsPivot:
                 return moveComponent * sin(acos(climbingAgainstDotMove)) + ropeDirVelocityComponent
             else:
                 return Vector3.ZERO
         else:
-            var floorMoveWallQuery := PhysicsRayQueryParameters3D.create(
-                ropeRef.lastPoint + moveComponentNormalized * p.standingRadius,
-                ropeRef.lastPoint + moveComponentNormalized * (p.standingRadius + p.CLIMB_SPEED * p.moveDirLength * _delta),
-                0b00000000000000001111
-            )
-            var floorMoveWallQueryResult := spaceState.intersect_ray(floorMoveWallQuery)
-            if floorMoveWallQueryResult.is_empty():
+            if wallClimbQueryResult.is_empty():
                 if pivotXZLength > 0.1 || !movingTowardsPivot:
                     return moveComponent
                 else:
                     return moveComponent * sin(acos(climbingAgainstDotMove)) + ropeDirVelocityComponent
-            else:
-                climbingAgainstNormal = (floorMoveWallQueryResult.normal - floorMoveWallQueryResult.normal.dot(Const.GRAVITY_VECTOR) * Const.GRAVITY_VECTOR).normalized()
-            climbingAgainstDotPivotXZ = climbingAgainstNormal.dot(pivotXZNormalized)
-            validClimbWall = climbingAgainstDotPivotXZ > 0.01
             if !validClimbWall:
                 return Vector3.ZERO
             else:
@@ -199,6 +188,74 @@ func get_velocity_from_input(_delta: float) -> Vector3:
                     return moveComponent * sin(acos(climbingAgainstDotMove)) + ropeDirVelocityComponent
                 else:
                     return moveComponent * sin(acos(climbingAgainstDotMove)) + (pivotXZNormalized * p.moveDirLength).limit_length() * p.CLIMB_SPEED * climbingAgainstDotMove
+
+
+## get rope climb velocity from player input
+#func get_velocity_from_input(_delta: float) -> Vector3:
+    #var pivotXZComponent: Vector3 = (ropeRef.pivotArmDir - pivotArmDotGravity * Const.GRAVITY_VECTOR)
+    #var pivotXZLength: float = pivotXZComponent.length()
+    #var pivotXZNormalized: Vector3 = p.basis.z # use basis for pivot dir if close to center line
+    #var atCenterLine: bool = pivotXZLength <= 0.01
+    #if !atCenterLine:
+        #pivotXZNormalized = pivotXZComponent / pivotXZLength
+    ## normal of plane player is climbing against. 
+    #var climbingAgainstNormal: Vector3 = pivotXZNormalized
+    #var moveComponent: Vector3 = Vector3(p.basis.x * p.moveDir.x + p.basis.z * p.moveDir.y).limit_length() * p.CLIMB_SPEED
+    #var moveComponentNormalized: Vector3 = moveComponent.normalized()
+    #var spaceState := p.get_world_3d().direct_space_state
+    #var wallClimbQuery := PhysicsRayQueryParameters3D.create(
+        #ropeRef.lastPoint,
+        #ropeRef.lastPoint - pivotXZNormalized * 10.0,
+        #0b00000000000000001111
+    #)
+    #var wallClimbQueryResult := spaceState.intersect_ray(wallClimbQuery)
+    #if !wallClimbQueryResult.is_empty():
+        #climbingAgainstNormal = (wallClimbQueryResult.normal - wallClimbQueryResult.normal.dot(Const.GRAVITY_VECTOR) * Const.GRAVITY_VECTOR).normalized()
+    #var climbingAgainstDotPivotXZ: float = climbingAgainstNormal.dot(pivotXZNormalized)
+    #var validClimbWall: bool = climbingAgainstDotPivotXZ > 0.01
+    #var climbingAgainstDotMove: float = climbingAgainstNormal.dot(moveComponentNormalized)
+    #var ropeDirFullVelocity := (ropeRef.pivotArmDir * p.moveDirLength).limit_length() * p.CLIMB_SPEED
+    #var ropeDirVelocityComponent = ropeDirFullVelocity * climbingAgainstDotMove
+    #var movingTowardsPivot: bool = ropeDirVelocityComponent.dot(ropeRef.pivotArmDir) < 0
+    #
+    #
+    ## if length locked or above pivot, move normally at climb speed
+    #if (ropeExtensionLocked && !pb.jump.onFloorLastFrame) || !ropeRef.lastPointBelowPivot:
+        #return moveComponent
+    #else:
+        ## activate vault if near to pivot and stop climbing up. vault behavior handles the last portion of climbup
+        #if !pb.vault.active && movingTowardsPivot && yDiff > p.standingHeight * 0.5 && yDiff < pb.vault.LEDGE_CAST_LENGTH:
+            #pb.vault.unhandledInput = true
+        #
+        #if !pb.jump.onFloorLastFrame:
+            #if yDiff > p.standingHeight && climbAngleValid && validClimbWall || !movingTowardsPivot:
+                #return moveComponent * sin(acos(climbingAgainstDotMove)) + ropeDirVelocityComponent
+            #else:
+                #return Vector3.ZERO
+        #else:
+            #var floorMoveWallQuery := PhysicsRayQueryParameters3D.create(
+                #ropeRef.lastPoint + moveComponentNormalized * p.standingRadius,
+                #ropeRef.lastPoint + moveComponentNormalized * (p.standingRadius + p.CLIMB_SPEED * p.moveDirLength * _delta),
+                #0b00000000000000001111
+            #)
+            #var floorMoveWallQueryResult := spaceState.intersect_ray(floorMoveWallQuery)
+            #if floorMoveWallQueryResult.is_empty():
+                #if pivotXZLength > 0.1 || !movingTowardsPivot:
+                    #return moveComponent
+                #else:
+                    #return moveComponent * sin(acos(climbingAgainstDotMove)) + ropeDirVelocityComponent
+            #else:
+                #climbingAgainstNormal = (floorMoveWallQueryResult.normal - floorMoveWallQueryResult.normal.dot(Const.GRAVITY_VECTOR) * Const.GRAVITY_VECTOR).normalized()
+            #climbingAgainstDotPivotXZ = climbingAgainstNormal.dot(pivotXZNormalized)
+            #validClimbWall = climbingAgainstDotPivotXZ > 0.01
+            #if !validClimbWall:
+                #return Vector3.ZERO
+            #else:
+                #if climbAngleValid:
+                    #return moveComponent * sin(acos(climbingAgainstDotMove)) + ropeDirVelocityComponent
+                #else:
+                    #return moveComponent * sin(acos(climbingAgainstDotMove)) + (pivotXZNormalized * p.moveDirLength).limit_length() * p.CLIMB_SPEED * climbingAgainstDotMove
+
 
 ## Tangent acceleration that acts as a centering force while the player is below the pivot
 func get_tangent_acceleration(_delta: float) -> Vector3:
