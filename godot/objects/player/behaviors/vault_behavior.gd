@@ -10,6 +10,7 @@ const LEDGE_CAST_START_POS: Vector3 = Vector3(0.0,2.0,-0.65)
 ## cast to just below step height
 const LEDGE_CAST_END_POS: Vector3 = Vector3(0.0,0.20,-0.65)
 const LEDGE_CAST_MID_POS: Vector3 = LEDGE_CAST_START_POS + (LEDGE_CAST_END_POS - LEDGE_CAST_START_POS) * 0.5
+var LEDGE_CAST_LENGTH: float = (LEDGE_CAST_END_POS - LEDGE_CAST_START_POS).length()
 ## cast from step height
 const STAIR_CAST_START_POS: Vector3 = Vector3(0.0, 0.25, -0.5)
 ## cast to floor
@@ -73,7 +74,7 @@ func vault_movement_query() -> VaultMovementQueryResult:
     var ledgePointRayQueryResult := spaceState.intersect_ray(ledgePointRayQuery)
     # if nothing found from mid pos, cast again using full ray height
     if ledgePointRayQueryResult.is_empty():
-        ledgePointRayQuery.from = LEDGE_CAST_START_POS
+        ledgePointRayQuery.from = p.to_global(LEDGE_CAST_START_POS)
         ledgePointRayQueryResult = spaceState.intersect_ray(ledgePointRayQuery)
     # make sure raycast has hit static geometry at a valid angle for floors ( > 40 deg)
     if ledgePointRayQueryResult.is_empty() || ledgePointRayQueryResult.normal.dot(Vector3.UP) < 0.66 || ledgePointRayQueryResult.collider is RigidBody3D:

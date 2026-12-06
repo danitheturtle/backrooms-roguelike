@@ -22,5 +22,5 @@ func start_action() -> void:
     pb.stop(mutuallyExclusiveWith)
 
 func process_action(_delta: float) -> void:
-    if active && p.moveDir.length_squared() < 0.01 && !Input.is_action_pressed("sprint"):
+    if active && p.moveDirLength < 0.1 && !Input.is_action_pressed("sprint"):
         stop_action()
