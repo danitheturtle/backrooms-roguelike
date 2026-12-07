@@ -778,6 +778,9 @@ material_override = ExtResource("8_fwkoa")
 layers = 4
 material_override = ExtResource("8_veqol")
 
+[node name="wall_uv_000-col" parent="." index="206" unique_id=1443376546]
+material_override = ExtResource("8_veqol")
+
 [node name="wall_uv_001" parent="." index="207" unique_id=1440175696]
 layers = 4
 material_override = ExtResource("8_veqol")

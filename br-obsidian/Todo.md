@@ -16,6 +16,7 @@
 	* how do drop ceiling lights work? may need to exclude them 
 	* rooms get a palette whitelist and blacklist
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
+- 3 - (might be wrong) store ropePivotDir when player gets close and use it until the player backs away again. this will let us climb against the rope anchor even when player is directly below
 - 2 - dragging an object with ropes anchored to it automatically picks up the ropes
 - 5 - dragged object rotation (remove axis lock)
 - 8 - add position tweening, and don't make it linear or ease_in_out. currently the lack of animation between states plus lack of inertia makes the game feel like a prototype
@@ -37,4 +38,5 @@ Object Placement puzzles:
 - 3 -&- Make the code reusable
 
 Tutorial Layout Updates:
-- 5 -&- add rope climb, pickup, attach, descend section to final part of tutorial
+- 3 -&- script for if the player detaches from rope before they make it over the hump
+- 3 -&- finish attach and descend section
