@@ -319,8 +319,7 @@ func handle_key_input(event: InputEvent ) -> void:
         elif b.rope.active:
             b.rope.toggle_extension_mode()
         elif b.rope.can_place_rope():
-            adjacentRef = b.rope.place_new_rope(b.target.ref, b.target.ref.to_local(b.target.targetedPoint))
-            b.rope.start_action()
+            b.rope.place_and_grab_rope(b.target.ref)
         eventHandled = true
     elif (event.is_action_released(&"action")):
         actionTimerStoppedAt = actionTimer.wait_time - actionTimer.time_left
@@ -343,6 +342,8 @@ func handle_key_input(event: InputEvent ) -> void:
                 b.grab.start_action()
             elif b.drag.can_act():
                 b.drag.start_action()
+            elif b.rope.can_place_rope():
+                b.rope.place_and_grab_rope(b.target.ref)
             elif not b.target.ref is Holdable:
                 b.target.justInteracted = true
                 b.target.ref.interact_start(self)
@@ -431,7 +432,7 @@ func handle_key_input(event: InputEvent ) -> void:
         SignalBus.goto_pause_menu.emit()
         eventHandled = true
     moveDir = moveDir.normalized()
-    moveDirLength = 1.0
+    moveDirLength = moveDir.length()
     # tell game event was handled and stop propagating
     if (eventHandled):
         get_tree().root.set_input_as_handled()

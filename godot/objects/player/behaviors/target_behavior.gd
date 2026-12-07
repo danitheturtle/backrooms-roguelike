@@ -2,7 +2,7 @@ class_name TargetBehavior
 extends PlayerBehavior
 
 const HoverMaterialRef = preload("res://assets/materials/HoverOverObject/HoverOverObject.tres")
-const cannotTransitionFrom: Array[StringName] = [&"drag", &"grab", &"film_camera"]
+const cannotTransitionFrom: Array[StringName] = [&"sprint", &"drag", &"grab", &"film_camera"]
 
 static func get_hover_materials(mesh: MeshInstance3D) -> Array[Material]:
     var hoverMaterials: Array[Material] = []
@@ -58,8 +58,6 @@ func process_action(_delta: float) -> void:
                         ref.apply_hover_material()
                 Player.PlayerAction.FLASHLIGHT,Player.PlayerAction.HOLD:
                     ref.apply_hover_material()
-    if pb.rope.can_place_rope():
-        Utils.draw_point("ropePlacement", targetedPoint, Color.YELLOW)
 
 func stop_action() -> void:
     reinit()

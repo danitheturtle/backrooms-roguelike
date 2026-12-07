@@ -30,7 +30,7 @@ func stop_action() -> void:
     light.visible = false
 
 func on_player_action_switched(_nextAction: Player.PlayerAction) -> void:
-    if active:
+    if active && _nextAction == Player.PlayerAction.FLASHLIGHT:
         stop_action()
     elif can_act():
         start_action()

@@ -253,7 +253,7 @@ size = Vector3(7.75, 1, 3.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hgbmd"]
 resource_local_to_scene = true
-size = Vector3(5.75, 1, 9.5)
+size = Vector3(5.75, 1, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_60s4i"]
 resource_local_to_scene = true
@@ -301,11 +301,11 @@ size = Vector3(12, 1, 6.75)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2g8a2"]
 resource_local_to_scene = true
-size = Vector3(8.5, 1, 1)
+size = Vector3(7.5, 1, 2.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_limp7"]
 resource_local_to_scene = true
-size = Vector3(5.25, 1, 2)
+size = Vector3(6.25, 1, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ix02i"]
 resource_local_to_scene = true
@@ -313,11 +313,11 @@ size = Vector3(2.75, 1, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d1ehh"]
 resource_local_to_scene = true
-size = Vector3(9, 1, 5.75)
+size = Vector3(10, 1, 5.75)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kfaeu"]
 resource_local_to_scene = true
-size = Vector3(8.75, 1, 6.75)
+size = Vector3(7.5, 1, 5.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2iimu"]
 resource_local_to_scene = true
@@ -510,6 +510,10 @@ size = Vector3(5.25, 1, 4.75)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gm0a4"]
 resource_local_to_scene = true
 size = Vector3(6.25, 1, 10.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gydbg"]
+resource_local_to_scene = true
+size = Vector3(6.25, 1, 6.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_odkyl"]
 resource_local_to_scene = true
@@ -1009,7 +1013,7 @@ size = Vector3(1, 6.75, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_62sv4"]
 resource_local_to_scene = true
-size = Vector3(1, 5.75, 4.5)
+size = Vector3(1, 5.75, 2.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_asiov"]
 resource_local_to_scene = true
@@ -1989,7 +1993,7 @@ shape = SubResource("BoxShape3D_ry4k4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -10.5, 49.75)
 
 [node name="RectCollider" parent="Colliders/FloorStaticBody16" index="0" unique_id=940117696 instance=ExtResource("6_py2y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.875, 2.25, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.875, 2.25, -1.75)
 shape = SubResource("BoxShape3D_hgbmd")
 
 [node name="RectCollider2" parent="Colliders/FloorStaticBody16" index="1" unique_id=1319164456 instance=ExtResource("6_py2y4")]
@@ -2040,11 +2044,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 3, -1.125)
 shape = SubResource("BoxShape3D_460t1")
 
 [node name="RectCollider3" parent="Colliders/FloorStaticBody13" index="3" unique_id=1207329543 instance=ExtResource("6_py2y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3, 2.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, 3)
 shape = SubResource("BoxShape3D_2g8a2")
 
 [node name="RectCollider4" parent="Colliders/FloorStaticBody13" index="4" unique_id=1473418654 instance=ExtResource("6_py2y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.125, 3, 2.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.625, 3, 2.75)
 shape = SubResource("BoxShape3D_limp7")
 
 [node name="RectCollider5" parent="Colliders/FloorStaticBody13" index="5" unique_id=458627313 instance=ExtResource("6_py2y4")]
@@ -2052,14 +2056,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.875, 3, 2.75)
 shape = SubResource("BoxShape3D_ix02i")
 
 [node name="RectCollider6" parent="Colliders/FloorStaticBody13" index="6" unique_id=1964231817 instance=ExtResource("6_py2y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 3, 6.125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 3, 6.125)
 shape = SubResource("BoxShape3D_d1ehh")
 
 [node name="FloorStaticBody14" parent="Colliders" parent_id_path=PackedInt32Array(1940976534) index="14" unique_id=1176625689 instance=ExtResource("5_2vefq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.25, 2.25, 64.5)
 
 [node name="RectCollider" parent="Colliders/FloorStaticBody14" index="0" unique_id=1293591767 instance=ExtResource("6_py2y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.625, 0, 0.125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.875)
 shape = SubResource("BoxShape3D_kfaeu")
 
 [node name="RectCollider2" parent="Colliders/FloorStaticBody14" index="1" unique_id=1680563935 instance=ExtResource("6_py2y4")]
@@ -2293,23 +2297,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -2.25, 40.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, -0.125, 0.375)
 shape = SubResource("BoxShape3D_gm0a4")
 
-[node name="RectCollider2" parent="Colliders/CeilingStaticBody9" index="1" unique_id=1561809266 instance=ExtResource("6_py2y4")]
+[node name="RectCollider7" parent="Colliders/CeilingStaticBody9" index="1" unique_id=1098279379 instance=ExtResource("6_py2y4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, -0.7750001, 7.875)
+shape = SubResource("BoxShape3D_gydbg")
+
+[node name="RectCollider2" parent="Colliders/CeilingStaticBody9" index="2" unique_id=1561809266 instance=ExtResource("6_py2y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.625, -2.75, 8.625)
 shape = SubResource("BoxShape3D_odkyl")
 
-[node name="RectCollider3" parent="Colliders/CeilingStaticBody9" index="2" unique_id=1734513133 instance=ExtResource("6_py2y4")]
+[node name="RectCollider3" parent="Colliders/CeilingStaticBody9" index="3" unique_id=1734513133 instance=ExtResource("6_py2y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.875, -1.25, 7.5)
 shape = SubResource("BoxShape3D_wduws")
 
-[node name="RectCollider6" parent="Colliders/CeilingStaticBody9" index="3" unique_id=226814225 instance=ExtResource("6_py2y4")]
+[node name="RectCollider6" parent="Colliders/CeilingStaticBody9" index="4" unique_id=226814225 instance=ExtResource("6_py2y4")]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, -5.1098347, -1.5348349, 7.5)
 shape = SubResource("BoxShape3D_2yqly")
 
-[node name="RectCollider4" parent="Colliders/CeilingStaticBody9" index="4" unique_id=1814020711 instance=ExtResource("6_py2y4")]
+[node name="RectCollider4" parent="Colliders/CeilingStaticBody9" index="5" unique_id=1814020711 instance=ExtResource("6_py2y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.75, -3.5, 9.75)
 shape = SubResource("BoxShape3D_unafc")
 
-[node name="RectCollider5" parent="Colliders/CeilingStaticBody9" index="5" unique_id=2082213896 instance=ExtResource("6_py2y4")]
+[node name="RectCollider5" parent="Colliders/CeilingStaticBody9" index="6" unique_id=2082213896 instance=ExtResource("6_py2y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.375, -3.5625, 14.125)
 shape = SubResource("BoxShape3D_08woo")
 
@@ -2871,7 +2879,7 @@ shape = SubResource("BoxShape3D_lv0ir")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -7.25, 49.75)
 
 [node name="RectCollider" parent="Colliders/WallStaticBody34" index="0" unique_id=172621208 instance=ExtResource("6_py2y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 1.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0.625)
 shape = SubResource("BoxShape3D_62sv4")
 
 [node name="RectCollider2" parent="Colliders/WallStaticBody34" index="1" unique_id=1571015463 instance=ExtResource("6_py2y4")]
@@ -3406,7 +3414,10 @@ shape = SubResource("BoxShape3D_3a314")
 transform = Transform3D(0.61145467, 0, 0.79127944, 0, 1, 0, -0.79127944, 0, 0.61145467, -16.259876, -1, -14.0952835)
 shape = SubResource("BoxShape3D_pggfj")
 
-[node name="GeneratedOccluder" type="OccluderInstance3D" parent="Occluders" parent_id_path=PackedInt32Array(2028419292) index="0" unique_id=1408160546]
+[node name="Occluders" parent="." index="1" unique_id=2028419292]
+visible = false
+
+[node name="GeneratedOccluder" type="OccluderInstance3D" parent="Occluders" index="0" unique_id=1408160546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.75, 3.5, 38)
 occluder = ExtResource("8_7xnmx")
 

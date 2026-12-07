@@ -5,7 +5,7 @@ const RopeRes = preload("res://objects/rope/rope.tscn")
 const MAX_TARGET_DIST_FROM_PLAYER: float = Const.HALF_VOXEL
 
 const cannotTransitionFrom: Array[StringName] = [&"climb", &"crawl", &"film_camera", &"drag", &"squeeze", &"vault"]
-const mutuallyExclusiveWith: Array[StringName] = [&"flashlight", &"jump", &"crouch"]
+const mutuallyExclusiveWith: Array[StringName] = [&"jump", &"crouch"]
 
 var ropeRef: Rope
 ## player's carried rope ammo
@@ -116,6 +116,10 @@ func place_new_rope(_anchoredToRef: PhysicsBody3D, _offset: Vector3) -> Rope:
     _anchoredToRef.add_child(newRope)
     return newRope
 
+func place_and_grab_rope(_anchorRef: Node3D) -> void:
+    p.adjacentRef = place_new_rope(_anchorRef, _anchorRef.to_local(pb.target.targetedPoint))
+    start_action()
+
 func toggle_extension_mode() -> void:
     if pb.jump.onFloorLastFrame: return
     ropeExtensionLocked = !ropeExtensionLocked
@@ -174,8 +178,7 @@ func get_velocity_from_input(_delta: float) -> Vector3:
         var yDiff = ropeRef.pivotPoint.y - p.global_position.y
         
         # activate vault if near to pivot and stop climbing up. vault behavior handles the last portion of climbup
-        print(yDiff)
-        if pb.vault.can_act() && isMovingUp && yDiff > p.standingHeight * 0.5 && yDiff < pb.vault.LEDGE_CAST_LENGTH:
+        if pb.vault.can_act() && isMovingUp && yDiff > p.standingHeight * 0.85 && yDiff < pb.vault.LEDGE_CAST_LENGTH:
             pb.vault.unhandledInput = true
         
         # if not on floor
