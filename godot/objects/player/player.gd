@@ -19,7 +19,7 @@ var b: BehaviorState:
 @export var SHOVING_FORCE: float = 2.0
 @export var STRONGER_DOWNWARD_GRAVITY_THRESHOLD: float = 5.0
 @export var STRONGER_GRAVITY_MULTIPLIER: float = 2.0
-@export var ROPE_TANGENT_GRAVITY_MULTIPLIER: float = 20.0
+@export var ROPE_TANGENT_GRAVITY_MULTIPLIER: float = 10.0
 @export var JUMP_IMPULSE: float = 6.5
 @export var CROUCH_HEIGHT: float = 0.95
 @export var CRAWL_HEIGHT: float = 0.45
@@ -55,7 +55,9 @@ var b: BehaviorState:
 
 # local state
 var moveDir: Vector2
+var moveDirLength: float
 var lookDir: Vector2
+var lookDirLength: float
 var movePriority: Dictionary[StringName, bool]
 var airtimeAtZeroVelocity: float
 var lastPosition: Vector3
@@ -247,6 +249,7 @@ func on_player_action_switched(_nextAction: PlayerAction) -> void:
 func handle_mouse_input(event: InputEventMouseMotion) -> void:
     if InputManager.mouseCaptured:
         lookDir = event.screen_relative / 100.0
+        lookDirLength = lookDir.length()
         get_tree().root.set_input_as_handled()
 
 ## This is where the gamefeel secret sauce is cooked
@@ -428,6 +431,7 @@ func handle_key_input(event: InputEvent ) -> void:
         SignalBus.goto_pause_menu.emit()
         eventHandled = true
     moveDir = moveDir.normalized()
+    moveDirLength = 1.0
     # tell game event was handled and stop propagating
     if (eventHandled):
         get_tree().root.set_input_as_handled()
@@ -449,11 +453,15 @@ func handle_axis_input(event: InputEventJoypadMotion) -> void:
     if (event.is_action(&"camera_left") || event.is_action(&"camera_right")):
         lookDir = Vector2(event.axis_value, lookDir.y)
         eventHandled = true
+    moveDirLength = moveDir.length()
+    lookDirLength = lookDir.length()
     #If vectors are tiny, set to zero
-    if (moveDir.length_squared() < 0.01):
+    if (moveDirLength < 0.1):
         moveDir = Vector2.ZERO
-    if (lookDir.length_squared() < 0.01):
+        moveDirLength = 0.0
+    if (lookDirLength < 0.1):
         lookDir = Vector2.ZERO
+        lookDirLength = 0.0
     # tell game event was handled and stop propagating
     if (eventHandled):
         get_tree().root.set_input_as_handled()
