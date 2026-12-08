@@ -67,6 +67,10 @@ func interact_start(_player: Player) -> PhysicsBody3D:
     elif dragged:
         if physics_material_override != null:
             physics_material_override.friction = 0.0
+        for nextRope in Utils.get_children_of_type(self, Rope):
+            if nextRope is Rope:
+                nextRope.anchor.interact_start(player)
+                nextRope.anchor.interact_stop()
     return self
 
 func add_collision_exception(_body: Node3D) -> void:

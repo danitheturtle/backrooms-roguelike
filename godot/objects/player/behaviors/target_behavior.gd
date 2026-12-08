@@ -46,7 +46,7 @@ func process_action(_delta: float) -> void:
     var nextTargetRef = targetRayCast.get_collider()
     if ref != nextTargetRef:
         stop_action()
-        if nextTargetRef != null && nextTargetRef.is_in_group(&"targetable"):
+        if nextTargetRef != null && nextTargetRef.is_in_group(&"targetable") && nextTargetRef != pb.climb.climbedRef:
             ref = nextTargetRef
             match p.currentAction:
                 Player.PlayerAction.ROPE:
@@ -70,7 +70,7 @@ func on_player_action_switched(_nextAction: Player.PlayerAction) -> void:
     if _nextAction == Player.PlayerAction.HOLD && ref != null && ref.is_in_group(&"targetable"):
         ref.apply_hover_material(Const.COLOR_OUTLINE_TARGETABLE)
     elif _nextAction == Player.PlayerAction.ROPE && !pb.rope.active && ref != null:
-        if ref.is_in_group(&"anchorable"):
+        if ref.is_in_group(&"anchorable") && pb.rope.can_place_rope():
             ref.apply_hover_material(Const.COLOR_OUTLINE_ANCHORABLE)
         elif ref.is_in_group(&"targetable"):
             ref.clear_hover_material()

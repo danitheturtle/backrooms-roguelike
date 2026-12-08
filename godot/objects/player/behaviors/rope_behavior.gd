@@ -9,7 +9,7 @@ const mutuallyExclusiveWith: Array[StringName] = [&"jump", &"crouch"]
 
 var ropeRef: Rope
 ## player's carried rope ammo
-var ammo: float = 20.0
+var ammo: float = 0.0
 ## track the toggle state of adjusting rope length while climbing or just swinging
 var ropeExtensionLocked: bool = false
 
@@ -18,6 +18,7 @@ var lengthOnAttach: float
 var targetLength: float
 var maxLength: float
 var minLength: float
+var previousPlayerAction: Player.PlayerAction
 
 func get_active() -> bool:
     return ropeRef != null
@@ -53,6 +54,9 @@ func start_action() -> void:
     targetLength = lengthOnAttach
     maxLength = lengthOnAttach + ammoOnAttach
     ropeExtensionLocked = false
+    previousPlayerAction = p.currentAction
+    if p.currentAction != Player.PlayerAction.ROPE:
+        SignalBus.player_action_switched.emit(Player.PlayerAction.ROPE)
 
 var angleFromGravityVector
 func process_action(_delta: float) -> void:
@@ -104,10 +108,12 @@ func process_action(_delta: float) -> void:
 
 func stop_action() -> void:
     if !active: return
+    if previousPlayerAction != Player.PlayerAction.ROPE && p.currentAction != previousPlayerAction:
+        SignalBus.player_action_switched.emit(previousPlayerAction)
     reinit()
 
 func can_place_rope() -> bool:
-    return p.currentAction == Player.PlayerAction.ROPE && !active && pb.target.active && pb.target.ref.is_in_group(&"anchorable")
+    return p.currentAction == Player.PlayerAction.ROPE && !active && ammo > 0.0 && pb.target.active && pb.target.ref.is_in_group(&"anchorable")
 
 func place_new_rope(_anchoredToRef: PhysicsBody3D, _offset: Vector3) -> Rope:
     var newRope: Rope = RopeRes.instantiate()

@@ -31,6 +31,8 @@ func start_action() -> void:
         climbCurve = climbPath.curve
         active = true
         pb.stop(mutuallyExclusiveWith)
+        if pb.target.ref == p.adjacentRef:
+            pb.target.stop_action()
         if pb.grab.active:
             climbedRef.add_collision_exception(pb.grab.grabbedRef)
 

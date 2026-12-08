@@ -297,6 +297,10 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_pressed(&"crawl")):
         if b.crawl.can_act():
             b.crawl.start_action()
+        elif b.crawl.active && b.crouch.can_act():
+            b.crawl.stop_action()
+            b.crouch.tryStandAfterCrouching = true
+            b.crouch.start_action()
         eventHandled = true
     elif (event.is_action_pressed(&"squeeze")):
         if (b.squeeze.can_act()):
