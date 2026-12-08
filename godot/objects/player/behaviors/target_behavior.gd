@@ -24,6 +24,10 @@ func get_active() -> bool: return ref != null
 
 func set_active(_nextVal: bool) -> void: pass
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"target"
+
 func player_ready() -> void:
     targetRayCast = p.get_node("Camera/TargetRayCast")
     targetRayCast.target_position.z = -p.TARGETING_DISTANCE
@@ -33,12 +37,14 @@ func reinit() -> void:
     justInteracted = false
     if ref != null:
         ref.clear_hover_material()
+        p.behavior_stopped.emit(behaviorName)
     ref = null
 
 func can_act() -> bool:
     return pb.none(cannotTransitionFrom)
 
-func start_action() -> void: pass
+func start_action() -> void:
+    p.behavior_started.emit(behaviorName)
 
 func process_action(_delta: float) -> void:
     targetedPoint = targetRayCast.get_collision_point()
@@ -48,6 +54,7 @@ func process_action(_delta: float) -> void:
         stop_action()
         if nextTargetRef != null && nextTargetRef.is_in_group(&"targetable") && nextTargetRef != pb.climb.climbedRef:
             ref = nextTargetRef
+            start_action()
             match p.currentAction:
                 Player.PlayerAction.ROPE:
                     if pb.rope.can_place_rope():
@@ -66,7 +73,7 @@ func stop_action() -> void:
 func stop_if_target_is_holdable():
     if ref is Holdable: stop_action()
 
-func on_player_action_switched(_nextAction: Player.PlayerAction) -> void:
+func on_action_switched(_nextAction: Player.PlayerAction) -> void:
     if _nextAction == Player.PlayerAction.HOLD && ref != null && ref.is_in_group(&"targetable"):
         ref.apply_hover_material(Const.COLOR_OUTLINE_TARGETABLE)
     elif _nextAction == Player.PlayerAction.ROPE && !pb.rope.active && ref != null:

@@ -24,6 +24,10 @@ enum VaultMovementQueryResult { VALID, CROUCH, SQUEEZE, INVALID }
 var ledgePoint: Vector3
 var unhandledInput: bool
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"vault"
+
 func reinit() -> void:
     active = false
     unhandledInput = false
@@ -46,6 +50,7 @@ func start_action():
     tween.set_trans(Tween.TRANS_SINE)
     tween.tween_method(bezier_move.bind(start, mid, destination + Vector3(0.0, MARGIN, 0.0)), 0.0, 1.0, p.VAULT_DURATION)
     tween.tween_callback(stop_action)
+    p.behavior_started.emit(behaviorName)
 
 func process_action(_delta: float) -> void:
     if !active && unhandledInput:

@@ -6,6 +6,10 @@ const cannotTransitionFrom: Array[StringName] = [&"vault", &"climb", &"rope"]
 
 var exceptedBodies: Dictionary[CollisionObject3D, bool]
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"unstuck"
+
 func reinit() -> void:
     active = false
     exceptedBodies = {}
@@ -21,6 +25,7 @@ func start_action() -> void:
         if nextCollider.get_collision_layer_value(1):
             exceptedBodies[nextCollider] = true
             nextCollider.add_collision_exception_with(p)
+    p.behavior_started.emit(behaviorName)
 
 func process_action(_delta: float) -> void:
     if !active: return

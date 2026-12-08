@@ -6,6 +6,10 @@ const MARGIN: float = 0.01
 
 var canUnsqueeze: bool = false
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"shimmy"
+
 func process_action(_delta: float) -> void:
     # shimmy is a sub-behavior of squeeze. only active while squeeze is active
     if !pb.squeeze.active: return

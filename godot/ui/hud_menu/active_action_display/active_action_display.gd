@@ -8,13 +8,16 @@ extends MarginContainer
 @export var filmCameraAmmoLabel: Label
 
 func _ready() -> void:
-    SignalBus.player_action_switched.connect(on_player_action_switched)
+    LevelManager.level_ready.connect(on_level_ready)
+
+func on_level_ready() -> void:
+    State.player.action_switched.connect(on_action_switched)
 
 func _process(_delta: float) -> void:
     if State.player != null:
         ropeActionAmmoLabel.text = str(snappedf(State.player.behaviors.rope.ammo, 0.25)) + "m"
 
-func on_player_action_switched(_nextAction: Player.PlayerAction) -> void:
+func on_action_switched(_nextAction: Player.PlayerAction) -> void:
     match _nextAction:
         Player.PlayerAction.HOLD:
             flashlightActionHBox.hide()

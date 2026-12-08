@@ -16,6 +16,10 @@ func get_active() -> bool: return grabbedRef != null
 
 func set_active(_nextVal: bool) -> void: pass
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"grab"
+
 func player_ready() -> void:
     grabArm = p.get_node("Camera/GrabArm")
     grabAnchor = p.get_node("Camera/GrabArm/GrabAnchor")
@@ -44,11 +48,12 @@ func start_action() -> void:
     grabArm.spring_length = pb.target.ref.heldDistance
     grabArm.shape.radius = pb.target.ref.heldCollisionRadius
     if p.currentAction != Player.PlayerAction.HOLD:
-        SignalBus.player_action_switched.emit(Player.PlayerAction.HOLD)
+        p.action_switched.emit(Player.PlayerAction.HOLD)
     # causes visual bug as spring arm rapidly shifts if we don't wait a frame
     await p.get_tree().process_frame
     justGrabbed = true
     pb.stop(mutuallyExclusiveWith)
+    p.behavior_started.emit(behaviorName)
     # always rotate on pickup
     pb.rotate.start_action()
 
@@ -78,6 +83,7 @@ func stop_action() -> void:
     reinit()
     grabArm.spring_length = p.TARGETING_DISTANCE
     grabArm.shape.radius = grabArmShapeRadius
+    p.behavior_stopped.emit(behaviorName)
 
 func increase_held_distance() -> void:
     grabArm.spring_length = min(grabbedRef.maxHeldDistance, grabArm.spring_length + grabbedRef.heldDistanceStep)

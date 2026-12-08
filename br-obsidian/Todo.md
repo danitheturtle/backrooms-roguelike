@@ -35,8 +35,7 @@ Object Placement puzzles:
 - 1 -&- snap held prop into puzzle solution while still grabbing it if its close and within 30 deg
 - 1 -&- freeze a solved object placement puzzle. make puzzle piece non-interactable
 - 3 -&- Tell the player they almost have the solution and hint about orientation if they place the tutorial object placement prop in the right spot but wrong orientation'
-- 3 -&- Make the code reusable
+- 3 - Make the code reusable
 
 Tutorial Layout Updates:
 - 3 -&- script for if the player detaches from rope before they make it over the hump
-- 3 -&- finish attach and descend section

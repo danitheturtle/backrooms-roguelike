@@ -1,7 +1,13 @@
 class_name ThrowBehavior
 extends PlayerBehavior
 
+# this behavior does not have an active state
+
 var unhandledInput: bool
+
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"throw"
 
 func reinit() -> void:
     unhandledInput = false
@@ -21,6 +27,8 @@ func start_action() -> void:
     thrownRef.linear_velocity = (velocityInCameraDir + lobVelocity) * throwCharge
     thrownRef.on_throw()
     unhandledInput = false
+    p.behavior_started.emit(behaviorName)
+    p.behavior_stopped.emit(behaviorName)
 
 func process_action(_delta: float) -> void:
     if pb.throw.can_act() && unhandledInput:

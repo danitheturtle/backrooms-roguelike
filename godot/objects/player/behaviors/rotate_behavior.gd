@@ -7,6 +7,10 @@ var rotationDelta: float
 var rotatedInitialInertia: Vector3
 var lastPlayerZ: Vector3
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"rotate"
+
 func reinit() -> void:
     keepUpright = false
     rotationDelta = 0.0
@@ -22,6 +26,7 @@ func start_action() -> void:
     rotatedInitialInertia = pb.grab.grabbedRef.inertia
     pb.grab.grabbedRef.inertia = p.ROTATED_INERTIA
     pb.grab.grabbedRef.on_rotate_start()
+    p.behavior_started.emit(behaviorName)
 
 func process_action(_delta: float) -> void:
     if pb.grab.active:
@@ -50,3 +55,4 @@ func stop_action() -> void:
     pb.grab.grabbedRef.angular_velocity = Vector3.ZERO
     pb.grab.grabbedRef.inertia = rotatedInitialInertia
     pb.grab.grabbedRef.on_rotate_stop()
+    p.behavior_stopped.emit(behaviorName)

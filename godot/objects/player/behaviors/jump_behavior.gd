@@ -8,6 +8,10 @@ const mutuallyExclusiveWith: Array[StringName] = [&"drag", &"climb", &"rope", &"
 var unhandledInput: bool
 var onFloorLastFrame: bool
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"jump"
+
 func reinit() -> void:
     active = false
     unhandledInput = false
@@ -27,6 +31,7 @@ func start_action() -> void:
     pb.stop(mutuallyExclusiveWith)
     pb.stand.start_action()
     pb.target.stop_if_target_is_holdable()
+    p.behavior_started.emit(behaviorName)
     # TODO reduce if player just stopped climbing
     p.velocity += Vector3(0,p.JUMP_IMPULSE,0)
 
@@ -50,3 +55,4 @@ func stop_action() -> void:
     unhandledInput = false
     onFloorLastFrame = true
     pb.vault.unhandledInput = false
+    p.behavior_stopped.emit(behaviorName)

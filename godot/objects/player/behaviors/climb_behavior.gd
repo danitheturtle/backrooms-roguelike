@@ -10,6 +10,10 @@ var climbedRef: CollisionObject3D
 var climbPath: Path3D
 var climbCurve: Curve3D
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"climb"
+
 func reinit() -> void:
     active = false
     climbedRef = null
@@ -35,6 +39,7 @@ func start_action() -> void:
             pb.target.stop_action()
         if pb.grab.active:
             climbedRef.add_collision_exception(pb.grab.grabbedRef)
+        p.behavior_started.emit(behaviorName)
 
 func process_action(_delta: float) -> void:
     if !active: return
@@ -61,3 +66,4 @@ func stop_action() -> void:
     if pb.grab.active:
         climbedRef.del_collision_exception(pb.grab.grabbedRef)
     reinit()
+    p.behavior_stopped.emit(behaviorName)

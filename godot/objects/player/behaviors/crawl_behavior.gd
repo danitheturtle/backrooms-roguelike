@@ -4,6 +4,10 @@ extends PlayerBehavior
 const cannotTransitionFrom: Array[StringName] = [&"jump", &"vault", &"squeeze", &"sprint", &"climb", &"rope"]
 const mutuallyExclusiveWith: Array[StringName] = [&"stand", &"grab", &"drag", &"crouch", &"film_camera"]
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"crawl"
+
 func can_act() -> bool:
     # don't crawl again if crawl just ended in crouching
     return !active && pb.crouch.previousBehavior != &"crawl" && pb.none(cannotTransitionFrom) && pb.jump.onFloorLastFrame
@@ -13,6 +17,7 @@ func start_action() -> void:
     active = true
     pb.stop(mutuallyExclusiveWith)
     set_positions()
+    p.behavior_started.emit(behaviorName)
 
 func set_positions() -> void:
     p.set_default_positions()

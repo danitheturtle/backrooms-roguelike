@@ -7,6 +7,10 @@ var previousBehavior: StringName
 var tryStandAfterCrouching: bool
 var slideVelocity: float
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"crouch"
+
 func reinit() -> void:
     active = false
     previousBehavior = &""
@@ -27,6 +31,7 @@ func start_action() -> void:
         slideVelocity = p.SLIDE_IMPULSE
         pb.sprint.stop_action()
     pb.target.stop_if_target_is_holdable()
+    p.behavior_started.emit(behaviorName)
     if tryStandAfterCrouching:
         await p.get_tree().process_frame
         await p.get_tree().process_frame

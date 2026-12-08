@@ -13,6 +13,10 @@ func get_active() -> bool: return draggedRef != null
 
 func set_active(_nextVal: bool) -> void: pass
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"drag"
+
 func reinit() -> void:
     draggedPoint = Vector3.ZERO
     justDragged = false
@@ -32,9 +36,10 @@ func start_action() -> void:
     draggedRef = pb.target.ref.interact_start(player)
     justDragged = true
     if p.currentAction != Player.PlayerAction.HOLD:
-        SignalBus.player_action_switched.emit(Player.PlayerAction.HOLD)
+        p.action_switched.emit(Player.PlayerAction.HOLD)
     draggedPoint = draggedRef.to_local(pb.target.targetedPoint)
     pb.stop(mutuallyExclusiveWith)
+    p.behavior_started.emit(behaviorName)
 
 func process_action(_delta: float) -> void:
     if !active: return
@@ -62,6 +67,7 @@ func process_action(_delta: float) -> void:
 func stop_action() -> void:
     if !active: return
     reinit()
+    p.behavior_stopped.emit(behaviorName)
     pb.stand.start_action()
 
 func apply_dragging_force(_targetVelocity: Vector3, _delta: float) -> void:

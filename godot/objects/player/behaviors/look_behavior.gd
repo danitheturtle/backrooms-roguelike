@@ -1,7 +1,13 @@
 class_name LookBehavior
 extends PlayerBehavior
 
+# this behavior does not have an active state
+
 const cannotTransitionFrom: Array[StringName] = [&"rotate"]
+
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"look"
 
 func can_act() -> bool:
     return pb.none(cannotTransitionFrom)

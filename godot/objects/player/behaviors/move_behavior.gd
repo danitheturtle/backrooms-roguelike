@@ -1,7 +1,13 @@
 class_name MoveBehavior
 extends PlayerBehavior
 
+# this behavior does not have an active state
+
 const cannotTransitionFrom: Array[StringName] = [&"rope", &"climb", &"vault"]
+
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"move"
 
 func can_act() -> bool:
     return pb.none(cannotTransitionFrom)

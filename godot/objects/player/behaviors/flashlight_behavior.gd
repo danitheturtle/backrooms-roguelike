@@ -6,6 +6,10 @@ const cannotTransitionFrom: Array[StringName] = [&"drag", &"grab", &"vault", &"c
 var light: SpotLight3D
 var offset: Vector3 = Vector3.ZERO
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"flashlight"
+
 func player_ready() -> void:
     light = p.get_node("Camera/Flashlight")
     offset = light.position
@@ -23,13 +27,15 @@ func start_action() -> void:
     if active: return
     active = true
     light.visible = true
+    p.behavior_started.emit(behaviorName)
 
 func stop_action() -> void:
     if !active: return
     active = false
     light.visible = false
+    p.behavior_stopped.emit(behaviorName)
 
-func on_player_action_switched(_nextAction: Player.PlayerAction) -> void:
+func on_action_switched(_nextAction: Player.PlayerAction) -> void:
     if active && _nextAction == Player.PlayerAction.FLASHLIGHT:
         stop_action()
     elif can_act():

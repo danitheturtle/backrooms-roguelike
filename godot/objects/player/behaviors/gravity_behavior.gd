@@ -1,7 +1,13 @@
 class_name GravityBehavior
 extends PlayerBehavior
 
+# this behavior does not have an active state
+
 const cannotTransitionFrom: Array[StringName] = [&"climb", &"vault"]
+
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"gravity"
 
 func can_act() -> bool:
     return pb.none(cannotTransitionFrom)

@@ -1,6 +1,10 @@
 extends CharacterBody3D
 class_name Player
 
+@warning_ignore("unused_signal") signal behavior_started
+@warning_ignore("unused_signal") signal behavior_stopped
+@warning_ignore("unused_signal") signal action_switched
+
 enum PlayerAction { HOLD, FLASHLIGHT, ROPE, FILM_CAMERA }
 
 var behaviors: BehaviorState = BehaviorState.new(self)
@@ -114,8 +118,8 @@ func _ready() -> void:
     actionTimer.timeout.connect(on_action_timer_ended)
     interactTimer.timeout.connect(on_interact_timer_ended)
     sprintTimer.timeout.connect(on_sprint_timer_ended)
+    action_switched.connect(on_action_switched)
     SignalBus.release_mouse.connect(on_release_mouse)
-    SignalBus.player_action_switched.connect(on_player_action_switched)
     for nextBehavior: PlayerBehavior in b.all(): nextBehavior.player_ready()
     reinit()
 
@@ -241,10 +245,10 @@ func on_sprint_timer_ended():
 func on_release_mouse():
     lookDir = Vector2.ZERO
 
-func on_player_action_switched(_nextAction: PlayerAction) -> void:
+func on_action_switched(_nextAction: PlayerAction) -> void:
     currentAction = _nextAction
     for nextBehavior: PlayerBehavior in b.all():
-        nextBehavior.on_player_action_switched(_nextAction)
+        nextBehavior.on_action_switched(_nextAction)
 
 func handle_mouse_input(event: InputEventMouseMotion) -> void:
     if InputManager.mouseCaptured:

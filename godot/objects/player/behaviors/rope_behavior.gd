@@ -23,6 +23,10 @@ var previousPlayerAction: Player.PlayerAction
 func get_active() -> bool:
     return ropeRef != null
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"rope"
+
 func reinit() -> void:
     ropeRef = null
     ropeExtensionLocked = false
@@ -56,7 +60,8 @@ func start_action() -> void:
     ropeExtensionLocked = false
     previousPlayerAction = p.currentAction
     if p.currentAction != Player.PlayerAction.ROPE:
-        SignalBus.player_action_switched.emit(Player.PlayerAction.ROPE)
+        p.action_switched.emit(Player.PlayerAction.ROPE)
+    p.behavior_started.emit(behaviorName)
 
 var angleFromGravityVector
 func process_action(_delta: float) -> void:
@@ -109,8 +114,9 @@ func process_action(_delta: float) -> void:
 func stop_action() -> void:
     if !active: return
     if previousPlayerAction != Player.PlayerAction.ROPE && p.currentAction != previousPlayerAction:
-        SignalBus.player_action_switched.emit(previousPlayerAction)
+        p.action_switched.emit(previousPlayerAction)
     reinit()
+    p.behavior_stopped.emit(behaviorName)
 
 func can_place_rope() -> bool:
     return p.currentAction == Player.PlayerAction.ROPE && !active && ammo > 0.0 && pb.target.active && pb.target.ref.is_in_group(&"anchorable")

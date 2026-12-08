@@ -1,10 +1,16 @@
 class_name StairstepBehavior
 extends PlayerBehavior
 
+# this behavior does not have an active state
+
 const cannotTransitionFrom: Array[StringName] = [&"vault", &"jump", &"crawl", &"climb", &"rope", &"squeeze", &"drag"]
 
 var stairSolver: Node3D
 var stairRayCast: RayCast3D
+
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"stairstep"
 
 func player_ready() -> void:
     stairSolver = p.get_node("StairSolver")

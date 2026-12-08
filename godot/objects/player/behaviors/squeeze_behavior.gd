@@ -6,6 +6,10 @@ const mutuallyExclusiveWith: Array[StringName] = [&"stand", &"sprint", &"crouch"
 
 var justSqueezed: bool
 
+func _init(_player: Player) -> void:
+    super._init(_player)
+    behaviorName = &"squeeze"
+
 func reinit() -> void:
     super.reinit()
     justSqueezed = false
@@ -26,10 +30,11 @@ func start_action() -> void:
     pb.stop(mutuallyExclusiveWith)
     pb.target.stop_if_target_is_holdable()
     set_positions()
+    p.behavior_started.emit(behaviorName)
 
 func stop_action() -> void:
-    super.stop_action()
     pb.shimmy.stop_action()
+    super.stop_action()
 
 func set_positions() -> void:
     p.set_default_positions()
