@@ -11,7 +11,8 @@ func _ready() -> void:
     LevelManager.level_ready.connect(on_level_ready)
 
 func on_level_ready() -> void:
-    State.player.action_switched.connect(on_action_switched)
+    if !State.player.is_connected("action_switched", on_action_switched):
+        State.player.action_switched.connect(on_action_switched)
 
 func _process(_delta: float) -> void:
     if State.player != null:

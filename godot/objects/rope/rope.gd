@@ -66,11 +66,7 @@ func _ready() -> void:
     unwrapTestShape = CapsuleShape3D.new()
     unwrapTestShape.height = diameter
     unwrapTestShape.radius = radius
-    for i: int in lastIndex:
-        ensure_shape_for_segment(i)
-    lastPoint = path.to_global(path.curve.get_point_position(lastIndex))
-    update_cached_length()
-    update_all_segment_shapes()
+    on_full_curve_updated()
     storedAmmo = length
 
 var nextUnwrapCheckIndex: int = 0
@@ -98,6 +94,13 @@ func update_pivot_arm() -> void:
     pivotArm = lastPoint - pivotPoint
     pivotArmLength = pivotArm.length()
     pivotArmDir = pivotArm / pivotArmLength
+
+func on_full_curve_updated() -> void:
+    for i: int in lastIndex:
+        ensure_shape_for_segment(i)
+    lastPoint = path.to_global(path.curve.get_point_position(lastIndex))
+    update_cached_length()
+    update_all_segment_shapes()
 
 func update_all_segment_shapes() -> void:
     if segmentColliders.size() == 0:
