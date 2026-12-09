@@ -3,6 +3,8 @@
 class_name ResizableGeometry
 extends StaticBody3D
 
+var editorInterface = null
+
 @export var collider: CollisionShape3D
 @export_range(0.5,24.0,0.5, "prefer_slider", "or_greater") var voxelWidth: float = 2.0: set = set_voxel_width
 @export_range(0.5,24.0,0.5, "prefer_slider", "or_greater") var voxelHeight: float = 2.0: set = set_voxel_height
@@ -48,6 +50,7 @@ func set_extend_collision_z(val: bool):
 
 func _ready() -> void:
     if Engine.is_editor_hint():
+        editorInterface = Engine.get_singleton("EditorInterface")
         on_editor_ready()
     else:
         cleanup_unused()
@@ -61,7 +64,7 @@ func on_editor_ready() -> void:
             set_display_folded(true)
             emit_signal("script_changed")
     # wire up selection to always select parent
-    EditorInterface.get_selection().connect('selection_changed', on_selection_changed)
+    editorInterface.get_selection().connect('selection_changed', on_selection_changed)
     set_extend_collision_length(extendCollisionLength)
     set_width(width)
     set_height(height)
@@ -71,7 +74,7 @@ func on_editor_ready() -> void:
 
 func on_selection_changed():
     if selectableChildren: return
-    var editorSelection = EditorInterface.get_selection()
+    var editorSelection = editorInterface.get_selection()
     var selected = editorSelection.get_selected_nodes()
     if selected.size() == 1 && is_ancestor_of(selected[0]):
         var selectedChild = selected[0]

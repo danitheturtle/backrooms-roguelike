@@ -145,7 +145,7 @@ func load_rooms_from_disk(_dir: String) -> void:
             var loadedRoomScene: PackedScene = ResourceLoader.load(_dir + nextItem, "PackedScene")
             rooms.set(nextRoomroomName, loadedRoomScene)
         elif nextItem.ends_with(".tres") && nextItem.begins_with("definition"):
-            var loadedDefinition: RoomDefinition = ResourceLoader.load(_dir + nextItem, "RoomDefinition")
+            var loadedDefinition: RoomDefinition = ResourceLoader.load(_dir + nextItem, "Resource")
             # some definitions are excluded from levelgen. don't include them
             if loadedDefinition.excludeFromGeneration: continue
             allDefinitions.append(loadedDefinition)

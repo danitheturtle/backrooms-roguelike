@@ -2,6 +2,7 @@
 class_name ConnectorEditorHelper
 
 const DIMENSIONS_EPSILON = 0.002
+var editorInterface = null
 var room: Room
 var connector: RoomConnector
 var adjacentCollider: CollisionShape3D
@@ -13,6 +14,10 @@ var editedPathToConnector: NodePath = ""
 var isInSubRoom: bool
 
 func _init(_connector: RoomConnector) -> void:
+    if Engine.is_editor_hint():
+        editorInterface = Engine.get_singleton("EditorInterface")
+    else:
+        return
     connector = _connector
     # connectors must always be editable relative to parent room for sizing props to work. enforce here
     var container: Node = connector.get_parent()
@@ -22,7 +27,7 @@ func _init(_connector: RoomConnector) -> void:
             connector.set_display_folded(true)
             connector.emit_signal("script_changed")
     # wire up selection to always select parent
-    EditorInterface.get_selection().connect('selection_changed', on_selection_changed)
+    editorInterface.get_selection().connect('selection_changed', on_selection_changed)
     # grab refs to relevant child nodes
     var allChildren := connector.get_children()
     for nextChild in allChildren:
@@ -35,13 +40,13 @@ func _init(_connector: RoomConnector) -> void:
             adjacentCollider = nextChild.get_child(0)
     # grab info about room this connector is in
     room = Utils.get_parent_of_type(connector, Room)
-    var editedRoot = EditorInterface.get_edited_scene_root()
+    var editedRoot = editorInterface.get_edited_scene_root()
     isInSubRoom = room != editedRoot
     editedPathToConnector = editedRoot.get_path_to(connector, true)
 
 func on_selection_changed():
     if connector.selectableChildren: return
-    var editorSelection = EditorInterface.get_selection()
+    var editorSelection = editorInterface.get_selection()
     var selected = editorSelection.get_selected_nodes()
     if selected.size() == 1 && connector.is_ancestor_of(selected[0]):
         var selectedChild = selected[0]

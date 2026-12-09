@@ -1,5 +1,6 @@
 class_name RoomEditorHelper
 
+var editorInterface = null
 var room: Room
 var roomName: StringName
 var roomScenePath: String
@@ -9,8 +10,12 @@ var definitionCount: int
 var definitions: Array[RoomDefinition]
 
 func _init(_room: Room):
+    if Engine.is_editor_hint():
+        editorInterface = Engine.get_singleton("EditorInterface")
+    else:
+        return
     room = _room
-    roomScenePath = EditorInterface.get_edited_scene_root().scene_file_path
+    roomScenePath = editorInterface.get_edited_scene_root().scene_file_path
     roomName = roomScenePath.get_file().replace("room_", "").replace(".tscn", "")
     update_refs()
 
@@ -88,7 +93,7 @@ func persist_definitions() -> void:
     if roomName == "base": return
     if room.isSubRoom: return #sub-rooms don't get baked
     update_refs()
-    var editedRoomFolder = EditorInterface.get_edited_scene_root().scene_file_path.get_base_dir()
+    var editedRoomFolder = editorInterface.get_edited_scene_root().scene_file_path.get_base_dir()
     var definitionsFolder = editedRoomFolder + "/defs"
     var shouldUpdateFilesystem = false
     if not DirAccess.dir_exists_absolute(definitionsFolder):
@@ -108,16 +113,16 @@ func persist_definitions() -> void:
             definitions[definitionIndex] = load(destinationPath)
             shouldUpdateFilesystem = true
     if shouldUpdateFilesystem:
-        EditorInterface.get_resource_filesystem().scan()
+        editorInterface.get_resource_filesystem().scan()
     notify_property_list_changed()
 
 func clear_room_definitions() -> void:
     if roomName == "base": return
-    var editedRoomFolder = EditorInterface.get_edited_scene_root().scene_file_path.get_base_dir()
+    var editedRoomFolder = editorInterface.get_edited_scene_root().scene_file_path.get_base_dir()
     var definitionsFolder = editedRoomFolder + "/defs" 
     if DirAccess.dir_exists_absolute(definitionsFolder):
         Utils.remove_dir_recursive(definitionsFolder)
     room.definitions = []
     definitions = []
-    EditorInterface.get_resource_filesystem().scan()
+    editorInterface.get_resource_filesystem().scan()
     notify_property_list_changed()
