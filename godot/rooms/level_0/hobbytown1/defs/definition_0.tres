@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://bmg1em7iclp8i"]
+[gd_resource type="Resource" script_class="RoomDefinition" format=3 uid="uid://dq0sipdhnlr6b"]
 
 [ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="1_6udon"]
 [ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_q0853"]
@@ -76,7 +76,6 @@ aabb = AABB(7.25, 0, 5, 0.5, 3, 3.5)
 
 [resource]
 script = ExtResource("2_q0853")
-excludeFromGeneration = true
 roomName = &"L0_hobbytown_1"
 scenePath = "res://rooms/level_0/hobbytown1/room_L0_hobbytown_1.tscn"
 biomes = Dictionary[int, bool]({

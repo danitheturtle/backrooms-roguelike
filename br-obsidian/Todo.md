@@ -1,12 +1,11 @@
 & = targeting next update
 
 - fix connections
-	- 5 -&- combine connectionpair with adjacency detection for consistent hole punching
-	- 1 -&- remove UV offset wherever it exists on connections. it breaks hole punching
+	- 5 - combine connectionpair with adjacency detection for consistent hole punching
 	- 5 - incorporate UV offset into hole punching
 	- 5 -parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
-- 5 -&- add a greybox exit room
-- 5 -&- add a greybox start room
+- 5 - add a greybox exit room
+- 5 - add a greybox start room
 - 8 - film photography player behavior that understands whats being photographed
 - 8 - Photo scoring system with tagging and multipliers
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
@@ -17,6 +16,7 @@
 	* rooms get a palette whitelist and blacklist
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
 - 3 - (might be wrong) store ropePivotDir when player gets close and use it until the player backs away again. this will let us climb against the rope anchor even when player is directly below
+- 3 - Make object placement puzzle code reusable
 - 2 - dragging an object with ropes anchored to it automatically picks up the ropes
 - 5 - dragged object rotation (remove axis lock)
 - 8 - add position tweening, and don't make it linear or ease_in_out. currently the lack of animation between states plus lack of inertia makes the game feel like a prototype
@@ -32,10 +32,5 @@
 - 13 - final ui
 
 Object Placement puzzles:
-- 1 -&- snap held prop into puzzle solution while still grabbing it if its close and within 30 deg
-- 1 -&- freeze a solved object placement puzzle. make puzzle piece non-interactable
 - 3 -&- Tell the player they almost have the solution and hint about orientation if they place the tutorial object placement prop in the right spot but wrong orientation'
-- 3 - Make the code reusable
 
-Tutorial Layout Updates:
-- 3 -&- script for if the player detaches from rope before they make it over the hump

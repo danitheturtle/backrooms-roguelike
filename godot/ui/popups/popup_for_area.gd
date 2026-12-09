@@ -1,3 +1,4 @@
+class_name PopupForArea
 extends Node
 
 const popupTemplates: Dictionary[Const.PopupType,Resource] = {
@@ -35,3 +36,9 @@ func show_popup() -> void:
 
 func hide_popup() -> void:
     SignalBus.popup_closed.emit(popup)
+
+func update_popup_text(_newText: String) -> void:
+    popupText = _newText
+    if popup != null:
+        var popupRichText = Utils.get_child_of_type(popup, RichTextLabel, true)
+        popupRichText.text = _newText

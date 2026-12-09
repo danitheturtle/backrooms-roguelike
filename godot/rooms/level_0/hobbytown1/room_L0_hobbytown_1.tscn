@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://1s1tvxk06v3e" path="res://scripts/room/data/room_definition.tres.gd" id="2_4nq1t"]
 [ext_resource type="PackedScene" uid="uid://cnapbejxxdkpf" path="res://objects/connectors/floor/floor_connector.tscn" id="2_6ckf4"]
 [ext_resource type="PackedScene" uid="uid://c04sv85s22tbi" path="res://rooms/level_0/hobbytown1/res/level_meshes.tscn" id="2_7ltbp"]
-[ext_resource type="Resource" uid="uid://bmg1em7iclp8i" path="res://rooms/level_0/hobbytown1/defs/definition_0.tres" id="3_1bf7u"]
+[ext_resource type="Resource" uid="uid://dq0sipdhnlr6b" path="res://rooms/level_0/hobbytown1/defs/definition_0.tres" id="3_1bf7u"]
 [ext_resource type="Script" uid="uid://c40u2elpwwspl" path="res://scripts/room/data/connector_definition.tres.gd" id="3_imlrp"]
 [ext_resource type="PackedScene" uid="uid://b500l15l80jvq" path="res://objects/colliders/floor_static_body.tscn" id="4_8oxpm"]
 [ext_resource type="PackedScene" uid="uid://daxkl3ttr5cya" path="res://objects/lights/ceiling_light_rectangle.tscn" id="4_e1sw2"]
@@ -256,7 +256,6 @@ size = Vector3(1.5, 1, 3)
 resource_local_to_scene = true
 flip_faces = true
 size = Vector2(1.502, 3.002)
-center_offset = Vector3(0.243, 0, 0.255)
 
 [sub_resource type="Resource" id="Resource_e83xi"]
 script = ExtResource("3_imlrp")
@@ -360,7 +359,6 @@ size = Vector3(2.5, 2, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_qaa1a"]
 resource_local_to_scene = true
 size = Vector2(2.502, 2.002)
-center_offset = Vector3(-0.129, -0.003, 0)
 orientation = 2
 
 [sub_resource type="Resource" id="Resource_v3cxx"]
@@ -382,7 +380,6 @@ size = Vector3(2.5, 3, 1.25)
 [sub_resource type="PlaneMesh" id="PlaneMesh_wvuqk"]
 resource_local_to_scene = true
 size = Vector2(2.502, 3.002)
-center_offset = Vector3(-0.035, 0, 0)
 orientation = 2
 
 [sub_resource type="Resource" id="Resource_big07"]
@@ -404,7 +401,6 @@ size = Vector3(3.5, 3, 1.25)
 [sub_resource type="PlaneMesh" id="PlaneMesh_sfmd4"]
 resource_local_to_scene = true
 size = Vector2(3.502, 3.002)
-center_offset = Vector3(0.037, 0.022, 0)
 orientation = 2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fq4ne"]
@@ -680,23 +676,19 @@ bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0113456, 3, 2.25)
 bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
 
-[node name="CeilingLight2" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="3" unique_id=2012429404 instance=ExtResource("7_2q5ry")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0080183, 3, -2.254176)
-bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
-
-[node name="CeilingLight3" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="4" unique_id=2004857402 instance=ExtResource("7_2q5ry")]
+[node name="CeilingLight3" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="3" unique_id=2004857402 instance=ExtResource("7_2q5ry")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0122864, 3, -6.01237)
 lightOn = false
 primaryEnabled = false
 bounceEnabled = false
 bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
 
-[node name="CeilingLightRectangle2" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="5" unique_id=1448031801 instance=ExtResource("4_e1sw2")]
+[node name="CeilingLightRectangle2" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="4" unique_id=1448031801 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -0.7490746)
 lightColor = Color(0.95229834, 0.9697712, 0.69144666, 1)
 bounceColor = Color(0.932776, 0.89490616, 0.4793694, 1)
 
-[node name="CeilingLightRectangle9" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="6" unique_id=70452542 instance=ExtResource("4_e1sw2")]
+[node name="CeilingLightRectangle9" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="5" unique_id=70452542 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, 2.2509255)
 lightOn = false
 primaryEnabled = false
@@ -704,23 +696,23 @@ lightColor = Color(0.95229834, 0.9697712, 0.69144666, 1)
 bounceEnabled = false
 bounceColor = Color(0.932776, 0.89490616, 0.4793694, 1)
 
-[node name="CeilingLightRectangle7" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="7" unique_id=1835566268 instance=ExtResource("4_e1sw2")]
+[node name="CeilingLightRectangle7" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="6" unique_id=1835566268 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3, 0.75092554)
 lightColor = Color(0.7365979, 0.7381699, 0.38550606, 1)
 bounceColor = Color(0.7900182, 0.79250467, 0.44296002, 1)
 
-[node name="CeilingLightRectangle3" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="8" unique_id=1385140167 instance=ExtResource("4_e1sw2")]
+[node name="CeilingLightRectangle3" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="7" unique_id=1385140167 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -3.7490745)
 lightColor = Color(0.9284625, 0.92467207, 0.55014884, 1)
 bounceColor = Color(0.93548393, 0.93378407, 0.60959476, 1)
 
-[node name="CeilingLightRectangle4" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="9" unique_id=948670658 instance=ExtResource("4_e1sw2")]
+[node name="CeilingLightRectangle4" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="8" unique_id=948670658 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -7.520349)
 primaryEnabled = false
 lightColor = Color(0.94509804, 0.9372549, 0.49019608, 1)
 bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
 
-[node name="CeilingLightRectangle5" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="10" unique_id=95393957 instance=ExtResource("4_e1sw2")]
+[node name="CeilingLightRectangle5" parent="Lights" parent_id_path=PackedInt32Array(1959239223) index="9" unique_id=95393957 instance=ExtResource("4_e1sw2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3, -10.524532)
 lightColor = Color(0.9785957, 0.97795814, 0.6724324, 1)
 bounceColor = Color(0.9647059, 0.92941177, 0.5137255, 1)
@@ -759,7 +751,6 @@ voxelWidth = 3
 voxelDepth = 2.0
 voxelDistanceToFloor = 3.0
 voxelBordersCeiling = true
-primaryMaterialOffset = Vector2(-0.243, -0.255)
 farEdgeWestMaterial = ExtResource("11_yubti")
 farEdgeNorthMaterial = ExtResource("11_yubti")
 farEdgeSouthMaterial = ExtResource("11_yubti")
@@ -773,7 +764,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_lo7ag")
 
 [node name="Mesh" parent="Connectors/CeilingConnector" index="2" unique_id=103419973]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.243, -1, -0.255)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 mesh = SubResource("PlaneMesh_7vw5t")
 
 [node name="WallConnector" parent="Connectors" parent_id_path=PackedInt32Array(1690603826) index="2" unique_id=1632024163 instance=ExtResource("10_jqyok")]
@@ -892,7 +883,6 @@ voxelWidth = 5
 voxelHeight = 4
 voxelDepth = 2.0
 primaryMaterial = ExtResource("17_4fdhm")
-primaryMaterialOffset = Vector2(0.129, 0.003)
 innerEdgeWestMaterial = ExtResource("17_4fdhm")
 innerEdgeNorthMaterial = ExtResource("17_4fdhm")
 innerEdgeEastMaterial = ExtResource("17_4fdhm")
@@ -911,7 +901,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
 shape = SubResource("BoxShape3D_8ryqo")
 
 [node name="Mesh" parent="Connectors/WallConnector5" index="2" unique_id=1345220754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.129, 0.003, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 material_override = ExtResource("17_4fdhm")
 mesh = SubResource("PlaneMesh_qaa1a")
 
@@ -922,7 +912,6 @@ voxelDepth = 2.5
 voxelBordersCeiling = true
 edgeGenCollision = true
 primaryMaterial = ExtResource("18_6mgwh")
-primaryMaterialOffset = Vector2(0.035, 0)
 innerEdgeWestMaterial = ExtResource("18_6mgwh")
 innerEdgeNorthMaterial = ExtResource("18_6mgwh")
 innerEdgeEastMaterial = ExtResource("18_6mgwh")
@@ -940,7 +929,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.625)
 shape = SubResource("BoxShape3D_w132c")
 
 [node name="Mesh" parent="Connectors/WallConnector6" index="2" unique_id=1345220754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0, 1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.25)
 material_override = ExtResource("18_6mgwh")
 mesh = SubResource("PlaneMesh_wvuqk")
 
@@ -951,7 +940,6 @@ voxelDepth = 2.5
 voxelBordersCeiling = true
 edgeGenCollision = true
 primaryMaterial = ExtResource("15_2q5ry")
-primaryMaterialOffset = Vector2(-0.037, -0.022)
 innerEdgeWestMaterial = ExtResource("15_2q5ry")
 innerEdgeNorthMaterial = ExtResource("15_2q5ry")
 innerEdgeEastMaterial = ExtResource("15_2q5ry")
@@ -969,7 +957,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.625)
 shape = SubResource("BoxShape3D_clvay")
 
 [node name="Mesh" parent="Connectors/WallConnector7" index="2" unique_id=1345220754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.037, -0.022, 1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.25)
 material_override = ExtResource("15_2q5ry")
 mesh = SubResource("PlaneMesh_sfmd4")
 

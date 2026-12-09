@@ -82,6 +82,9 @@ var standingRadius: float
 var cameraTopOffset: float
 var grabArmShapeRadius: float
 
+# TODO: remove this
+var skippedTutorialStart: bool = false
+
 func reinit() -> void:
     moveDir = Vector2.ZERO
     lookDir = Vector2.ZERO
@@ -438,6 +441,11 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_pressed(&"pause_game")):
         SignalBus.game_paused.emit()
         SignalBus.goto_pause_menu.emit()
+        eventHandled = true
+    elif (event.is_action_pressed(&"skip_start")):
+        if !skippedTutorialStart:
+            skippedTutorialStart = true
+            global_position = Vector3(39.25, 3.05, 67.0)
         eventHandled = true
     moveDir = moveDir.normalized()
     moveDirLength = moveDir.length()

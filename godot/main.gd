@@ -20,7 +20,7 @@ func _ready() -> void:
     State.reinit()
     LevelManager.reinit()
     # debug
-    mainMenu.on_tutorial_pressed.call_deferred()
+    #mainMenu.on_tutorial_pressed.call_deferred()
     #mainMenu.on_new_game_pressed.call_deferred()
 
 func create_level_root() -> void:
@@ -36,7 +36,7 @@ func on_new_run_started() -> void:
     MenuManager.mainMenu.hide()
     MenuManager.saveSelectMenu.hide()
     create_level_root()
-    LevelManager.reinit(20)
+    LevelManager.reinit()
     get_tree().paused = false
     LevelManager.generate_initial_level()
     # TODO show loading screen here
