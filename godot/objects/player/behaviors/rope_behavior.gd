@@ -63,7 +63,8 @@ func start_action() -> void:
         p.action_switched.emit(Player.PlayerAction.ROPE)
     p.behavior_started.emit(behaviorName)
 
-var angleFromGravityVector
+var angleFromGravityVector: float
+var nextMoveSpeed: float
 func process_action(_delta: float) -> void:
     if !active: return
     if pb.jump.onFloorLastFrame:
@@ -77,7 +78,9 @@ func process_action(_delta: float) -> void:
     ammo = ammoOnAttach - (ropeRef.length - lengthOnAttach)
     var nextPlayerVelocity: Vector3 = Vector3(0.0,p.velocity.y,0.0)
     ## WIP BELOW THIS LINE
+    
     angleFromGravityVector = acos(ropeRef.pivotArmDir.dot(Const.GRAVITY_VECTOR))
+    nextMoveSpeed = pb.move.get_current_move_speed()
     
     var velocityFromInput: Vector3 = get_velocity_from_input(_delta)
     nextPlayerVelocity += velocityFromInput
@@ -91,7 +94,7 @@ func process_action(_delta: float) -> void:
     
     var scaledClimbSpeed: float = 0.0
     if !ropeExtensionLocked:
-        scaledClimbSpeed = p.CLIMB_SPEED * velocityFromInput.normalized().dot(ropeRef.pivotArmDir)
+        scaledClimbSpeed = nextMoveSpeed * velocityFromInput.normalized().dot(ropeRef.pivotArmDir)
     
     # update target length based on input speed, clamp to current min/max
     targetLength = clamp(
@@ -138,12 +141,15 @@ func toggle_extension_mode() -> void:
 
 ## Harness is halfway up player collision shape
 func get_harness_position() -> Vector3:
-    return p.global_position + Vector3(0.0, p.playerShape.height / 2.0, 0.0)
+    if !pb.crawl.active:
+        return p.global_position + Vector3(0.0, p.playerShape.height / 2.0, 0.0)
+    else:
+        return p.global_position + Vector3(0.0, p.playerShape.radius, 0.0)
 
 ## get rope climb velocity from player input
 func get_velocity_from_input(_delta: float) -> Vector3:
     # basic move velocity. code copied from move behavior
-    var moveVelocity: Vector3 = Vector3(p.basis.x * p.moveDir.x + p.basis.z * p.moveDir.y).limit_length() * p.CLIMB_SPEED
+    var moveVelocity: Vector3 = Vector3(p.basis.x * p.moveDir.x + p.basis.z * p.moveDir.y).limit_length() * nextMoveSpeed
     
     # if length locked or above pivot, move normally
     if (ropeExtensionLocked && !pb.jump.onFloorLastFrame) || !ropeRef.lastPointBelowPivot:
@@ -176,7 +182,7 @@ func get_velocity_from_input(_delta: float) -> Vector3:
         # player movement along climb normal axis
         var climbNormalDotMove: float = climbNormal.dot(moveVelocityNormalized)
         # base velocity towards pivot scaled by move input
-        var ropeDirVelocity := (ropeRef.pivotArmDir * p.moveDirLength).limit_length() * p.CLIMB_SPEED
+        var ropeDirVelocity := (ropeRef.pivotArmDir * p.moveDirLength).limit_length() * nextMoveSpeed
         # scale velocity components using movement in collision direction
         var ropeDirComponent = ropeDirVelocity * climbNormalDotMove
         var moveComponent: Vector3 = moveVelocity * sin(acos(climbNormalDotMove))
@@ -203,7 +209,7 @@ func get_velocity_from_input(_delta: float) -> Vector3:
             # check if player will collide with geometry moving in their current direction
             var floorMoveWallQuery := PhysicsRayQueryParameters3D.create(
                 ropeRef.lastPoint + moveVelocityNormalized * p.standingRadius,
-                ropeRef.lastPoint + moveVelocityNormalized * (p.standingRadius + p.CLIMB_SPEED * p.moveDirLength * _delta),
+                ropeRef.lastPoint + moveVelocityNormalized * (p.standingRadius + nextMoveSpeed * p.moveDirLength * _delta),
                 0b00000000000000001111
             )
             var floorMoveWallQueryResult := spaceState.intersect_ray(floorMoveWallQuery)
@@ -225,7 +231,7 @@ func get_velocity_from_input(_delta: float) -> Vector3:
                     return moveComponent + ropeDirComponent
                 # otherwise, combine move component with movement towards pivot center
                 else:
-                    return moveComponent + (centerToHarnessDir * p.moveDirLength).limit_length() * p.CLIMB_SPEED * climbNormalDotMove
+                    return moveComponent + (centerToHarnessDir * p.moveDirLength).limit_length() * nextMoveSpeed * climbNormalDotMove
     return Vector3.ZERO
 
 ## Tangent acceleration that acts as a centering force while the player is below the pivot

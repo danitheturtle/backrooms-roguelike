@@ -18,6 +18,7 @@ solo jazz design cups
 cool S https://en.wikipedia.org/wiki/Cool_S
 Aglamesis Bros soda fountain decor
 pink yard flamingo
+chair shaped hole
 indoor skatepark
 quarter-driven horse ride from YOTH https://youtu.be/-tvM7Uak5m0
 throw rugs as cover for carpet seams

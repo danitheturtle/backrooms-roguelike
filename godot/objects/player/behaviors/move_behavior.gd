@@ -24,7 +24,14 @@ func process_action(_delta: float) -> void:
         p.velocity = Vector3(0,p.velocity.y,0) + Vector3(p.basis.x * moveDirXComponent + p.basis.z * p.moveDir.y).limit_length() * movementSpeed
 
 func get_current_move_speed() -> float:
-    if pb.sprint.active:
+    if pb.crawl.active:
+        return p.EXTRA_SLOW_SPEED
+    if pb.rope.active:
+        if pb.crouch.active && p.SLOWED_SPEED < p.CLIMB_SPEED:
+            return p.SLOWED_SPEED
+        else:
+            return p.CLIMB_SPEED
+    elif pb.sprint.active:
         if pb.grab.active:
             return p.SPRINT_GRAB_SPEED
         else:
@@ -33,7 +40,5 @@ func get_current_move_speed() -> float:
         return p.SLOWED_SPEED
     elif pb.grab.active:
         return p.GRAB_SPEED
-    elif pb.crawl.active:
-        return p.EXTRA_SLOW_SPEED
     else:
         return p.PLAYER_SPEED

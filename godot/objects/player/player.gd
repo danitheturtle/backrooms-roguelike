@@ -15,7 +15,7 @@ var b: BehaviorState:
 @export var PLAYER_MASS: float = 40.0
 @export var SPRINT_SPEED: float = 6.0
 @export var SLOWED_SPEED: float = 1.5
-@export var EXTRA_SLOW_SPEED: float = 0.5
+@export var EXTRA_SLOW_SPEED: float = 0.6
 @export var CLIMB_SPEED: float = 1.75
 @export var GRAB_SPEED: float = 2.5
 @export var SPRINT_GRAB_SPEED: float = 1.75

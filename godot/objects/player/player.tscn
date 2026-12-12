@@ -85,7 +85,7 @@ visible = false
 shadow_enabled = true
 shadow_bias = 0.05
 shadow_caster_mask = 4293918735
-spot_range = 20.0
+spot_range = 35.0
 spot_angle = 40.0
 
 [node name="TargetRayCast" type="RayCast3D" parent="Camera" unique_id=1762356518]

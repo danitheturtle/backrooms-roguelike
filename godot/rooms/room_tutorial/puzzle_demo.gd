@@ -43,7 +43,10 @@ func _process(_delta: float) -> void:
             solutionTweener.tween_property(trackingObject, "global_transform", alignment.global_transform, 0.15)
             var meshesToFade: Array[MeshInstance3D] = []
             for nextMesh in Utils.get_children_of_type(deleteOnSolved, MeshInstance3D):
-                if nextMesh is MeshInstance3D: meshesToFade.append(nextMesh)
+                if nextMesh is MeshInstance3D:
+                    if nextMesh.material_override != null:
+                        nextMesh.material_override = nextMesh.material_override.duplicate()
+                    meshesToFade.append(nextMesh)
             wallTweener = create_tween()
             wallTweener.set_trans(Tween.TRANS_SINE)
             wallTweener.tween_method(fade_out_meshes.bind(meshesToFade), 1.0, 0.0, 0.15)
