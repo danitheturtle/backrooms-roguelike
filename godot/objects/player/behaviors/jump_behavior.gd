@@ -1,12 +1,13 @@
 class_name JumpBehavior
 extends PlayerBehavior
 
-const maybeTransitionFrom: Array[StringName] = [&"squeeze"]
+const maybeTransitionFrom: Array[StringName] = [&"squeeze", &"climb", &"rope"]
 const cannotTransitionFrom: Array[StringName] = [&"vault", &"crouch", &"crawl", &"film_camera"]
 const mutuallyExclusiveWith: Array[StringName] = [&"drag", &"climb", &"rope", &"squeeze"]
 
 var unhandledInput: bool
 var onFloorLastFrame: bool
+var jumpedFromClimbable: bool
 
 func _init(_player: Player) -> void:
     super._init(_player)
@@ -18,16 +19,21 @@ func reinit() -> void:
     onFloorLastFrame = true
 
 func can_act() -> bool:
-    if active || pb.some(cannotTransitionFrom): return false
-    if (pb.climb.active || pb.rope.active): return true
+    if active || pb.some(cannotTransitionFrom):
+        return false
     if pb.some(maybeTransitionFrom):
-        return pb.shimmy.active
+        if pb.shimmy.active:
+            return true
+        if !jumpedFromClimbable && (pb.climb.active || pb.rope.active):
+            return true
+        return false
     else:
         return onFloorLastFrame
 
 func start_action() -> void:
     if active || unhandledInput: return
     active = true
+    jumpedFromClimbable = pb.climb.active || pb.rope.active
     pb.stop(mutuallyExclusiveWith)
     pb.stand.start_action()
     pb.target.stop_if_target_is_holdable()
@@ -40,13 +46,13 @@ func process_action(_delta: float) -> void:
     var onFloorThisFrame = p.is_on_floor()
     if (onFloorThisFrame && !onFloorLastFrame):
         stop_action()
+        jumpedFromClimbable = false
         if pb.sprint.can_act() && Input.is_action_pressed("sprint"):
             pb.sprint.start_action()
     onFloorLastFrame = onFloorThisFrame
     # jump starting is synced to physics instead of called directly
     if unhandledInput && can_act():
         unhandledInput = false
-        pb.vault.unhandledInput = false
         start_action()
 
 func stop_action() -> void:

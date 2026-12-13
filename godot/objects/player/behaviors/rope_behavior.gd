@@ -110,7 +110,8 @@ func process_action(_delta: float) -> void:
     if ropeRef.lastPointBelowPivot && !pb.jump.onFloorLastFrame || nextFrameLength >= maxLength:
         correctingVelocity = -ropeRef.pivotArmDir * (nextFrameLength - targetLength) / _delta
     nextPlayerVelocity += correctingVelocity
-    
+    if nextPlayerVelocity.y > Const.GRAVITY + nextMoveSpeed:
+        nextPlayerVelocity.y = Const.GRAVITY + nextMoveSpeed
     # directly set final player velocity for this behavior
     p.velocity = nextPlayerVelocity
 
@@ -181,7 +182,6 @@ func get_velocity_from_input(_delta: float) -> Vector3:
             var pivotCenterAtLastHeight: Vector3 = Vector3(ropeRef.pivotPoint.x, ropeRef.lastPoint.y, ropeRef.pivotPoint.z)
             var pivotToBehindPlayer = (pivotCenterAtLastHeight + p.basis.z) - ropeRef.pivotPoint
             climbNormal = (pivotToBehindPlayer - pivotToBehindPlayer.dot(Const.GRAVITY_VECTOR) * Const.GRAVITY_VECTOR).normalized()
-        
         
         # player movement along climb normal axis
         var climbNormalDotMove: float = climbNormal.dot(moveVelocityNormalized)

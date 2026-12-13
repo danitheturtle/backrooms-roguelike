@@ -281,7 +281,18 @@ func handle_key_input(event: InputEvent ) -> void:
         else:
             # seperate unhandledInputs because can_act() conditions diverge
             if b.vault.can_act(): b.vault.unhandledInput = true
-            if b.jump.can_act(): b.jump.unhandledInput = true
+            if b.jump.can_act():
+                b.jump.unhandledInput = true
+            # if player can't jump, they might still be able to drop off of climbed object
+            else:
+                if b.rope.active:
+                    b.rope.stop_action()
+                if b.climb.active:
+                    b.climb.stop_action()
+        eventHandled = true
+    elif (event.is_action_released(&"jump")):
+        if b.vault.unhandledInput:
+            b.vault.unhandledInput = false
         eventHandled = true
     elif (event.is_action_pressed(&"crouch")):
         # always crouch immediately on key press; track previous behavior
@@ -445,7 +456,7 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_pressed(&"skip_start")):
         if !skippedTutorialStart:
             skippedTutorialStart = true
-            global_position = Vector3(39.25, 3.05, 67.0)
+            global_position = Vector3(17.25, 3.5, 68.0)
         eventHandled = true
     moveDir = moveDir.normalized()
     moveDirLength = moveDir.length()

@@ -1,13 +1,10 @@
 & = targeting next update
 
-- 2 - upwards velocity above pivot is uncapped and player can wiggle themselves into a situation where they launch up very high
-- 2 - activate vault immediately after jumping. jump only lands if vault isn't detected. requiring an extra jump input is unecessarily complex
-- 2 - if you jump off a rope you shouldn't be able to jump off the same rope / ladder until you hit the floor
+- 3 - you can dupe rope by spamming jump if the rope. it has to do with unattaching and re-attaching at a new position rapidly so the rope length changes a lot and overwhelms length checks. the longer the rope is the faster this happens
 - 3 - vault cast has to be centered otherwise you don't move into the space. especially hard on trackpad where moving camera while moving other things is hard
 - 3 - Make object placement puzzle code reusable
 - 3 - bake connector height from floor
 - 3 - some players have an instinct to press squeeze to get into small wall holes directly in front of them, test out activating vault if squeeze doesn't detect squeeze/shimmy space
-- 3 - you can dupe rope by spamming jump if the rope is short near a ledge. it has to do with unattaching and re-attaching at a new position rapidly so the rope length changes a lot and overwhelms length checks. the longer the rope is the faster this happens
 - 5 - rope controls are unintuitive. player expects to move upwards immediately and most don't realize you have to climb into the wall to change height
 - 5 - Shimmy updates
 	- 3 - a ledge that is just barely big enough to stand on prevents jumping
@@ -20,15 +17,14 @@
 - 5 - add a greybox start room
 - 8 - film photography player behavior that understands whats being photographed
 - 8 - Photo scoring system with tagging and multipliers
-- 5 - can get stuck under a bunch of props that are frozen (chair pit)
+- 3 - add the ability to jump for n frames after leaving the floor
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
 	- This lets us raise base light level while letting some areas be extra dark and some extra bright. Default should be midrange
 * 5 - Material palettes.
 	* Each biome has a set of material slots (wall1, wall2, floor, ceiling, etc.) and a material palette tells those slots which material to use. One palette per room
 	* how do drop ceiling lights work? may need to exclude them 
 	* rooms get a palette whitelist and blacklist
-- 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
-- 5 - tutorial text needs to be bigger and scale with screen resolution. make UI Scale setting actually do something
+- 13 - Sub-generation
 - 3 - (might be wrong) store ropePivotDir when player gets close and use it until the player backs away again. this will let us climb against the rope anchor even when player is directly below
 - 5 - behavior to peer around corners like dishonored
 - 5 - dragged object rotation (remove axis lock)
@@ -43,14 +39,16 @@
 	- 5 - Controller
 	- 8 - Touch
 - 8 - indicator on screen for available actions and current player state
+- 5 - can get stuck under a bunch of props that are frozen (chair pit)
 - 5 - When squeezing, constrain player camera 160 degrees along the axis of squeezing. For gaps where both sides are geometry, rotate towards player camera normal
+- 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
+- 5 - tutorial text needs to be bigger and scale with screen resolution. make UI Scale setting actually do something
 - 13 - sound systems, including music,sfx and spacial audio
 	- audibly call out when new tutorial appears on screen
-- 13 - Sub-generation
-- 5 - save slot rename, sort by save time
 - 13 - final ui
 - 13 - localization
 - 13 - navmesh + runtime generation for connections
+- 5 - save slot rename, sort by save time
 * 8 - tutorial log from pause menu that shows you all tutorials you've seen
 - 8 - add bhopping and adjust how sprint/jump speeds work https://adrianb.io/2015/02/14/bunnyhop.html
 - 3 - secondary tutorial system for single, obvious key press in center of screen that's unmissable. some players don't read and learn via gameplay but will get stuck without a few prompts like action wheel
