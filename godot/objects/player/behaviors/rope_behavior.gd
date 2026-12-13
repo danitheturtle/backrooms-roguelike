@@ -125,6 +125,10 @@ func can_place_rope() -> bool:
     return p.currentAction == Player.PlayerAction.ROPE && !active && ammo > 0.0 && pb.target.active && pb.target.ref.is_in_group(&"anchorable")
 
 func place_new_rope(_anchoredToRef: PhysicsBody3D, _offset: Vector3) -> Rope:
+    for previousRope in Utils.get_children_of_type(_anchoredToRef, Rope):
+        if previousRope is Rope:
+            previousRope.anchor.interact_start(player)
+            previousRope.anchor.interact_stop()
     var newRope: Rope = RopeRes.instantiate()
     newRope.transform.origin = _offset
     newRope.anchoredTo = _anchoredToRef
