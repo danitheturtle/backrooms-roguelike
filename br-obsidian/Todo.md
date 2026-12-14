@@ -1,22 +1,17 @@
 & = targeting next update
 
-- 3 - you can dupe rope by spamming jump if the rope. it has to do with unattaching and re-attaching at a new position rapidly so the rope length changes a lot and overwhelms length checks. the longer the rope is the faster this happens
-- 3 - vault cast has to be centered otherwise you don't move into the space. especially hard on trackpad where moving camera while moving other things is hard
+- 3 - update [[Vault behavior]]
 - 3 - Make object placement puzzle code reusable
 - 3 - bake connector height from floor
-- 3 - some players have an instinct to press squeeze to get into small wall holes directly in front of them, test out activating vault if squeeze doesn't detect squeeze/shimmy space
-- 5 - rope controls are unintuitive. player expects to move upwards immediately and most don't realize you have to climb into the wall to change height
-- 5 - Shimmy updates
-	- 3 - a ledge that is just barely big enough to stand on prevents jumping
-	- 3 - if you are still in squeeze and have space to crouch, you can't (related to issue of having space to unsqueeze but still staying in squeeze state)
+- 8 - film photography player behavior that understands whats being photographed
+- 8 - Photo scoring system with tagging and multipliers
+- 5 - rope controls are unintuitive. player expects to move upwards immediately and most don't realize you have to climb into the wall to change height. redo-rope controls to be stateful
 - 8 - fix connections
 	- 5 - combine connectionpair with adjacency detection for consistent hole punching
 	- 5 - incorporate UV offset into hole punching
 	- 5 -parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
+- 5 - add a greybox start room on seprate visibility layer from rest of game so it can be lit differently
 - 5 - add a greybox exit room
-- 5 - add a greybox start room
-- 8 - film photography player behavior that understands whats being photographed
-- 8 - Photo scoring system with tagging and multipliers
 - 3 - add the ability to jump for n frames after leaving the floor
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
 	- This lets us raise base light level while letting some areas be extra dark and some extra bright. Default should be midrange
@@ -25,7 +20,11 @@
 	* how do drop ceiling lights work? may need to exclude them 
 	* rooms get a palette whitelist and blacklist
 - 13 - Sub-generation
-- 3 - (might be wrong) store ropePivotDir when player gets close and use it until the player backs away again. this will let us climb against the rope anchor even when player is directly below
+- 3 - you can dupe rope by spamming jump if the rope. it has to do with unattaching and re-attaching at a new position rapidly so the rope length changes a lot and overwhelms length checks. the longer the rope is the faster this happens
+- 5 - Shimmy updates
+	- 3 - a ledge that is just barely big enough to stand on prevents jumping
+	- 3 - if you are still in squeeze and have space to crouch, you can't (related to issue of having space to unsqueeze but still staying in squeeze state)
+- 3 - some players have an instinct to press squeeze to get into small wall holes directly in front of them, test out activating vault if squeeze doesn't detect squeeze/shimmy space
 - 5 - behavior to peer around corners like dishonored
 - 5 - dragged object rotation (remove axis lock)
 - 13 - Movement Rework
@@ -39,6 +38,7 @@
 	- 5 - Controller
 	- 8 - Touch
 - 8 - indicator on screen for available actions and current player state
+- 13 - Add a fuckton of game assets, both original and CCO
 - 5 - can get stuck under a bunch of props that are frozen (chair pit)
 - 5 - When squeezing, constrain player camera 160 degrees along the axis of squeezing. For gaps where both sides are geometry, rotate towards player camera normal
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit

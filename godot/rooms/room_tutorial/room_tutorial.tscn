@@ -3906,80 +3906,83 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.541508, 5.7371726, 42.2753
 [node name="WoodenLadder" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="6" unique_id=1062347463 instance=ExtResource("9_3reo8")]
 transform = Transform3D(0.7071067, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.7071067, 9.75, -10.24193, 54)
 
-[node name="VintageCabinetPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="7" unique_id=1565635138 instance=ExtResource("13_kn1d3")]
+[node name="WoodenLadder2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="7" unique_id=2059324134 instance=ExtResource("9_3reo8")]
+transform = Transform3D(0.7071067, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.7071067, 41.569805, -5.2419295, 54.707108)
+
+[node name="VintageCabinetPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="8" unique_id=1565635138 instance=ExtResource("13_kn1d3")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 37.987564, -5.736761, 40.75)
 physics_material_override = null
 
-[node name="VintageCabinetPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="8" unique_id=1664976243 instance=ExtResource("13_kn1d3")]
+[node name="VintageCabinetPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="9" unique_id=1664976243 instance=ExtResource("13_kn1d3")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6749992, 2.013239, 27.5)
 physics_material_override = null
 
-[node name="WoodChair01Physics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="9" unique_id=1984358049 instance=ExtResource("16_ycp4c")]
+[node name="WoodChair01Physics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="10" unique_id=1984358049 instance=ExtResource("16_ycp4c")]
 transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 40.787697, 5.001085, 49.75848)
 physics_material_override = null
 
-[node name="WoodChair01Physics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="10" unique_id=683669644 instance=ExtResource("16_ycp4c")]
+[node name="WoodChair01Physics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="11" unique_id=683669644 instance=ExtResource("16_ycp4c")]
 transform = Transform3D(-0.7009321, 0, 0.71322805, 0, 1, 0, -0.71322805, 0, -0.7009321, 36.02056, 5.001085, 49.359886)
 physics_material_override = null
 
-[node name="WoodChair01Physics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="11" unique_id=1429572631 instance=ExtResource("16_ycp4c")]
+[node name="WoodChair01Physics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="12" unique_id=1429572631 instance=ExtResource("16_ycp4c")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 32.5, 5.501085, 52.175)
 physics_material_override = null
 
-[node name="SchoolChairPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="12" unique_id=1313957380 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="13" unique_id=1313957380 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(0.9999347, 0, 0.011428735, 0, 1, 0, -0.011428735, 0, 0.9999347, 45.563282, -6, 39.684845)
 physics_material_override = null
 
-[node name="SchoolChairPhysics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="13" unique_id=2015737673 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="14" unique_id=2015737673 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 46.73949, -6, 40.264572)
 physics_material_override = null
 
-[node name="SchoolChairPhysics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="14" unique_id=568779846 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="15" unique_id=568779846 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 44.25, -6, 40.5)
 physics_material_override = null
 
-[node name="SchoolChairPhysics6" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="15" unique_id=2145506110 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics6" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="16" unique_id=2145506110 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 44.183117, -6, 41.956947)
 physics_material_override = null
 
-[node name="SchoolChairPhysics7" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="16" unique_id=1758078057 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics7" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="17" unique_id=1758078057 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(-0.9933765, 0, 0.11490506, 0, 1, 0, -0.11490506, 0, -0.9933765, 45.373272, -5.9755564, 42.88758)
 physics_material_override = null
 
-[node name="SchoolChairPhysics8" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="17" unique_id=1604639383 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics8" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="18" unique_id=1604639383 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(-0.09512306, -3.285541e-09, -0.9954655, 0.99033225, 0.10142177, -0.094632536, 0.100961864, -0.9948435, -0.009647548, 48.20138, -6.086687, 41.97145)
 physics_material_override = null
 
-[node name="SchoolChairPhysics9" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="18" unique_id=256804618 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics9" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="19" unique_id=256804618 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(-0.6305499, 0.7729568, 0.0703201, 0.09511508, -0.012963931, 0.99538195, 0.77029884, 0.63432646, -0.06534542, 49.47089, -5.9755564, 43.96518)
 physics_material_override = null
 
-[node name="GreenChairPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="19" unique_id=1249830845 instance=ExtResource("26_iii1t")]
+[node name="GreenChairPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="20" unique_id=1249830845 instance=ExtResource("26_iii1t")]
 transform = Transform3D(-0.9659258, 0, -0.25881898, 0, 1, 0, 0.25881898, 0, -0.9659258, 47.935596, 5, 52.34026)
 physics_material_override = null
 
-[node name="GreenChairPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="20" unique_id=980073463 instance=ExtResource("26_iii1t")]
+[node name="GreenChairPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="21" unique_id=980073463 instance=ExtResource("26_iii1t")]
 transform = Transform3D(0.50000006, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, 0.50000006, 46.616848, 5, 51.58966)
 physics_material_override = null
 
-[node name="GreenChairPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="21" unique_id=1281370361 instance=ExtResource("26_iii1t")]
+[node name="GreenChairPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="22" unique_id=1281370361 instance=ExtResource("26_iii1t")]
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 43.18934, 5, 53)
 physics_material_override = null
 
-[node name="Sofa01Physics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="22" unique_id=1689883482 instance=ExtResource("27_e7o7i")]
+[node name="Sofa01Physics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="23" unique_id=1689883482 instance=ExtResource("27_e7o7i")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 45.425, 4.866669, 53.675)
 physics_material_override = null
 
-[node name="RockingChairPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="23" unique_id=900796032 instance=ExtResource("20_5k76s")]
+[node name="RockingChairPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="24" unique_id=900796032 instance=ExtResource("20_5k76s")]
 transform = Transform3D(-0.857615, 0.49676833, 0.13310874, 2.9802322e-08, -0.25881904, 0.9659258, 0.5142925, 0.8283924, 0.22196707, 47.231575, 3.6298075, 68.850044)
 disable_mode = 1
 physics_material_override = null
 
-[node name="RockingChairPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="24" unique_id=1933500932 instance=ExtResource("20_5k76s")]
+[node name="RockingChairPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="25" unique_id=1933500932 instance=ExtResource("20_5k76s")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 25.5, 2.75, 14)
 physics_material_override = null
 
-[node name="Sofa03Physics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="25" unique_id=1440246300 instance=ExtResource("22_yk7cw")]
+[node name="Sofa03Physics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="26" unique_id=1440246300 instance=ExtResource("22_yk7cw")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.25, 8.352001, 85.9)
 physics_material_override = SubResource("PhysicsMaterial_trtno")
 
@@ -3998,59 +4001,59 @@ mesh = SubResource("CapsuleMesh_lin3r")
 [node name="RopePath" parent="Props/Sofa03Physics/Rope" index="3" unique_id=980612944]
 curve = SubResource("Curve3D_5r2yd")
 
-[node name="RockingChairPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="26" unique_id=883044359 instance=ExtResource("20_5k76s")]
+[node name="RockingChairPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="27" unique_id=883044359 instance=ExtResource("20_5k76s")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 10.25, 9.043689, 99.75)
 physics_material_override = SubResource("PhysicsMaterial_ruts5")
 
-[node name="RockingChairPhysics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="27" unique_id=1131465509 instance=ExtResource("20_5k76s")]
+[node name="RockingChairPhysics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="28" unique_id=1131465509 instance=ExtResource("20_5k76s")]
 transform = Transform3D(-0.99999994, -1.7260954e-09, 2.9802322e-08, 1.4901161e-08, 3.0391124e-08, -0.99999994, -4.4703487e-08, -1, 4.4703487e-08, 5.25, 5.576229, 102.25)
 physics_material_override = SubResource("PhysicsMaterial_a61jc")
 
-[node name="GreenChairPhysics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="28" unique_id=407524535 instance=ExtResource("26_iii1t")]
+[node name="GreenChairPhysics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="29" unique_id=407524535 instance=ExtResource("26_iii1t")]
 transform = Transform3D(0.9659258, -0.25, 0.0669873, 0.25881907, 0.9330128, -0.25000003, 0, 0.25881907, 0.96592593, 5.6835327, 6.3179755, 102.5)
 physics_material_override = SubResource("PhysicsMaterial_f1uxm")
 
-[node name="GreenChairPhysics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="29" unique_id=1823620768 instance=ExtResource("26_iii1t")]
+[node name="GreenChairPhysics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="30" unique_id=1823620768 instance=ExtResource("26_iii1t")]
 transform = Transform3D(0.5493443, 0.72282904, 0.41921327, 0.16501263, -0.5856571, 0.79358476, 0.8191411, -0.3667759, -0.4410034, 5.1835327, 6.9191337, 101.84881)
 physics_material_override = SubResource("PhysicsMaterial_m754v")
 
-[node name="SchoolChairPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="30" unique_id=521834009 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="31" unique_id=521834009 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(0.9590865, -0.28311312, 0, 0.27725103, 0.9392278, -0.20244247, 0.05731412, 0.19415984, 0.9792942, 4.7320232, 6.319707, 101.75)
 physics_material_override = SubResource("PhysicsMaterial_6at6b")
 
-[node name="SchoolChairPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="31" unique_id=1006933655 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics2" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="32" unique_id=1006933655 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(-0.4299078, 0.3097039, 0.8480936, 0.27725103, 0.9392278, -0.20244245, -0.8592503, 0.14810325, -0.48964715, 4.7320232, 6.319707, 102.75)
 physics_material_override = SubResource("PhysicsMaterial_jcjw4")
 
-[node name="WoodChair01Physics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="32" unique_id=744438497 instance=ExtResource("16_ycp4c")]
+[node name="WoodChair01Physics4" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="33" unique_id=744438497 instance=ExtResource("16_ycp4c")]
 transform = Transform3D(0.9902107, -0.1375013, -0.024003359, 0.13958071, 0.9754593, 0.1702842, 0, -0.17196763, 0.9851027, 5.5357447, 7.1806045, 102.75)
 physics_material_override = SubResource("PhysicsMaterial_uv8sc")
 
-[node name="WoodChair01Physics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="33" unique_id=1678449684 instance=ExtResource("16_ycp4c")]
+[node name="WoodChair01Physics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="34" unique_id=1678449684 instance=ExtResource("16_ycp4c")]
 transform = Transform3D(0.34749442, 0.76696944, 0.53944933, 0.24034552, -0.6289349, 0.7393746, 0.9063562, -0.12727425, -0.40288907, 4.7857447, 8.219862, 101.75)
 physics_material_override = SubResource("PhysicsMaterial_moqsx")
 
-[node name="SchoolChairPhysics10" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="34" unique_id=2027258212 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics10" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="35" unique_id=2027258212 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(0.9580415, 0.28662947, 0, -0.28662947, 0.9580415, 0, 0, 0, 1, 5.7907977, 8, 101.90905)
 physics_material_override = SubResource("PhysicsMaterial_2jvvo")
 
-[node name="SchoolChairPhysics11" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="35" unique_id=1168601628 instance=ExtResource("14_iyjvp")]
+[node name="SchoolChairPhysics11" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="36" unique_id=1168601628 instance=ExtResource("14_iyjvp")]
 transform = Transform3D(-0.05605501, -0.008236866, 0.99839365, 0.6873329, 0.72497374, 0.044571437, -0.7241763, 0.6887273, -0.034976915, 4.6854415, 7.355213, 102.60528)
 physics_material_override = SubResource("PhysicsMaterial_chdqc")
 
-[node name="RockingChairPhysics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="36" unique_id=126971277 instance=ExtResource("20_5k76s")]
+[node name="RockingChairPhysics5" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="37" unique_id=126971277 instance=ExtResource("20_5k76s")]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 4.825, 8.789552, 102.466736)
 physics_material_override = SubResource("PhysicsMaterial_fwkdu")
 
-[node name="GreenChairPhysics6" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="37" unique_id=2058737323 instance=ExtResource("26_iii1t")]
+[node name="GreenChairPhysics6" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="38" unique_id=2058737323 instance=ExtResource("26_iii1t")]
 transform = Transform3D(-0.6100745, 0.37496597, 0.69800407, -0.3827386, -0.91080254, 0.15475681, 0.69377244, -0.17273995, 0.6991713, 5.7439294, 9.2772, 102.715096)
 physics_material_override = SubResource("PhysicsMaterial_pytec")
 
-[node name="WoodChair01Physics6" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="38" unique_id=1373246268 instance=ExtResource("16_ycp4c")]
+[node name="WoodChair01Physics6" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="39" unique_id=1373246268 instance=ExtResource("16_ycp4c")]
 transform = Transform3D(0.04794028, -0.1789158, 0.98269594, -0.25434035, 0.94921154, 0.18522711, -0.9659258, -0.25881913, -4.4703484e-08, 5.7242913, 9.067018, 101.692535)
 physics_material_override = SubResource("PhysicsMaterial_ew8qu")
 
-[node name="VintageCabinetPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="39" unique_id=791490227 instance=ExtResource("13_kn1d3")]
+[node name="VintageCabinetPhysics3" parent="Props" parent_id_path=PackedInt32Array(1670016214) index="40" unique_id=791490227 instance=ExtResource("13_kn1d3")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.25, 9.75, 100.25)
 physics_material_override = SubResource("PhysicsMaterial_vh2c4")
 
@@ -4493,7 +4496,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0, 0.875)
 shape = SubResource("BoxShape3D_kbwu3")
 
 [node name="PlayerSpawn" parent="." index="10" unique_id=1091142161 instance=ExtResource("25_o8cjy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.22500001, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 41.250008, -3.725, 49.5)
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="." index="11" unique_id=2098296515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0, 87.75)

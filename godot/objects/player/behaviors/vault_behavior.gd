@@ -157,9 +157,19 @@ func vault_movement_query() -> VaultMovementQueryResult:
         vaultShapeQuery.shape.height = p.CROUCH_HEIGHT
         vaultShapeQuery.transform.origin = get_origin_for_query_shape(ledgePoint, vaultShapeQuery.shape)
         var crouchVaultQueryResult := spaceState.get_rest_info(vaultShapeQuery)
-        vaultShapeQuery.shape.height = p.standingHeight
         if crouchVaultQueryResult.is_empty():
+            vaultShapeQuery.shape.height = p.standingHeight
             return VaultMovementQueryResult.CROUCH
+        # move origin to one side or the other if ledge point is too close to a wall. lets player vault into small holes with low input accuracy
+        else:
+            # adjust origin of query away from detected wall
+            var nextOrigin: Vector3 = crouchVaultQueryResult.point + (crouchVaultQueryResult.normal * (vaultShapeQuery.shape.radius + MARGIN))
+            ledgePoint = Vector3(nextOrigin.x, ledgePoint.y, nextOrigin.z)
+            vaultShapeQuery.transform.origin = ledgePoint + Vector3(0.0, (vaultShapeQuery.shape.height / 2.0) + MARGIN, 0.0)
+            crouchVaultQueryResult = spaceState.get_rest_info(vaultShapeQuery)
+            if crouchVaultQueryResult.is_empty():
+                vaultShapeQuery.shape.height = p.standingHeight
+                return VaultMovementQueryResult.CROUCH
     return VaultMovementQueryResult.INVALID
 
 func get_origin_for_query_shape(_point, _shape) -> Vector3:
