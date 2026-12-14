@@ -9,6 +9,7 @@ pathInRoom = NodePath("Connectors/WallConnectorXNeg")
 normal = 3
 cornerMin = Vector3i(-1, -1, 1)
 cornerMax = Vector3i(-1, 1, -1)
+bordersCeiling = true
 aabb = AABB(-0.75, -0.5, -0.5, 0.5, 1, 1)
 
 [resource]

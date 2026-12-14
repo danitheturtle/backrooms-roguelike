@@ -75,8 +75,8 @@ func generate_initial_level() -> void:
     on_level_ready()
 
 func on_level_ready() -> void:
-    await get_tree().process_frame
-    await get_tree().process_frame
+    await get_tree().physics_frame
+    await get_tree().physics_frame
     # this causes the player to always spawn at the first and highest PlayerSpawn in the tree
     # the tree can have many player spawns but the first one found is used
     var playerSpawn = Utils.get_child_of_type(root, PlayerSpawn, true)

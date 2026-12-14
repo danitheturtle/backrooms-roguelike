@@ -125,22 +125,54 @@ func bake_connector_definition() -> ConnectorDefinition:
     else:
         var connectorSize = Vector2(adjacentCollider.shape.size.x, adjacentCollider.shape.size.z)
         if connector is CeilingConnector:
-            definition.normal = Const.CardinalDirection.YPOS
+            definition.normal = Const.CardinalDirection.YNEG
             connectorNormal = Vector3.UP
         else:
-            definition.normal = Const.CardinalDirection.YNEG
+            definition.normal = Const.CardinalDirection.YPOS
             connectorNormal = Vector3.DOWN
         localCornerMin = -0.5 * Vector3(connectorSize.x, 0.0, connectorSize.y)
         localCornerMax = 0.5 * Vector3(connectorSize.x, 0.0, connectorSize.y)
-    var worldCornerMin = connectorRelativeTransform * localCornerMin
-    var worldCornerMax = connectorRelativeTransform * localCornerMax
+    var worldCornerMin: Vector3 = connectorRelativeTransform * localCornerMin
+    var worldCornerMax: Vector3 = connectorRelativeTransform * localCornerMax
     definition.cornerMin = Utils.world_to_voxel(worldCornerMin)
     definition.cornerMax = Utils.world_to_voxel(worldCornerMax)
     assert(definition.cornerMin.x == definition.cornerMax.x || definition.cornerMin.y == definition.cornerMax.y || definition.cornerMin.z == definition.cornerMax.z, "non planar connection generated in room")
     var aabbStart = worldCornerMin + 0.25*connectorNormal
     var aabbEnd = worldCornerMax - 0.25*connectorNormal
     definition.aabb = AABB(aabbStart, aabbEnd - aabbStart).abs()
-    # TODO:
-    definition.distFromFloor = 0.0
-    definition.bordersCeiling = false
+    # get dist to floor and borders ceiling
+    # early out for floors; both values already known
+    if definition.normal == Const.CardinalDirection.YPOS:
+        definition.distFromFloor = 0.0
+        definition.bordersCeiling = false
+        return definition
+    # use space state and ray cast
+    var worldSize: Vector3 = worldCornerMax - worldCornerMin
+    var spaceState := connector.get_world_3d().direct_space_state
+    var castStartPos: Vector3
+    # if this is a ceiling
+    if definition.normal == Const.CardinalDirection.YNEG:
+        definition.bordersCeiling = true
+        castStartPos = worldCornerMin + worldSize * 0.5 - Vector3(0.0, connector.globalDepth, 0.0)
+    else:
+        var wallBottomCenter: Vector3 = worldCornerMin + Vector3(worldSize.x, 0.0, worldSize.z) * 0.5
+        var wallTopCenter: Vector3 = wallBottomCenter + Vector3(0.0, worldSize.y, 0.0)
+        var castOffset: Vector3 = connectorNormal * (connector.globalDepth + Const.MARGIN)
+        castStartPos = wallBottomCenter - castOffset
+        # point query for wall borders ceiling
+        var atCeilingQuery = PhysicsPointQueryParameters3D.new()
+        atCeilingQuery.position = wallTopCenter - castOffset + Vector3(0.0, Const.MARGIN, 0.0)
+        atCeilingQuery.collision_mask = 0b00000000000000000010 # ceilings only
+        var atCeilingQueryResult := spaceState.intersect_point(atCeilingQuery,1)
+        definition.bordersCeiling = !atCeilingQueryResult.is_empty()
+    var toFloorQuery = PhysicsRayQueryParameters3D.create(
+        castStartPos,
+        castStartPos - Vector3(0.0,100.0,0.0),
+        0b00000000000000001000 # floors only
+    )
+    var toFloorQueryResult := spaceState.intersect_ray(toFloorQuery)
+    if !toFloorQueryResult.is_empty():
+        definition.distFromFloor = castStartPos.y - toFloorQueryResult.position.y
+    else:
+        definition.distFromFloor = 0.0
     return definition

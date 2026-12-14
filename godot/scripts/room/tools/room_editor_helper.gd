@@ -45,6 +45,7 @@ func bake_room_definitions() -> void:
         # most rooms don't have dynamics but this is where the sauce happens for rooms that do
         var nextDynamics := room.get_dynamics_for_index(definitionIndex)
         room.apply_room_dynamics(nextDynamics)
+        await room.get_tree().physics_frame
         # calculate AABBs from bounds
         var approximateAABB: AABB = AABB(Vector3.ZERO,Vector3.ZERO)
         var boundingAABBs: Array[AABB] = []

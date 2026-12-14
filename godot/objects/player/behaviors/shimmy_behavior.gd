@@ -2,7 +2,6 @@ class_name ShimmyBehavior
 extends PlayerBehavior
 
 const WALL_STICK_FORCE: float = 60.0
-const MARGIN: float = 0.01
 
 var canUnsqueeze: bool = false
 
@@ -51,7 +50,7 @@ func check_for_ledge() -> Dictionary:
     if !oppositeWallPointQueryResult.is_empty(): return {}
     
     # raycast at ledge width to ensure there's a floor
-    var edgeOffsetFromWall: Vector3 = shimmyShapeQueryResult.point + shimmyShapeQueryResult.normal * (Const.LEDGE_WIDTH - MARGIN)
+    var edgeOffsetFromWall: Vector3 = shimmyShapeQueryResult.point + shimmyShapeQueryResult.normal * (Const.LEDGE_WIDTH - Const.MARGIN)
     var ledgeRayQuery: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
         Vector3(edgeOffsetFromWall.x, p.global_position.y + 0.1, edgeOffsetFromWall.z),
         Vector3(edgeOffsetFromWall.x, p.global_position.y - 0.1, edgeOffsetFromWall.z),
@@ -63,7 +62,7 @@ func check_for_ledge() -> Dictionary:
     
     # then check a point below the ledge and opposite the shimmy wall for empty space
     var fallPointQuery: PhysicsPointQueryParameters3D = PhysicsPointQueryParameters3D.new()
-    var emptySpaceOffsetFromWall: Vector3 = shimmyShapeQueryResult.point + shimmyShapeQueryResult.normal * (Const.LEDGE_WIDTH + MARGIN)
+    var emptySpaceOffsetFromWall: Vector3 = shimmyShapeQueryResult.point + shimmyShapeQueryResult.normal * (Const.LEDGE_WIDTH + Const.MARGIN)
     fallPointQuery.position = Vector3(emptySpaceOffsetFromWall.x, p.global_position.y - Const.QUARTER_VOXEL, emptySpaceOffsetFromWall.z)
     fallPointQuery.collision_mask = 0b00000000000000001111
     var fallPointQueryResult := spaceState.intersect_point(fallPointQuery)

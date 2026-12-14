@@ -1,6 +1,7 @@
 extends Node
 
 # global constants
+const MARGIN: float = 0.01
 const VOXEL: float = 0.5
 const HALF_VOXEL: float = VOXEL / 2.0
 const QUARTER_VOXEL: float = VOXEL / 4.0

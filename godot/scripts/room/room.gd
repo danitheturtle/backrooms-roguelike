@@ -60,7 +60,7 @@ func _notification(what: int):
             grab_refs()
         NOTIFICATION_EDITOR_PRE_SAVE:
             if editorHelper != null && !isSubRoom:
-                editorHelper.bake_room_definitions()
+                await editorHelper.bake_room_definitions()
                 editorHelper.persist_definitions()
 
 func grab_refs() -> void:

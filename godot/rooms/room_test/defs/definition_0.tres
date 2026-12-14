@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_vqn3w")
+excludeFromGeneration = true
 roomName = &"test"
 scenePath = "res://rooms/room_test/room_test.tscn"
 approximateBounds = AABB(-32.75, -7.5, -27.5, 49.5, 15, 38.75)

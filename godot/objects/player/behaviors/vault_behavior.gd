@@ -1,8 +1,6 @@
 class_name VaultBehavior
 extends PlayerBehavior
 
-## margin for collision calculations
-const MARGIN: float = 0.01
 ## player jump height
 const PLAYER_JUMP_HEIGHT: float = 3.0 * Const.VOXEL
 ## cast from above and in front of player
@@ -14,7 +12,7 @@ var LEDGE_CAST_LENGTH: float = (LEDGE_CAST_END_POS - LEDGE_CAST_START_POS).lengt
 ## cast from step height
 const STAIR_CAST_START_POS: Vector3 = Vector3(0.0, 0.25, -0.5)
 ## cast to floor
-const STAIR_CAST_END_POS: Vector3 = Vector3(0.0,MARGIN,-0.5)
+const STAIR_CAST_END_POS: Vector3 = Vector3(0.0,Const.MARGIN,-0.5)
 
 const cannotTransitionFrom: Array[StringName] = [&"crouch", &"crawl", &"climb", &"squeeze", &"film_camera", &"grab", &"drag"]
 const mutuallyExclusiveWith: Array[StringName] = [&"sprint"]
@@ -48,7 +46,7 @@ func start_action():
     var tween = p.create_tween()
     tween.set_ease(Tween.EASE_IN_OUT)
     tween.set_trans(Tween.TRANS_SINE)
-    tween.tween_method(bezier_move.bind(start, mid, destination + Vector3(0.0, MARGIN, 0.0)), 0.0, 1.0, p.VAULT_DURATION)
+    tween.tween_method(bezier_move.bind(start, mid, destination + Vector3(0.0, Const.MARGIN, 0.0)), 0.0, 1.0, p.VAULT_DURATION)
     tween.tween_callback(stop_action)
     p.behavior_started.emit(behaviorName)
 
@@ -97,8 +95,8 @@ func vault_movement_query() -> VaultMovementQueryResult:
         ledgePoint = Vector3(ledgePoint.x, rampedLedgeRayQueryResult.position.y, ledgePoint.z)
     # raycast up from ledge point to determine if there's a ceiling
     var ceilingRayQuery: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-        ledgePoint + Vector3(0.0,MARGIN,0.0),
-        ledgePoint + Vector3(0.0, p.standingHeight + MARGIN, 0.0),
+        ledgePoint + Vector3(0.0,Const.MARGIN,0.0),
+        ledgePoint + Vector3(0.0, p.standingHeight + Const.MARGIN, 0.0),
         0b00000000000000001111
     )
     ceilingRayQuery.hit_back_faces = false
@@ -132,7 +130,7 @@ func vault_movement_query() -> VaultMovementQueryResult:
                 if collisionNormalDotUp < -0.25 || collisionNormalDotUp > 0.25:
                     return VaultMovementQueryResult.INVALID
                 # offset collision check from detected wall so that a squeezing player wouldn't be colliding
-                var radiusOffsetFromCollision: Vector3 = squeezeVaultQueryResult.point + squeezeVaultQueryResult.normal * (p.SQUEEZE_RADIUS + MARGIN)
+                var radiusOffsetFromCollision: Vector3 = squeezeVaultQueryResult.point + squeezeVaultQueryResult.normal * (p.SQUEEZE_RADIUS + Const.MARGIN)
                 vaultShapeQuery.transform.origin = Vector3(radiusOffsetFromCollision.x,vaultShapeQuery.transform.origin.y,radiusOffsetFromCollision.z)
                 # then query again with the new origin
                 var shimmyQueryResult := spaceState.get_rest_info(vaultShapeQuery)
@@ -141,7 +139,7 @@ func vault_movement_query() -> VaultMovementQueryResult:
                 if shimmyQueryResult.is_empty():
                     ledgePoint = Vector3(radiusOffsetFromCollision.x, ledgePoint.y, radiusOffsetFromCollision.z)
                     # ledge size is 0.15 units
-                    var rayOffsetFromCollision: Vector3 = squeezeVaultQueryResult.point + squeezeVaultQueryResult.normal * (Const.LEDGE_WIDTH - MARGIN)
+                    var rayOffsetFromCollision: Vector3 = squeezeVaultQueryResult.point + squeezeVaultQueryResult.normal * (Const.LEDGE_WIDTH - Const.MARGIN)
                     var rayCenterPos: Vector3 = Vector3(rayOffsetFromCollision.x, ledgePoint.y, rayOffsetFromCollision.z)
                     var ledgeRayQuery: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
                         rayCenterPos + Vector3.UP*0.1,
@@ -163,9 +161,9 @@ func vault_movement_query() -> VaultMovementQueryResult:
         # move origin to one side or the other if ledge point is too close to a wall. lets player vault into small holes with low input accuracy
         else:
             # adjust origin of query away from detected wall
-            var nextOrigin: Vector3 = crouchVaultQueryResult.point + (crouchVaultQueryResult.normal * (vaultShapeQuery.shape.radius + MARGIN))
+            var nextOrigin: Vector3 = crouchVaultQueryResult.point + (crouchVaultQueryResult.normal * (vaultShapeQuery.shape.radius + Const.MARGIN))
             ledgePoint = Vector3(nextOrigin.x, ledgePoint.y, nextOrigin.z)
-            vaultShapeQuery.transform.origin = ledgePoint + Vector3(0.0, (vaultShapeQuery.shape.height / 2.0) + MARGIN, 0.0)
+            vaultShapeQuery.transform.origin = ledgePoint + Vector3(0.0, (vaultShapeQuery.shape.height / 2.0) + Const.MARGIN, 0.0)
             crouchVaultQueryResult = spaceState.get_rest_info(vaultShapeQuery)
             if crouchVaultQueryResult.is_empty():
                 vaultShapeQuery.shape.height = p.standingHeight
@@ -173,7 +171,7 @@ func vault_movement_query() -> VaultMovementQueryResult:
     return VaultMovementQueryResult.INVALID
 
 func get_origin_for_query_shape(_point, _shape) -> Vector3:
-    return _point + Vector3(0.0, (_shape.height / 2.0) + MARGIN, 0.0)
+    return _point + Vector3(0.0, (_shape.height / 2.0) + Const.MARGIN, 0.0)
 
 func bezier_move(t: float, start: Vector3, mid: Vector3, end: Vector3):
     var pA = start.lerp(mid, t)

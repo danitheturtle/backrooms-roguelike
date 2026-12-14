@@ -281,14 +281,14 @@ voxelWidth = 16.0
 voxelDepth = 16.0
 defaultMaterial = ExtResource("11_c0jnw")
 
-[node name="CollisionShape3D" parent="LevelMeshes/ResizableCeiling" index="0" unique_id=2009969633]
+[node name="CollisionShape3D" parent="LevelMeshes/ResizableCeiling" index="0" unique_id=456103575]
 shape = SubResource("BoxShape3D_cuvqy")
 
-[node name="MeshInstance3D" parent="LevelMeshes/ResizableCeiling" index="1" unique_id=416331250]
+[node name="MeshInstance3D" parent="LevelMeshes/ResizableCeiling" index="1" unique_id=676974950]
 material_override = ExtResource("11_c0jnw")
 mesh = SubResource("PlaneMesh_l4pev")
 
-[node name="OccluderInstance3D" parent="LevelMeshes/ResizableCeiling" index="2" unique_id=1014570430]
+[node name="OccluderInstance3D" parent="LevelMeshes/ResizableCeiling" index="2" unique_id=1908645355]
 process_mode = 0
 visible = true
 occluder = SubResource("QuadOccluder3D_0bvqw")

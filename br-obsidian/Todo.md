@@ -2,7 +2,6 @@
 
 - 3 - update [[Vault behavior]]
 - 3 - Make object placement puzzle code reusable
-- 3 - bake connector height from floor
 - 8 - film photography player behavior that understands whats being photographed
 - 8 - Photo scoring system with tagging and multipliers
 - 5 - rope controls are unintuitive. player expects to move upwards immediately and most don't realize you have to climb into the wall to change height. redo-rope controls to be stateful

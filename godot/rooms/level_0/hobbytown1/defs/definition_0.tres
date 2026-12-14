@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_uv4qw"]
 script = ExtResource("1_6udon")
 pathInRoom = NodePath("Connectors/FloorConnector")
-normal = 4
+normal = 5
 cornerMin = Vector3i(-9, -2, 3)
 cornerMax = Vector3i(-4, -2, 8)
 aabb = AABB(-4.5, -1.25, 1.5, 2.5, 0.5, 2.5)
@@ -14,9 +14,11 @@ aabb = AABB(-4.5, -1.25, 1.5, 2.5, 0.5, 2.5)
 [sub_resource type="Resource" id="Resource_p2ve1"]
 script = ExtResource("1_6udon")
 pathInRoom = NodePath("Connectors/CeilingConnector")
-normal = 5
+normal = 4
 cornerMin = Vector3i(5, 8, -7)
 cornerMax = Vector3i(8, 8, -1)
+distFromFloor = 3.0
+bordersCeiling = true
 aabb = AABB(2.5, 3.75, -3.5, 1.5, 0.5, 3)
 
 [sub_resource type="Resource" id="Resource_e83xi"]
@@ -40,6 +42,7 @@ pathInRoom = NodePath("Connectors/WallConnector3")
 normal = 1
 cornerMin = Vector3i(15, 0, -25)
 cornerMax = Vector3i(15, 6, -18)
+bordersCeiling = true
 aabb = AABB(7.25, 0, -12.5, 0.5, 3, 3.5)
 
 [sub_resource type="Resource" id="Resource_qkxjr"]
@@ -64,6 +67,7 @@ pathInRoom = NodePath("Connectors/WallConnector6")
 normal = 3
 cornerMin = Vector3i(-8, 0, 18)
 cornerMax = Vector3i(-8, 6, 13)
+bordersCeiling = true
 aabb = AABB(-4.25, 0, 6.5, 0.5, 3, 2.5)
 
 [sub_resource type="Resource" id="Resource_big07"]
@@ -72,6 +76,7 @@ pathInRoom = NodePath("Connectors/WallConnector7")
 normal = 1
 cornerMin = Vector3i(15, 0, 10)
 cornerMax = Vector3i(15, 6, 17)
+bordersCeiling = true
 aabb = AABB(7.25, 0, 5, 0.5, 3, 3.5)
 
 [resource]
