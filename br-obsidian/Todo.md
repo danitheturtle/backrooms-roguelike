@@ -4,14 +4,13 @@
 - 3 - Make object placement puzzle code reusable
 - 8 - film photography player behavior that understands whats being photographed
 - 8 - Photo scoring system with tagging and multipliers
+- 5 - add a greybox start room on seprate visibility layer from rest of game so it can be lit differently
+- 5 - add a greybox exit room
 - 5 - rope controls are unintuitive. player expects to move upwards immediately and most don't realize you have to climb into the wall to change height. redo-rope controls to be stateful
 - 8 - fix connections
 	- 5 - combine connectionpair with adjacency detection for consistent hole punching
 	- 5 - incorporate UV offset into hole punching
 	- 5 -parent/child relationship for connection pairs so only one of them generates inner edges, molding, and door. the parent is the one with higher specificity coming out of levelgen (locked, blocked). if there's a tie, its the last one added
-- 5 - add a greybox start room on seprate visibility layer from rest of game so it can be lit differently
-- 5 - add a greybox exit room
-- 3 - add the ability to jump for n frames after leaving the floor
 - 8 - ramp ambient light power depending on distance inside room boundary. Each room gets its own bespoke level calculated based on number of lights turned on.
 	- This lets us raise base light level while letting some areas be extra dark and some extra bright. Default should be midrange
 * 5 - Material palettes.
@@ -55,5 +54,4 @@
 - levelgen needs to only pick 2 or 3 connectors per room and discard the rest until generating loopbacks. There are too many connections off of every room and it leads to shorter overall paths as the generator quickly fills the space
 - one-way pitfalls generate all the time
 - dead ends generate all the time
-- levelgen needs to always have a player spawn object for killfloor to work
 - should prioritize generating near the room the player is in

@@ -281,8 +281,8 @@ func handle_key_input(event: InputEvent ) -> void:
         else:
             # seperate unhandledInputs because can_act() conditions diverge
             if b.vault.can_act(): b.vault.unhandledInput = true
-            if b.jump.can_act():
-                b.jump.unhandledInput = true
+            print(b.jump.coyoteTimer)
+            if b.jump.can_act(): b.jump.unhandledInput = true
             # if player can't jump, they might still be able to drop off of climbed object
             else:
                 if b.rope.active:

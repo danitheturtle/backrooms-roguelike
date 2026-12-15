@@ -20,7 +20,7 @@ func process_action(_delta: float) -> void:
 
 ## expose core functionality so other behaviors can conditionally apply it
 func get_gravity_acceleration() -> Vector3:
-    if (p.velocity.y >= p.STRONGER_DOWNWARD_GRAVITY_THRESHOLD):
+    if (p.velocity.y >= p.STRONGER_DOWNWARD_GRAVITY_THRESHOLD || pb.jump.coyoteTimer > 0.0):
         return Const.GRAVITY * Const.GRAVITY_VECTOR
     else:
         return Const.GRAVITY * p.STRONGER_GRAVITY_MULTIPLIER * Const.GRAVITY_VECTOR

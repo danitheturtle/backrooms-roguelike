@@ -1,3 +1,5 @@
+don't vault onto a ledge that can be jumped on
+
 quick press jump with zero movement input = jump and apply full gravity
 
 long press jump with zero movement input = jump higher by reducing gravity
