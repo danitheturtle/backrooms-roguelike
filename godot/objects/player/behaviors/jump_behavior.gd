@@ -8,6 +8,7 @@ const cannotTransitionFrom: Array[StringName] = [&"vault", &"crouch", &"crawl", 
 const mutuallyExclusiveWith: Array[StringName] = [&"drag", &"climb", &"rope", &"squeeze"]
 
 var unhandledInput: bool
+var secondInput: bool
 var onFloorLastFrame: bool
 var jumpedFromClimbable: bool
 var coyoteTimer: float
@@ -19,6 +20,7 @@ func _init(_player: Player) -> void:
 func reinit() -> void:
     active = false
     unhandledInput = false
+    secondInput = false
     onFloorLastFrame = true
     coyoteTimer = COYOTE_TIMER_LENGTH
 
@@ -43,8 +45,8 @@ func start_action() -> void:
     pb.stand.start_action()
     pb.target.stop_if_target_is_holdable()
     p.behavior_started.emit(behaviorName)
-    # TODO reduce if player just stopped climbing
-    p.velocity += Vector3(0,p.JUMP_IMPULSE + -p.velocity.y,0)
+    var smallerJumpFromClimbable = 1.0 if !jumpedFromClimbable else 0.66
+    p.velocity += Vector3(0, smallerJumpFromClimbable * p.JUMP_IMPULSE - p.velocity.y, 0)
 
 func process_action(_delta: float) -> void:
     # edge detect landing on floor to stop jump & vault
@@ -66,6 +68,7 @@ func stop_action() -> void:
     if !active: return
     active = false
     unhandledInput = false
+    secondInput = false
     onFloorLastFrame = true
     pb.vault.unhandledInput = false
     coyoteTimer = COYOTE_TIMER_LENGTH

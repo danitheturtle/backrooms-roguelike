@@ -23,6 +23,7 @@
 	- 3 - a ledge that is just barely big enough to stand on prevents jumping
 	- 3 - if you are still in squeeze and have space to crouch, you can't (related to issue of having space to unsqueeze but still staying in squeeze state)
 - 3 - some players have an instinct to press squeeze to get into small wall holes directly in front of them, test out activating vault if squeeze doesn't detect squeeze/shimmy space
+- 3 - scale to max jump height based on amount of time key is pressed. player jumps instantaneously still so maybe add a chargeup like dishonored, or only change when gravity threshold is hit
 - 5 - behavior to peer around corners like dishonored
 - 5 - dragged object rotation (remove axis lock)
 - 13 - Movement Rework

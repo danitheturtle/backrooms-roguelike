@@ -263,6 +263,7 @@ func handle_mouse_input(event: InputEventMouseMotion) -> void:
 ## one action trickles to one function call, where various side effects can happen
 func handle_key_input(event: InputEvent ) -> void:
     var eventHandled: bool = false
+    var moveJustReleased: bool = false
     if (event.is_action_pressed(&"jump")):
         # try standing from crawling
         if (b.crawl.active && b.crouch.can_act()):
@@ -278,11 +279,16 @@ func handle_key_input(event: InputEvent ) -> void:
         elif (b.rope.can_act() && !Input.is_action_pressed(&"sprint")):
             b.rope.start_action()
         # vault/jump if possible. one of these actions will happen next; synced to physics
+        elif b.jump.active:
+            b.jump.secondInput = true
+            if b.vault.can_act():
+                b.vault.unhandledInput = true
         else:
             # seperate unhandledInputs because can_act() conditions diverge
-            if b.vault.can_act(): b.vault.unhandledInput = true
-            print(b.jump.coyoteTimer)
-            if b.jump.can_act(): b.jump.unhandledInput = true
+            if b.vault.can_act():
+                b.vault.unhandledInput = true
+            if b.jump.can_act():
+                b.jump.unhandledInput = true
             # if player can't jump, they might still be able to drop off of climbed object
             else:
                 if b.rope.active:
@@ -291,7 +297,7 @@ func handle_key_input(event: InputEvent ) -> void:
                     b.climb.stop_action()
         eventHandled = true
     elif (event.is_action_released(&"jump")):
-        if b.vault.unhandledInput:
+        if !b.jump.secondInput && b.vault.unhandledInput && moveDirLength == 0.0:
             b.vault.unhandledInput = false
         eventHandled = true
     elif (event.is_action_pressed(&"crouch")):
@@ -429,24 +435,28 @@ func handle_key_input(event: InputEvent ) -> void:
         eventHandled = true
     elif (event.is_action_released(&"forward")):
         moveDir = Vector2(moveDir.x, 1.0 if Input.is_action_pressed(&"backward") else 0.0)
+        moveJustReleased = true
         eventHandled = true
     elif (event.is_action_pressed(&"backward")):
         moveDir = Vector2(moveDir.x, 1)
         eventHandled = true
     elif (event.is_action_released(&"backward")):
         moveDir = Vector2(moveDir.x, -1.0 if Input.is_action_pressed(&"forward") else 0.0)
+        moveJustReleased = true
         eventHandled = true
     elif (event.is_action_pressed(&"left")):
         moveDir = Vector2(-1.0, moveDir.y)
         eventHandled = true
     elif (event.is_action_released(&"left")):
         moveDir = Vector2(1.0 if Input.is_action_pressed(&"right") else 0.0, moveDir.y)
+        moveJustReleased = true
         eventHandled = true
     elif (event.is_action_pressed(&"right")):
         moveDir = Vector2(1.0, moveDir.y)
         eventHandled = true
     elif (event.is_action_released(&"right")):
         moveDir = Vector2(-1.0 if Input.is_action_pressed(&"left") else 0.0, moveDir.y)
+        moveJustReleased = true
         eventHandled = true
     # handle pause game
     elif (event.is_action_pressed(&"pause_game")):
@@ -460,19 +470,27 @@ func handle_key_input(event: InputEvent ) -> void:
         eventHandled = true
     moveDir = moveDir.normalized()
     moveDirLength = moveDir.length()
+    # if the player just stopped moving and jump isn't held, stop trying to vault and fall to the floor instead
+    if moveJustReleased && moveDirLength < 0.1 && !b.jump.secondInput && !Input.is_action_pressed(&"jump") && behaviors.vault.unhandledInput:
+        behaviors.vault.unhandledInput = false
     # tell game event was handled and stop propagating
     if (eventHandled):
         get_tree().root.set_input_as_handled()
 
 func handle_axis_input(event: InputEventJoypadMotion) -> void:
     var eventHandled: bool = false
+    var moveJustReleased: bool = false
     #Vertical joystick movement
     if (event.is_action(&"forward") || event.is_action(&"backward")):
         moveDir = Vector2(moveDir.x, event.axis_value)
+        if moveDir.x < 0.1:
+            moveJustReleased = true
         eventHandled = true
     #Horizontal joystick movement
     if (event.is_action(&"left") || event.is_action(&"right")):
         moveDir = Vector2(event.axis_value, moveDir.y)
+        if moveDir.y < 0.1:
+            moveJustReleased = true
         eventHandled = true
     #camera
     if (event.is_action(&"camera_down") || event.is_action(&"camera_up")):
@@ -490,6 +508,9 @@ func handle_axis_input(event: InputEventJoypadMotion) -> void:
     if (lookDirLength < 0.1):
         lookDir = Vector2.ZERO
         lookDirLength = 0.0
+    # if the player just stopped moving and jump isn't held, stop trying to vault and fall to the floor instead
+    if moveJustReleased && moveDirLength < 0.1 && !Input.is_action_pressed(&"jump") && behaviors.vault.unhandledInput:
+        behaviors.vault.unhandledInput = false
     # tell game event was handled and stop propagating
     if (eventHandled):
         get_tree().root.set_input_as_handled()

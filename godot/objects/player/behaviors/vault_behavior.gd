@@ -14,10 +14,10 @@ const STAIR_CAST_START_POS: Vector3 = Vector3(0.0, 0.25, -0.5)
 ## cast to floor
 const STAIR_CAST_END_POS: Vector3 = Vector3(0.0,Const.MARGIN,-0.5)
 
-const cannotTransitionFrom: Array[StringName] = [&"crouch", &"crawl", &"climb", &"squeeze", &"film_camera", &"grab", &"drag"]
+const cannotTransitionFrom: Array[StringName] = [&"crouch", &"crawl", &"climb", &"film_camera", &"grab", &"drag"]
 const mutuallyExclusiveWith: Array[StringName] = [&"sprint"]
 
-enum VaultMovementQueryResult { VALID, CROUCH, SQUEEZE, INVALID }
+enum VaultMovementQueryResult { VALID, CROUCH, SQUEEZE, JUMP, INVALID }
 
 var ledgePoint: Vector3
 var unhandledInput: bool
@@ -32,7 +32,10 @@ func reinit() -> void:
     ledgePoint = Vector3.ZERO
 
 func can_act() -> bool:
-    return !active && pb.none(cannotTransitionFrom)
+    if !active && pb.none(cannotTransitionFrom):
+        return !pb.squeeze.active || pb.shimmy.active
+    else:
+        return false
 
 func start_action():
     if active || unhandledInput: return
@@ -52,10 +55,13 @@ func start_action():
 
 func process_action(_delta: float) -> void:
     if !active && unhandledInput:
+        # cancel vault if air movement cancelled
         var testResult: VaultMovementQueryResult = vault_movement_query()
+        # if invalid, don't consume input
         if testResult == VaultMovementQueryResult.INVALID: return
-        # only consume input if vault is going to happen
         unhandledInput = false
+        if testResult == VaultMovementQueryResult.JUMP: return
+        # only consume input if vault is going to happen
         pb.jump.unhandledInput = false
         start_action()
         if testResult == VaultMovementQueryResult.SQUEEZE:
@@ -66,8 +72,11 @@ func process_action(_delta: float) -> void:
 
 ## A series of shape and ray casts at the calculated destination to determine if player can vault. Expensive worst case
 func vault_movement_query() -> VaultMovementQueryResult:
+    # if player is moving away from forward direction, never vault
+    if p.moveDir.y > 0.0:
+        return VaultMovementQueryResult.INVALID
     var spaceState = p.get_world_3d().direct_space_state
-    # cast from middle first to detect low-down holes
+    # cast from middle first to detect chest-height wall holes
     var ledgePointRayQuery: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
         p.to_global(LEDGE_CAST_MID_POS),
         p.to_global(LEDGE_CAST_END_POS),
@@ -109,7 +118,7 @@ func vault_movement_query() -> VaultMovementQueryResult:
     if ceilingRayQueryResult.is_empty():
         # if player can jump onto ledge, let jump take over behavior
         if pb.jump.onFloorLastFrame && PLAYER_JUMP_HEIGHT >= ledgePoint.y - p.global_position.y:
-            return VaultMovementQueryResult.INVALID
+            return VaultMovementQueryResult.JUMP
         # do a more expensive shape query to ensure player can stand at destination
         vaultShapeQuery.transform = Transform3D(Basis.IDENTITY, get_origin_for_query_shape(ledgePoint, vaultShapeQuery.shape))
         var standingVaultQueryResult := spaceState.get_rest_info(vaultShapeQuery)

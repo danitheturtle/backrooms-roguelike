@@ -170,6 +170,7 @@ func bake_connector_definition() -> ConnectorDefinition:
         castStartPos - Vector3(0.0,100.0,0.0),
         0b00000000000000001000 # floors only
     )
+    toFloorQuery.hit_back_faces = false
     var toFloorQueryResult := spaceState.intersect_ray(toFloorQuery)
     if !toFloorQueryResult.is_empty():
         definition.distFromFloor = castStartPos.y - toFloorQueryResult.position.y
