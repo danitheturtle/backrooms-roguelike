@@ -14,8 +14,8 @@ const STAIR_CAST_START_POS: Vector3 = Vector3(0.0, 0.25, -0.5)
 ## cast to floor
 const STAIR_CAST_END_POS: Vector3 = Vector3(0.0,Const.MARGIN,-0.5)
 
-const cannotTransitionFrom: Array[StringName] = [&"crouch", &"crawl", &"climb", &"film_camera", &"grab", &"drag"]
-const mutuallyExclusiveWith: Array[StringName] = [&"sprint"]
+const cannotTransitionFrom: Array[StringName] = [&"crouch", &"crawl", &"film_camera", &"grab", &"drag"]
+const mutuallyExclusiveWith: Array[StringName] = [&"sprint", &"climb"]
 
 enum VaultMovementQueryResult { VALID, CROUCH, SQUEEZE, JUMP, INVALID }
 

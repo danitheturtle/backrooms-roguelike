@@ -1,7 +1,5 @@
 & = targeting next update
 
-- 3 - update [[Vault behavior]]
-- 3 - Make object placement puzzle code reusable
 - 8 - film photography player behavior that understands whats being photographed
 - 8 - Photo scoring system with tagging and multipliers
 - 5 - add a greybox start room on seprate visibility layer from rest of game so it can be lit differently
@@ -19,18 +17,18 @@
 	* rooms get a palette whitelist and blacklist
 - 13 - Sub-generation
 - 3 - you can dupe rope by spamming jump if the rope. it has to do with unattaching and re-attaching at a new position rapidly so the rope length changes a lot and overwhelms length checks. the longer the rope is the faster this happens
+- 13 - sound systems, including music,sfx and spacial audio
+	- audibly call out when new tutorial appears on screen
 - 5 - Shimmy updates
 	- 3 - a ledge that is just barely big enough to stand on prevents jumping
 	- 3 - if you are still in squeeze and have space to crouch, you can't (related to issue of having space to unsqueeze but still staying in squeeze state)
 - 3 - some players have an instinct to press squeeze to get into small wall holes directly in front of them, test out activating vault if squeeze doesn't detect squeeze/shimmy space
-- 3 - scale to max jump height based on amount of time key is pressed. player jumps instantaneously still so maybe add a chargeup like dishonored, or only change when gravity threshold is hit
-- 5 - behavior to peer around corners like dishonored
-- 5 - dragged object rotation (remove axis lock)
 - 13 - Movement Rework
 	- 8 - nothing should be instantaneous
 	- 8 - add position tweening, and don't make it linear or ease_in_out. currently the lack of animation between states plus lack of inertia makes the game feel like a prototype
 	- 3 - jump is too jarring. it starts too fast - too cartoonishly springy (related to movement update)
 - 8 - loading screen, especially important for slower PCs and mobile
+- 3 - scale to max jump height based on amount of time key is pressed. player jumps instantaneously still so maybe add a chargeup like dishonored, or only change when gravity threshold is hit
 - 13 - Alternate methods of input
 	- 5 - detect trackpad and trackpad type. share gesture based scrolling with touch screen. Both two finger scroll and a zoom should work for object movement.
 		- mac trackpad works differently. click and drag doesn't report in the same way unless you hard press. three finger touch also works for touch drag. but a soft press doesn't
@@ -38,19 +36,19 @@
 	- 8 - Touch
 - 8 - indicator on screen for available actions and current player state
 - 13 - Add a fuckton of game assets, both original and CCO
+- 5 - behavior to peer around corners like dishonored
+- 5 - dragged object rotation (remove axis lock)
 - 5 - can get stuck under a bunch of props that are frozen (chair pit)
 - 5 - When squeezing, constrain player camera 160 degrees along the axis of squeezing. For gaps where both sides are geometry, rotate towards player camera normal
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
 - 5 - tutorial text needs to be bigger and scale with screen resolution. make UI Scale setting actually do something
-- 13 - sound systems, including music,sfx and spacial audio
-	- audibly call out when new tutorial appears on screen
 - 13 - final ui
-- 13 - localization
 - 13 - navmesh + runtime generation for connections
 - 5 - save slot rename, sort by save time
 * 8 - tutorial log from pause menu that shows you all tutorials you've seen
 - 8 - add bhopping and adjust how sprint/jump speeds work https://adrianb.io/2015/02/14/bunnyhop.html
 - 3 - secondary tutorial system for single, obvious key press in center of screen that's unmissable. some players don't read and learn via gameplay but will get stuck without a few prompts like action wheel
+- 13 - localization
 #### Levelgen
 - levelgen needs to only pick 2 or 3 connectors per room and discard the rest until generating loopbacks. There are too many connections off of every room and it leads to shorter overall paths as the generator quickly fills the space
 - one-way pitfalls generate all the time

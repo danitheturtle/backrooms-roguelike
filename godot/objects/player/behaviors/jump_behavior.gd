@@ -45,7 +45,7 @@ func start_action() -> void:
     pb.stand.start_action()
     pb.target.stop_if_target_is_holdable()
     p.behavior_started.emit(behaviorName)
-    var smallerJumpFromClimbable = 1.0 if !jumpedFromClimbable else 0.66
+    var smallerJumpFromClimbable = 1.0 if !pb.rope.active else 0.66
     p.velocity += Vector3(0, smallerJumpFromClimbable * p.JUMP_IMPULSE - p.velocity.y, 0)
 
 func process_action(_delta: float) -> void:
