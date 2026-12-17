@@ -79,14 +79,25 @@ script = ExtResource("1_3vyb7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 current = true
 
-[node name="Flashlight" type="SpotLight3D" parent="Camera" unique_id=1664328846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.256, 0)
+[node name="Handheld" type="Node3D" parent="Camera" unique_id=200084885]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.25)
+
+[node name="Flashlight" type="SpotLight3D" parent="Camera/Handheld" unique_id=1664328846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.25, 0)
 visible = false
 shadow_enabled = true
 shadow_bias = 0.05
 shadow_caster_mask = 4293918735
 spot_range = 35.0
-spot_angle = 40.0
+spot_angle = 50.0
+
+[node name="FilmCamera" type="Camera3D" parent="Camera/Handheld" unique_id=735047135]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0)
+visible = false
+fov = 37.849285
+near = 0.01
 
 [node name="TargetRayCast" type="RayCast3D" parent="Camera" unique_id=1762356518]
 target_position = Vector3(0, 0, -2)

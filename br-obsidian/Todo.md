@@ -41,7 +41,7 @@
 - 5 - can get stuck under a bunch of props that are frozen (chair pit)
 - 5 - When squeezing, constrain player camera 160 degrees along the axis of squeezing. For gaps where both sides are geometry, rotate towards player camera normal
 - 3 - flashlight texture projection with 2 hard circles, one to simulate bounce light? hopefully it won't look shit
-- 5 - tutorial text needs to be bigger and scale with screen resolution. make UI Scale setting actually do something
+- 5 - tutorial text needs to be bigger and scale with screen resolution. make UI Scale setting actually do somethingA
 - 13 - final ui
 - 13 - navmesh + runtime generation for connections
 - 5 - save slot rename, sort by save time

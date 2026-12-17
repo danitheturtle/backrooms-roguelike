@@ -20,6 +20,8 @@ func process_action(_delta: float) -> void:
         var moveDirXComponent  = p.moveDir.x 
         if pb.crawl.active:
             moveDirXComponent *= p.CRAWL_STRAFE_DAMPING
+        elif pb.film_camera.active:
+            moveDirXComponent *= p.CAMERA_STRAFE_DAMPING
         #multiply basis vectors by input direction. preserve vertical velocity
         p.velocity = Vector3(0,p.velocity.y,0) + Vector3(p.basis.x * moveDirXComponent + p.basis.z * p.moveDir.y).limit_length() * movementSpeed
 
@@ -32,11 +34,14 @@ func get_current_move_speed() -> float:
         else:
             return p.CLIMB_SPEED
     elif pb.sprint.active:
-        if pb.grab.active:
-            return p.SPRINT_GRAB_SPEED
+        # sprint behavior / hotkey is reused for these behaviors as a slowed down 'precision' movement mode
+        if pb.some([&"grab", &"film_camera"]):
+            return p.PRECISION_MOVE_SPEED
         else:
             return p.SPRINT_SPEED
-    elif pb.some([&"crouch", &"squeeze", &"drag", &"film_camera"]):
+    elif pb.film_camera.active:
+        return 0.0
+    elif pb.some([&"crouch", &"squeeze", &"drag"]):
         return p.SLOWED_SPEED
     elif pb.grab.active:
         return p.GRAB_SPEED

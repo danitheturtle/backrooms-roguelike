@@ -1,7 +1,9 @@
 class_name FlashlightBehavior
 extends PlayerBehavior
 
-const cannotTransitionFrom: Array[StringName] = [&"drag", &"grab", &"vault", &"climb", &"rope", &"film_camera"]
+
+
+const cannotTransitionFrom: Array[StringName] = [&"film_camera"]
 
 var light: SpotLight3D
 var offset: Vector3 = Vector3.ZERO
@@ -11,7 +13,7 @@ func _init(_player: Player) -> void:
     behaviorName = &"flashlight"
 
 func player_ready() -> void:
-    light = p.get_node("Camera/Flashlight")
+    light = p.get_node("%Handheld/Flashlight")
     offset = light.position
 
 func reinit() -> void:
@@ -40,3 +42,9 @@ func on_action_switched(_nextAction: Player.PlayerAction) -> void:
         stop_action()
     elif can_act():
         start_action()
+
+func zoom_in() -> void:
+    pass
+
+func zoom_out() -> void:
+    pass

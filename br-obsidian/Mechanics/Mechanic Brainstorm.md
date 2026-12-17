@@ -19,6 +19,7 @@
 	* Certain rooms only spawn near certain exits
 	* the main way to actually "win" is to progress through all the exits. Some exits can only be found by starting at a previous exit
 * cheats menu. adjust coyote time. infinite film. infinite stamina. stuff like that
+* different lenses and camera bodies 
 
 ##### Lighting
 Every light has a small chance to start flickering and/or go out. Some lights are permanently like this, others only start flickering once the player begins exploration.

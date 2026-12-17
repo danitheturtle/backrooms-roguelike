@@ -18,8 +18,7 @@ var b: BehaviorState:
 @export var EXTRA_SLOW_SPEED: float = 0.6
 @export var CLIMB_SPEED: float = 1.75
 @export var GRAB_SPEED: float = 2.5
-@export var SPRINT_GRAB_SPEED: float = 1.75
-
+@export var PRECISION_MOVE_SPEED: float = 1.75
 @export var SHOVING_FORCE: float = 2.0
 @export var STRONGER_DOWNWARD_GRAVITY_THRESHOLD: float = 5.0
 @export var STRONGER_GRAVITY_MULTIPLIER: float = 2.0
@@ -32,6 +31,7 @@ var b: BehaviorState:
 @export var SLIDE_IMPULSE: float = 7.5
 @export var SLIDE_DECELERATION: float = 20.0
 @export var CRAWL_STRAFE_DAMPING: float = 0.25
+@export var CAMERA_STRAFE_DAMPING: float = 0.8
 @export var MAX_STEP_HEIGHT: float = 0.3
 @export var VAULT_DURATION: float = 0.4
 @export var TARGETING_DISTANCE: float = 2.0
@@ -340,27 +340,44 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_pressed(&"action")):
         actionTimerStoppedAt = -1.0
         actionTimer.start()
-        if b.grab.active:
-            b.grab.grabbedRef.activate()
-        elif b.drag.active:
-            b.drag.draggedRef.activate()
-        elif b.rope.active:
-            b.rope.toggle_extension_mode()
-        elif b.rope.can_place_rope():
-            b.rope.place_and_grab_rope(b.target.ref)
+        match currentAction:
+            PlayerAction.HOLD:
+                if b.grab.active:
+                    b.grab.grabbedRef.activate()
+                elif b.drag.active:
+                    b.drag.draggedRef.activate()
+            PlayerAction.ROPE:
+                if b.rope.active:
+                    b.rope.toggle_extension_mode()
+                elif b.rope.can_place_rope():
+                    b.rope.place_and_grab_rope(b.target.ref)
+            PlayerAction.FLASHLIGHT:
+                pass
+            PlayerAction.FILM_CAMERA:
+                pass
         eventHandled = true
     elif (event.is_action_released(&"action")):
         actionTimerStoppedAt = actionTimer.wait_time - actionTimer.time_left
         actionTimer.stop()
-        if b.grab.active:
-            b.throw.unhandledInput = !b.grab.grabbedRef.deactivate(actionTimerStoppedAt)
-        elif b.drag.active:
-            b.drag.draggedRef.deactivate(actionTimerStoppedAt)
-        elif (!Utils.equalsf(actionTimerStoppedAt, actionTimer.wait_time)):
-            if b.flashlight.can_act():
-                b.flashlight.start_action()
-            else:
-                b.flashlight.stop_action()
+        match currentAction:
+            PlayerAction.HOLD:
+                if b.grab.active:
+                    b.throw.unhandledInput = !b.grab.grabbedRef.deactivate(actionTimerStoppedAt)
+                elif b.drag.active:
+                    b.drag.draggedRef.deactivate(actionTimerStoppedAt)
+            PlayerAction.ROPE:
+                if b.rope.active:
+                    b.rope.toggle_extension_mode()
+                elif b.rope.can_place_rope():
+                    b.rope.place_and_grab_rope(b.target.ref)
+            PlayerAction.FLASHLIGHT:
+                if (!Utils.equalsf(actionTimerStoppedAt, actionTimer.wait_time)):
+                    if b.flashlight.can_act():
+                        b.flashlight.start_action()
+                    else:
+                        b.flashlight.stop_action()
+            PlayerAction.FILM_CAMERA:
+                pass
         eventHandled = true
     elif (event.is_action_pressed(&"interact")):
         interactTimerStoppedAt = -1.0

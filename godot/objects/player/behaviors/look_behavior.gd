@@ -3,7 +3,7 @@ extends PlayerBehavior
 
 # this behavior does not have an active state
 
-const cannotTransitionFrom: Array[StringName] = [&"rotate"]
+const cannotTransitionFrom: Array[StringName] = [&"rotate", &"film_camera"]
 
 func _init(_player: Player) -> void:
     super._init(_player)
