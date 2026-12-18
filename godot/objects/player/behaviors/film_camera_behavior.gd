@@ -4,20 +4,18 @@ extends PlayerBehavior
 const cannotTransitionFrom: Array[StringName] = [&"grab", &"jump", &"vault", &"sprint", &"climb", &"rope"]
 const mutuallyExclusiveWith: Array[StringName] = [&"target", &"flashlight"]
 
+const lensOffset: Vector3 = Vector3(0.0,-0.05,0.0)
 
-
-var filmCamera: Camera3D
-var handheld: Node3D
-var offset: Vector3
+var overlayFilmCamera: Camera3D
+var initialPosition: Vector3
 
 func _init(_player: Player) -> void:
     super._init(_player)
     behaviorName = &"film_camera"
 
 func player_ready() -> void:
-    filmCamera = p.get_node("%Handheld/FilmCamera")
-    handheld = p.get_node("%Handheld")
-    offset = filmCamera.position
+    overlayFilmCamera = MenuManager.overlayMenu.filmCameraOverlay.filmCameraRef
+    overlayFilmCamera.global_transform = p.camera.global_transform
 
 func can_act() -> bool:
     return !active && pb.none(cannotTransitionFrom)
@@ -25,27 +23,30 @@ func can_act() -> bool:
 func start_action() -> void:
     if active: return
     active = true
-    filmCamera.show()
-    filmCamera.process_mode = Node.PROCESS_MODE_INHERIT
+    p.camera.clear_current()
+    overlayFilmCamera.show()
+    overlayFilmCamera.make_current()
+    overlayFilmCamera.process_mode = Node.PROCESS_MODE_INHERIT
     pb.stop(mutuallyExclusiveWith)
-    filmCamera.make_current()
+    SignalBus.goto_overlay_menu.emit(Const.OverlayType.FILM_CAMERA)
 
 func process_action(_delta: float) -> void:
-    var rotationSpeed = -GameSettings.CameraSensitivity
-    var nextCameraBasis: Basis = filmCamera.basis.rotated(filmCamera.basis.x, p.lookDir.y * rotationSpeed)
-    nextCameraBasis = nextCameraBasis.rotated(Vector3.UP, p.lookDir.x * rotationSpeed)
-    if nextCameraBasis.z.dot(handheld.basis.z) > 0.0:
-        filmCamera.basis = nextCameraBasis
+    var cameraVelocity = -GameSettings.CameraSensitivity * p.PHOTOGRAPHY_CAMERA_DAMPING
+    if (p.lookDir.y < 0 && p.camera.rotation_degrees.x < 85) || (p.lookDir.y > 0 && p.camera.rotation_degrees.x > -85):
+        p.camera.rotate_x(p.lookDir.y * cameraVelocity)
+    p.rotate_y(p.lookDir.x * cameraVelocity)
     if (InputManager.mouseCaptured):
         p.lookDir = Vector2.ZERO
+    # copy transform to the overlay camera
+    overlayFilmCamera.global_transform = p.camera.global_transform
 
 func stop_action() -> void:
     if !active: return
     active = false
-    filmCamera.hide()
-    filmCamera.process_mode = Node.PROCESS_MODE_DISABLED
-    
     p.camera.make_current()
+    overlayFilmCamera.hide()
+    overlayFilmCamera.process_mode = Node.PROCESS_MODE_DISABLED
+    SignalBus.goto_overlay_menu.emit(Const.OverlayType.ACTION_WHEEL)
 
 func take_photo() -> void:
     if !active: return

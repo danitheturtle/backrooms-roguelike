@@ -31,5 +31,5 @@ func set_positions() -> void:
     p.roomForStateChangeShape.radius = p.CRAWL_HEIGHT / 2.0
     p.roomForStateChangeCollider.position.y = p.CROUCH_HEIGHT / 2.0
     p.camera.position.y = p.CRAWL_HEIGHT - p.cameraTopOffset
-    pb.flashlight.light.position.y = 0.35
+    pb.flashlight.light.position.y = -0.08
     pb.flashlight.light.position.z = 0.15

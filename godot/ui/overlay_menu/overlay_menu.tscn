@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cjwy8i5pb0x78"]
+
+[ext_resource type="Script" uid="uid://qk1ck2jxg12m" path="res://ui/overlay_menu/overlay_menu.gd" id="1_u1kpb"]
+[ext_resource type="PackedScene" uid="uid://dm8hyoc3t8bvj" path="res://ui/overlay_menu/overlays/film_camera/film_camera_overlay.tscn" id="2_w1na3"]
+[ext_resource type="PackedScene" uid="uid://crctrx7d8n6w4" path="res://ui/overlay_menu/overlays/action_menu/action_menu_overlay.tscn" id="3_w1na3"]
+
+[node name="OverlayMenu" type="CanvasLayer" unique_id=1966175576 node_paths=PackedStringArray("filmCameraOverlay", "actionMenuOverlay")]
+process_mode = 4
+script = ExtResource("1_u1kpb")
+filmCameraOverlay = NodePath("FilmCameraOverlay")
+actionMenuOverlay = NodePath("ActionMenuOverlay")
+
+[node name="FilmCameraOverlay" parent="." unique_id=701847006 instance=ExtResource("2_w1na3")]
+visible = false
+mouse_filter = 1
+
+[node name="ActionMenuOverlay" parent="." unique_id=1491212118 instance=ExtResource("3_w1na3")]

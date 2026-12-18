@@ -68,7 +68,8 @@ const CardinalVector: Dictionary[CardinalDirection, Vector3] = {
 }
 
 # UI enums
-enum MenuType { MAIN, SETTINGS, SAVE_SELECT, PAUSE, HUD }
+enum MenuType { MAIN, SETTINGS, SAVE_SELECT, PAUSE, OVERLAY, HUD }
+enum OverlayType { ACTION_WHEEL, FILM_CAMERA }
 enum PopupType { INFO, WARNING, ERROR }
 enum InputType { STEAM, MOUSE_AND_KEYBOARD, JOYPAD, TOUCH }
 

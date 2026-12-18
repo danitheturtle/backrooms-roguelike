@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://crctrx7d8n6w4"]
+
+[ext_resource type="Script" uid="uid://c0wqg5o07ly6g" path="res://ui/overlay_menu/overlays/action_menu/action_menu_overlay.gd" id="1_76i7o"]
+[ext_resource type="PackedScene" uid="uid://cpes14py4coqc" path="res://ui/radial_menu/radial_menu.tscn" id="2_kepk6"]
+[ext_resource type="Material" uid="uid://cxrukx4vto81h" path="res://ui/radial_menu/selector_ring.tres" id="3_huyqc"]
+[ext_resource type="Texture2D" uid="uid://cr45waksrj0fs" path="res://assets/ui/hold_icon.png" id="4_ijoqs"]
+[ext_resource type="Script" uid="uid://ct76tdoo58iys" path="res://ui/overlay_menu/overlays/action_menu/hold_button.gd" id="5_hrcsl"]
+[ext_resource type="Texture2D" uid="uid://ck2lmjtqsav82" path="res://assets/ui/film_camera.png" id="6_lxyaj"]
+[ext_resource type="Script" uid="uid://cn88d4jmo4mre" path="res://ui/overlay_menu/overlays/action_menu/film_camera_button.gd" id="7_ju7bc"]
+[ext_resource type="Texture2D" uid="uid://bb78gv4mgck61" path="res://assets/ui/flashlight_icon.png" id="8_gdtek"]
+[ext_resource type="Script" uid="uid://o7tp6lrxgygl" path="res://ui/overlay_menu/overlays/action_menu/flashlight_button.gd" id="9_5oanr"]
+[ext_resource type="Texture2D" uid="uid://cfiyarx5phnm1" path="res://assets/ui/rope_icon.png" id="10_spxcl"]
+[ext_resource type="Script" uid="uid://cbqi35p2emg8a" path="res://ui/overlay_menu/overlays/action_menu/rope_button.gd" id="11_skuyn"]
+
+[node name="ActionMenuOverlay" type="CenterContainer" unique_id=1491212118]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_76i7o")
+
+[node name="ActionMenu" parent="." unique_id=688702504 instance=ExtResource("2_kepk6")]
+layout_mode = 2
+
+[node name="SelectorRing2" type="ColorRect" parent="ActionMenu" unique_id=1487207132]
+material = ExtResource("3_huyqc")
+layout_mode = 0
+
+[node name="HoldButton2" type="TextureButton" parent="ActionMenu" unique_id=1551641651]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = ExtResource("4_ijoqs")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_hrcsl")
+
+[node name="FilmCameraButton2" type="TextureButton" parent="ActionMenu" unique_id=1505735807]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = ExtResource("6_lxyaj")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_ju7bc")
+
+[node name="FlashlightButton2" type="TextureButton" parent="ActionMenu" unique_id=1722064676]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture_normal = ExtResource("8_gdtek")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("9_5oanr")
+
+[node name="RopeButton2" type="TextureButton" parent="ActionMenu" unique_id=1178084356]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+action_mode = 0
+texture_normal = ExtResource("10_spxcl")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("11_skuyn")

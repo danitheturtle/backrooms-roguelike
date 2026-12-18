@@ -28,6 +28,7 @@ var b: BehaviorState:
 @export var CRAWL_HEIGHT: float = 0.45
 @export var SQUEEZE_RADIUS: float = 0.2
 @export var SLOWED_CAMERA_DAMPING: float = 0.6
+@export var PHOTOGRAPHY_CAMERA_DAMPING: float = 0.4
 @export var SLIDE_IMPULSE: float = 7.5
 @export var SLIDE_DECELERATION: float = 20.0
 @export var CRAWL_STRAFE_DAMPING: float = 0.25

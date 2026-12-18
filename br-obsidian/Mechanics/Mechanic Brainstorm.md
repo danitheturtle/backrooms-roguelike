@@ -20,6 +20,8 @@
 	* the main way to actually "win" is to progress through all the exits. Some exits can only be found by starting at a previous exit
 * cheats menu. adjust coyote time. infinite film. infinite stamina. stuff like that
 * different lenses and camera bodies 
+* handheld mirror to help solve [[Alternate Wavelength]] puzzles while moving at full speed
+	* at that point the player not appearing in a mirror is sus
 
 ##### Lighting
 Every light has a small chance to start flickering and/or go out. Some lights are permanently like this, others only start flickering once the player begins exploration.

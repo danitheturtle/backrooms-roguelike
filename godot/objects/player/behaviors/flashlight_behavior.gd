@@ -13,7 +13,7 @@ func _init(_player: Player) -> void:
     behaviorName = &"flashlight"
 
 func player_ready() -> void:
-    light = p.get_node("%Handheld/Flashlight")
+    light = p.get_node("Camera/Flashlight")
     offset = light.position
 
 func reinit() -> void:
