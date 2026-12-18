@@ -28,7 +28,7 @@ var b: BehaviorState:
 @export var CRAWL_HEIGHT: float = 0.45
 @export var SQUEEZE_RADIUS: float = 0.2
 @export var SLOWED_CAMERA_DAMPING: float = 0.6
-@export var PHOTOGRAPHY_CAMERA_DAMPING: float = 0.4
+@export var PHOTOGRAPHY_CAMERA_DAMPING: float = 0.25
 @export var SLIDE_IMPULSE: float = 7.5
 @export var SLIDE_DECELERATION: float = 20.0
 @export var CRAWL_STRAFE_DAMPING: float = 0.25
@@ -378,12 +378,18 @@ func handle_key_input(event: InputEvent ) -> void:
                     else:
                         b.flashlight.stop_action()
             PlayerAction.FILM_CAMERA:
-                pass
+                if (!Utils.equalsf(actionTimerStoppedAt, actionTimer.wait_time) && b.film_camera.active):
+                    b.film_camera.take_photo()
         eventHandled = true
     elif (event.is_action_pressed(&"interact")):
         interactTimerStoppedAt = -1.0
         interactTimer.start()
-        if b.target.active:
+        if currentAction == PlayerAction.FILM_CAMERA:
+            if b.film_camera.can_act():
+                b.film_camera.start_action()
+            else:
+                b.film_camera.stop_action()
+        elif b.target.active:
             if b.grab.can_act():
                 b.grab.start_action()
             elif b.drag.can_act():

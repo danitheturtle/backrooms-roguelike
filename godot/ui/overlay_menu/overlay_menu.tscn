@@ -15,3 +15,4 @@ visible = false
 mouse_filter = 1
 
 [node name="ActionMenuOverlay" parent="." unique_id=1491212118 instance=ExtResource("3_w1na3")]
+visible = false

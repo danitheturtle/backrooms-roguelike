@@ -20,7 +20,7 @@ func _ready() -> void:
     State.reinit()
     LevelManager.reinit()
     # debug
-    #mainMenu.on_tutorial_pressed.call_deferred()
+    mainMenu.on_tutorial_pressed.call_deferred()
     #mainMenu.on_new_game_pressed.call_deferred()
 
 func create_level_root() -> void:
@@ -43,6 +43,7 @@ func on_new_run_started() -> void:
     await LevelManager.level_ready
     # once ready, put player in game
     SignalBus.goto_hud_menu.emit()
+    SignalBus.goto_overlay_menu.emit(Const.OverlayType.ACTION_WHEEL)
     SignalBus.capture_mouse.emit()
     # debug
     #get_tree().paused = true
@@ -55,6 +56,7 @@ func on_tutorial_started() -> void:
     LevelManager.load_tutorial()
     await LevelManager.level_ready
     SignalBus.goto_hud_menu.emit()
+    SignalBus.goto_overlay_menu.emit(Const.OverlayType.ACTION_WHEEL)
     SignalBus.capture_mouse.emit()
 
 func on_game_exited() -> void:
