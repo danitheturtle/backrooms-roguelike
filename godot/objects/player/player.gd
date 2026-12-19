@@ -28,7 +28,7 @@ var b: BehaviorState:
 @export var CRAWL_HEIGHT: float = 0.45
 @export var SQUEEZE_RADIUS: float = 0.2
 @export var SLOWED_CAMERA_DAMPING: float = 0.6
-@export var PHOTOGRAPHY_CAMERA_DAMPING: float = 0.25
+@export var PHOTOGRAPHY_CAMERA_DAMPING: float = 0.35
 @export var SLIDE_IMPULSE: float = 7.5
 @export var SLIDE_DECELERATION: float = 20.0
 @export var CRAWL_STRAFE_DAMPING: float = 0.25
@@ -423,13 +423,17 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_released(&"reorient")):
         b.rotate.keepUpright = false
     elif (event.is_action_pressed(&"zoom_in")):
-        if b.grab.active:
+        if b.film_camera.active:
+            b.film_camera.zoom_in()
+        elif b.grab.active:
             b.grab.increase_held_distance()
         elif b.drag.active:
             b.drag.increase_held_distance()
         eventHandled = true
     elif (event.is_action_pressed(&"zoom_out")):
-        if b.grab.active:
+        if b.film_camera.active:
+            b.film_camera.zoom_out()
+        elif b.grab.active:
             b.grab.decrease_held_distance()
         elif b.drag.active:
             b.drag.decrease_held_distance()
