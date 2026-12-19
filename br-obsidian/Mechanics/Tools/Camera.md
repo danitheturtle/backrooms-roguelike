@@ -5,6 +5,7 @@ The mechanical eye can see what [[The Creator]] tries to hide from our brains. I
 * Some things ([[Null Zone]]s, [[Alternate Wavelength]] Puzzles) can only be seen through a mirror, like the one in an SLR camera, or in a photo. alternate wavelength objects are worth points to photograph
 * After getting a digital camera upgrade, player can use the camera's digital viewfinder held up in front of them to visualize camera-only things in real time
 * Taking a photo with a digital camera attracts the ravenous hunger of The Creator. The photo never makes it off the device as the second its stored to memory a black blobby entity comes out of the walls and eats the data and destroys the camera, requiring the player to get a new one
+* Object must be in focus to count for points
 * Some [[Alternate Wavelength]] puzzles and [[Wall Writing]] are only visible through a camera
 * all cameras can zoom
 

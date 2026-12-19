@@ -1,7 +1,7 @@
 class_name ClimbBehavior
 extends PlayerBehavior
 
-const cannotTransitionFrom: Array[StringName] = [&"film_camera", &"drag", &"squeeze", &"vault"]
+const cannotTransitionFrom: Array[StringName] = [&"photo", &"drag", &"squeeze", &"vault"]
 const mutuallyExclusiveWith: Array[StringName] = [&"jump", &"rope"]
 
 # garunteed to be in climbable group, a pseudo-interface with shared methods. see obsidian docs

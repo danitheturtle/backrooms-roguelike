@@ -2,7 +2,7 @@ class_name CrawlBehavior
 extends PlayerBehavior
 
 const cannotTransitionFrom: Array[StringName] = [&"jump", &"vault", &"squeeze", &"sprint", &"climb"]
-const mutuallyExclusiveWith: Array[StringName] = [&"stand", &"grab", &"drag", &"crouch", &"film_camera"]
+const mutuallyExclusiveWith: Array[StringName] = [&"stand", &"grab", &"drag", &"crouch", &"photo"]
 
 func _init(_player: Player) -> void:
     super._init(_player)

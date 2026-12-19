@@ -4,7 +4,7 @@ extends PlayerBehavior
 const RopeRes = preload("res://objects/rope/rope.tscn")
 const MAX_TARGET_DIST_FROM_PLAYER: float = Const.HALF_VOXEL
 
-const cannotTransitionFrom: Array[StringName] = [&"climb", &"crawl", &"film_camera", &"drag", &"squeeze", &"vault"]
+const cannotTransitionFrom: Array[StringName] = [&"climb", &"crawl", &"photo", &"drag", &"squeeze", &"vault"]
 const mutuallyExclusiveWith: Array[StringName] = [&"jump", &"crouch"]
 
 var ropeRef: Rope

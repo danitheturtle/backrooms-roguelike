@@ -1,7 +1,7 @@
 class_name CrouchBehavior
 extends PlayerBehavior
 
-const mutuallyExclusiveWith: Array[StringName] = [&"stand", &"squeeze", &"crawl", &"drag", &"film_camera"]
+const mutuallyExclusiveWith: Array[StringName] = [&"stand", &"squeeze", &"crawl", &"drag", &"photo"]
 
 var previousBehavior: StringName
 var tryStandAfterCrouching: bool

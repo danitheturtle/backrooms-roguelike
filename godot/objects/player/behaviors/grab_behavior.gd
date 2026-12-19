@@ -1,7 +1,7 @@
 class_name GrabBehavior
 extends PlayerBehavior
 
-const cannotTransitionFrom: Array[StringName] = [&"drag", &"jump", &"vault", &"crawl", &"squeeze", &"sprint", &"climb", &"film_camera"]
+const cannotTransitionFrom: Array[StringName] = [&"drag", &"jump", &"vault", &"crawl", &"squeeze", &"sprint", &"climb", &"photo"]
 const mutuallyExclusiveWith: Array[StringName] = [&"target"]
 
 var grabArm: SpringArm3D

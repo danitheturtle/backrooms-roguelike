@@ -18,8 +18,8 @@ func process_action(_delta: float) -> void:
         var cameraVelocity = -GameSettings.CameraSensitivity
         if (pb.grab.active || pb.drag.active):
             cameraVelocity *= p.SLOWED_CAMERA_DAMPING
-        elif (pb.film_camera.active):
-            cameraVelocity *= pb.film_camera.angularDamping
+        elif (pb.photo.active):
+            cameraVelocity *= pb.photo.angularDamping
         if (p.lookDir.y < 0 && p.camera.rotation_degrees.x < 85) || (p.lookDir.y > 0 && p.camera.rotation_degrees.x > -85):
             p.camera.rotate_x(p.lookDir.y * cameraVelocity)
         p.rotate_y(p.lookDir.x * cameraVelocity)

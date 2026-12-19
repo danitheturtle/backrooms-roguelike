@@ -3,7 +3,7 @@ extends PlayerBehavior
 
 
 
-const cannotTransitionFrom: Array[StringName] = [&"film_camera"]
+const cannotTransitionFrom: Array[StringName] = [&"photo"]
 
 var light: SpotLight3D
 var offset: Vector3 = Vector3.ZERO

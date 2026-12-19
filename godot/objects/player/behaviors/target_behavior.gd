@@ -2,7 +2,7 @@ class_name TargetBehavior
 extends PlayerBehavior
 
 const HoverMaterialRef = preload("res://assets/materials/HoverOverObject/HoverOverObject.tres")
-const cannotTransitionFrom: Array[StringName] = [&"sprint", &"drag", &"grab", &"film_camera"]
+const cannotTransitionFrom: Array[StringName] = [&"sprint", &"drag", &"grab", &"photo"]
 
 static func get_hover_materials(mesh: MeshInstance3D) -> Array[Material]:
     var hoverMaterials: Array[Material] = []

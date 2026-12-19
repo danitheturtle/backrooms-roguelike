@@ -378,17 +378,17 @@ func handle_key_input(event: InputEvent ) -> void:
                     else:
                         b.flashlight.stop_action()
             PlayerAction.FILM_CAMERA:
-                if (!Utils.equalsf(actionTimerStoppedAt, actionTimer.wait_time) && b.film_camera.active):
-                    b.film_camera.take_photo()
+                if (!Utils.equalsf(actionTimerStoppedAt, actionTimer.wait_time) && b.photo.active):
+                    b.photo.take_photo()
         eventHandled = true
     elif (event.is_action_pressed(&"interact")):
         interactTimerStoppedAt = -1.0
         interactTimer.start()
         if currentAction == PlayerAction.FILM_CAMERA:
-            if b.film_camera.can_act():
-                b.film_camera.start_action()
+            if b.photo.can_act():
+                b.photo.start_action()
             else:
-                b.film_camera.stop_action()
+                b.photo.stop_action()
         elif b.target.active:
             if b.grab.can_act():
                 b.grab.start_action()
@@ -423,16 +423,16 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_released(&"reorient")):
         b.rotate.keepUpright = false
     elif (event.is_action_pressed(&"zoom_in")):
-        if b.film_camera.active:
-            b.film_camera.zoom_in()
+        if b.photo.active:
+            b.photo.zoom_in()
         elif b.grab.active:
             b.grab.increase_held_distance()
         elif b.drag.active:
             b.drag.increase_held_distance()
         eventHandled = true
     elif (event.is_action_pressed(&"zoom_out")):
-        if b.film_camera.active:
-            b.film_camera.zoom_out()
+        if b.photo.active:
+            b.photo.zoom_out()
         elif b.grab.active:
             b.grab.decrease_held_distance()
         elif b.drag.active:
@@ -488,8 +488,11 @@ func handle_key_input(event: InputEvent ) -> void:
         eventHandled = true
     # handle pause game
     elif (event.is_action_pressed(&"pause_game")):
-        SignalBus.game_paused.emit()
-        SignalBus.goto_pause_menu.emit()
+        if b.photo.active:
+            b.photo.stop_action()
+        else:
+            SignalBus.game_paused.emit()
+            SignalBus.goto_pause_menu.emit()
         eventHandled = true
     elif (event.is_action_pressed(&"skip_start")):
         if !skippedTutorialStart:

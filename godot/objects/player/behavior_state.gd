@@ -28,7 +28,7 @@ var drag: DragBehavior # holdable
 var unstuck: UnstuckBehavior
 
 ## Non-physics behaviors
-var film_camera: FilmCameraBehavior
+var photo: PhotoBehavior
 var flashlight: FlashlightBehavior
 
 func _init(_player: Player) -> void:
@@ -53,7 +53,7 @@ func _init(_player: Player) -> void:
     rotate = RotateBehavior.new(_player)
     drag = DragBehavior.new(_player)
     unstuck = UnstuckBehavior.new(_player)
-    film_camera = FilmCameraBehavior.new(_player)
+    photo = PhotoBehavior.new(_player)
     flashlight = FlashlightBehavior.new(_player)
 
 ## all behaviors in update order
@@ -61,9 +61,9 @@ func all() -> Array[PlayerBehavior]:
     return [
         stand, crouch, crawl, squeeze, # mutually-exclusive player size and collision changers
         vault, jump, # call order dependant; vaulting prevents jump
-        climb, sprint, look, move, shimmy, gravity, rope, stairstep, # velocity modifying behaviors
+        climb, sprint, look, move, shimmy, gravity, rope, photo, stairstep, # velocity modifying behaviors
         shove, target, throw, grab, rotate, drag, unstuck, # velocity inheriting behaviors
-        film_camera, flashlight # non-physics behaviors
+        flashlight # non-physics behaviors
     ]
 
 func subset(_subset: Array[StringName]) -> Array[PlayerBehavior]:

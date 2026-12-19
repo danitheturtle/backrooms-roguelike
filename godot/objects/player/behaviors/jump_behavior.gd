@@ -4,7 +4,7 @@ extends PlayerBehavior
 const COYOTE_TIMER_LENGTH: float = 0.3
 
 const maybeTransitionFrom: Array[StringName] = [&"squeeze", &"climb", &"rope"]
-const cannotTransitionFrom: Array[StringName] = [&"vault", &"crouch", &"crawl", &"film_camera"]
+const cannotTransitionFrom: Array[StringName] = [&"vault", &"crouch", &"crawl", &"photo"]
 const mutuallyExclusiveWith: Array[StringName] = [&"drag", &"climb", &"rope", &"squeeze"]
 
 var unhandledInput: bool
