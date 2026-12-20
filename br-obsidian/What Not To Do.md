@@ -5,3 +5,4 @@ There are a lot of backrooms games. Most of them are trash.
 - Time pressure
 - heavy film grain, chromatic abberation, VHS filter, or other post-effects
 - One big flat doom-style level
+- the same thing generated ad infinitum. every run should feel different

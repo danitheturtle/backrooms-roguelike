@@ -1,6 +1,6 @@
 & = targeting next update
 
-- 8 - film photography player behavior that understands whats being photographed
+- 8 - film photography player behavior that can understand whats being photographed
 - 8 - Photo scoring system with tagging and multipliers
 - 5 - add a greybox start room on seprate visibility layer from rest of game so it can be lit differently
 - 5 - add a greybox exit room

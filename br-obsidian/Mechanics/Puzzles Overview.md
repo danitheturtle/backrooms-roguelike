@@ -3,6 +3,7 @@ Movement puzzles defined by [[Player Movement]] and [[Generation Constraints]]
 ##### Puzzles
 [[Object Placement]]
 [[Alternate Wavelength]]
+[[Long Exposure]]
 [[Null Zone]]
 [[The Fungus]]
 [[Heavy Obstacle]]

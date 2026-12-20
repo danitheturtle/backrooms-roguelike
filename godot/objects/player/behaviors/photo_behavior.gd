@@ -81,13 +81,24 @@ func stop_action() -> void:
     p.behavior_stopped.emit(behaviorName)
     SignalBus.goto_overlay_menu.emit(Const.OverlayType.ACTION_WHEEL)
 
-func zoom_in() -> void:
-    var step: int = 1 if pb.sprint.active else 3
-    activeCamera.currentFocalLength = activeCamera.currentFocalLength + step
+func zoom_in(_step: int) -> void:
+    activeCamera.focalLength = activeCamera.focalLength + _step
 
-func zoom_out() -> void:
-    var step: int = 1 if pb.sprint.active else 3
-    activeCamera.currentFocalLength = activeCamera.currentFocalLength - step
+func zoom_out(_step: int) -> void:
+    activeCamera.focalLength = activeCamera.focalLength - _step
+
+func focus_further(_step: int) -> void:
+    activeCamera.focusDistance = activeCamera.focusDistance + _step
+
+func focus_closer(_step: int) -> void:
+    activeCamera.focusDistance = activeCamera.focusDistance - _step
+
+func increment_fstop(_step: int) -> void:
+    activeCamera.fStopIndex = activeCamera.fStopIndex + _step
+    print(activeCamera.fStopIndex)
+
+func decrement_fstop(_step: int) -> void:
+    activeCamera.fStopIndex = activeCamera.fStopIndex - _step
 
 func take_photo() -> void:
     if !active: return

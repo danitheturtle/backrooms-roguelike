@@ -327,16 +327,19 @@ func handle_key_input(event: InputEvent ) -> void:
             b.crouch.tryStandAfterCrouching = true
             b.crouch.start_action()
         eventHandled = true
-    elif (event.is_action_pressed(&"squeeze")):
-        if (b.squeeze.can_act()):
+    elif (event.is_action_pressed(&"increment")):
+        if b.photo.active:
+            b.photo.increment_fstop(1)
+        elif (b.squeeze.can_act()):
             b.squeeze.start_action()
         eventHandled = true
-    elif (event.is_action_released(&"squeeze")):
-        # shimmy works on a toggle
-        if (b.squeeze.justSqueezed && b.shimmy.active):
-            b.squeeze.justSqueezed = false
-        elif (b.squeeze.active && (b.stand.can_act() || b.shimmy.active)):
-            b.stand.start_action()
+    elif (event.is_action_released(&"increment")):
+        if !b.photo.active:
+            # shimmy works on a toggle
+            if (b.squeeze.justSqueezed && b.shimmy.active):
+                b.squeeze.justSqueezed = false
+            elif (b.squeeze.active && (b.stand.can_act() || b.shimmy.active)):
+                b.stand.start_action()
         eventHandled = true
     elif (event.is_action_pressed(&"action")):
         actionTimerStoppedAt = -1.0
@@ -424,7 +427,10 @@ func handle_key_input(event: InputEvent ) -> void:
         b.rotate.keepUpright = false
     elif (event.is_action_pressed(&"zoom_in")):
         if b.photo.active:
-            b.photo.zoom_in()
+            if b.sprint.active:
+                b.photo.focus_further(300)
+            else:
+                b.photo.zoom_in(3)
         elif b.grab.active:
             b.grab.increase_held_distance()
         elif b.drag.active:
@@ -432,12 +438,18 @@ func handle_key_input(event: InputEvent ) -> void:
         eventHandled = true
     elif (event.is_action_pressed(&"zoom_out")):
         if b.photo.active:
-            b.photo.zoom_out()
+            if b.sprint.active:
+                b.photo.focus_closer(300)
+            else:
+                b.photo.zoom_out(3)
         elif b.grab.active:
             b.grab.decrease_held_distance()
         elif b.drag.active:
             b.drag.decrease_held_distance()
         eventHandled = true
+    elif (event.is_action_pressed(&"decrement")):
+        if b.photo.active:
+            b.photo.decrement_fstop(1)
     elif (event.is_action_pressed(&"sprint")):
         sprintTimerStoppedAt = -1.0
         sprintTimer.start()
