@@ -327,13 +327,13 @@ func handle_key_input(event: InputEvent ) -> void:
             b.crouch.tryStandAfterCrouching = true
             b.crouch.start_action()
         eventHandled = true
-    elif (event.is_action_pressed(&"increment")):
+    elif (event.is_action_pressed(&"increment_squeeze")):
         if b.photo.active:
-            b.photo.increment_fstop(1)
+            b.photo.activeCamera.increment_fstop(1)
         elif (b.squeeze.can_act()):
             b.squeeze.start_action()
         eventHandled = true
-    elif (event.is_action_released(&"increment")):
+    elif (event.is_action_released(&"increment_squeeze")):
         if !b.photo.active:
             # shimmy works on a toggle
             if (b.squeeze.justSqueezed && b.shimmy.active):
@@ -382,7 +382,7 @@ func handle_key_input(event: InputEvent ) -> void:
                         b.flashlight.stop_action()
             PlayerAction.FILM_CAMERA:
                 if (!Utils.equalsf(actionTimerStoppedAt, actionTimer.wait_time) && b.photo.active):
-                    b.photo.take_photo()
+                    b.photo.activeCamera.take_photo()
         eventHandled = true
     elif (event.is_action_pressed(&"interact")):
         interactTimerStoppedAt = -1.0
@@ -390,8 +390,6 @@ func handle_key_input(event: InputEvent ) -> void:
         if currentAction == PlayerAction.FILM_CAMERA:
             if b.photo.can_act():
                 b.photo.start_action()
-            else:
-                b.photo.stop_action()
         elif b.target.active:
             if b.grab.can_act():
                 b.grab.start_action()
@@ -408,18 +406,22 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_released(&"interact")):
         interactTimerStoppedAt = interactTimer.wait_time - interactTimer.time_left
         interactTimer.stop()
-        b.rotate.stop_action()
-        if b.drag.justDragged:
-            b.drag.justDragged = false
-        elif b.grab.justGrabbed:
-            b.grab.justGrabbed = false
-        elif b.target.justInteracted:
-            b.target.justInteracted = false
-            b.target.ref.interact_stop()
-        elif b.drag.active && !Utils.equalsf(interactTimerStoppedAt, interactTimer.wait_time):
-            b.drag.stop_action()
-        elif (b.grab.active && !Utils.equalsf(interactTimerStoppedAt, interactTimer.wait_time) && b.rotate.rotationDelta < 100.0):
-            b.grab.stop_action()
+        if currentAction == PlayerAction.FILM_CAMERA:
+            if b.photo.active:
+                SignalBus.release_mouse.emit()
+        else:
+            b.rotate.stop_action()
+            if b.drag.justDragged:
+                b.drag.justDragged = false
+            elif b.grab.justGrabbed:
+                b.grab.justGrabbed = false
+            elif b.target.justInteracted:
+                b.target.justInteracted = false
+                b.target.ref.interact_stop()
+            elif b.drag.active && !Utils.equalsf(interactTimerStoppedAt, interactTimer.wait_time):
+                b.drag.stop_action()
+            elif (b.grab.active && !Utils.equalsf(interactTimerStoppedAt, interactTimer.wait_time) && b.rotate.rotationDelta < 100.0):
+                b.grab.stop_action()
         eventHandled = true
     elif (event.is_action_pressed(&"reorient")):
         b.rotate.keepUpright = true
@@ -428,9 +430,9 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_pressed(&"zoom_in")):
         if b.photo.active:
             if b.sprint.active:
-                b.photo.focus_further(300)
+                b.photo.activeCamera.focus_further(300)
             else:
-                b.photo.zoom_in(3)
+                b.photo.activeCamera.zoom_in(3)
         elif b.grab.active:
             b.grab.increase_held_distance()
         elif b.drag.active:
@@ -439,9 +441,9 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_pressed(&"zoom_out")):
         if b.photo.active:
             if b.sprint.active:
-                b.photo.focus_closer(300)
+                b.photo.activeCamera.focus_closer(300)
             else:
-                b.photo.zoom_out(3)
+                b.photo.activeCamera.zoom_out(3)
         elif b.grab.active:
             b.grab.decrease_held_distance()
         elif b.drag.active:
@@ -449,7 +451,7 @@ func handle_key_input(event: InputEvent ) -> void:
         eventHandled = true
     elif (event.is_action_pressed(&"decrement")):
         if b.photo.active:
-            b.photo.decrement_fstop(1)
+            b.photo.activeCamera.decrement_fstop(1)
     elif (event.is_action_pressed(&"sprint")):
         sprintTimerStoppedAt = -1.0
         sprintTimer.start()

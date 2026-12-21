@@ -4497,7 +4497,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0, 0.875)
 shape = SubResource("BoxShape3D_31cod")
 
 [node name="PlayerSpawn" parent="." index="10" unique_id=1091142161 instance=ExtResource("25_o8cjy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.22500001, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 42.750008, 3.775, 68.25)
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="." index="11" unique_id=2098296515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 0, 87.75)

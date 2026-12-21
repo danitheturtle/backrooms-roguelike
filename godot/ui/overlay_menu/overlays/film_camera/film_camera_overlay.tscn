@@ -47,8 +47,33 @@ positional_shadow_atlas_size = 8192
 size = Vector2i(1269, 952)
 render_target_update_mode = 4
 
-[node name="FilmCamera3D" type="Camera3D" parent="MarginContainer/AspectRatioContainer/SubViewportContainer/FilmCameraViewport" unique_id=1043444227]
+[node name="FilmCamera3D" type="Camera3D" parent="MarginContainer/AspectRatioContainer/SubViewportContainer/FilmCameraViewport" unique_id=1043444227 node_paths=PackedStringArray("flashBulb", "finderBulb")]
+visible = false
 attributes = SubResource("CameraAttributesPractical_mu205")
 fov = 45.0
 script = ExtResource("2_mu205")
+flashBulb = NodePath("FlashBulb")
+finderBulb = NodePath("FinderBulb")
 lens = SubResource("Resource_e65c4")
+
+[node name="FlashBulb" type="SpotLight3D" parent="MarginContainer/AspectRatioContainer/SubViewportContainer/FilmCameraViewport/FilmCamera3D" unique_id=1700369470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+visible = false
+light_energy = 8.5
+light_specular = 0.65
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_caster_mask = 4294967263
+spot_range = 11.5
+spot_attenuation = 1.5
+spot_angle_attenuation = 1.8660644
+
+[node name="FinderBulb" type="SpotLight3D" parent="MarginContainer/AspectRatioContainer/SubViewportContainer/FilmCameraViewport/FilmCamera3D" unique_id=734026461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+visible = false
+light_energy = 0.35
+light_specular = 0.25
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_caster_mask = 4294967263
+spot_range = 10.0

@@ -1,8 +1,15 @@
 & = targeting next update
 
-- 8 - film photography player behavior that can understand whats being photographed
+- 13 - film photography player behavior that can understand whats being photographed
+	- flash bulb
+	- actually take a photo and store it in the run's folder.
+		- deleting the save deletes the photo. restarting the tutorial deletes previous tutorial photos
+	- film canister ammo, per-canister ammo, remaining ammo indicator. don't need canister prop yet; player just starts with 2
+	- winding / refill behavior.
+	- ui for focus distance, zoom, and fstop
 - 8 - Photo scoring system with tagging and multipliers
-- 5 - add a greybox start room on seprate visibility layer from rest of game so it can be lit differently
+- 5 - add a greybox start room  on seprate visibility layer from rest of game so it can be lit differently
+- 2 - stop sprinting if moveDir has negative dot product with camera z
 - 5 - add a greybox exit room
 - 5 - rope controls are unintuitive. player expects to move upwards immediately and most don't realize you have to climb into the wall to change height. redo-rope controls to be stateful
 - 8 - fix connections
