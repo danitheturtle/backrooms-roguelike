@@ -1,6 +1,6 @@
 extends Node
 
-const oldestCompatibleConfigVersion: Array[int] = [0,0,3]
+const oldestCompatibleConfigVersion: Array[int] = [0,0,4]
 
 const defaults = {
     "General": {
@@ -68,7 +68,7 @@ func _init() -> void:
         save_to_disk()
     var savedGameVersion: String = settings.get_value("Meta", "GameVersion", "0.0.1")
     if !Utils.is_version_valid(oldestCompatibleConfigVersion, savedGameVersion):
-        migrate_settings()
+        migrate_settings(savedGameVersion)
 
 func write_default_settings() -> void:
     CameraSensitivity = defaults.General.CameraSensitivity
@@ -80,7 +80,11 @@ func write_default_settings() -> void:
     settings.set_value("Meta", "Initialized", true)
     settings.set_value("Meta", "GameVersion", Const.GAME_VERSION)
 
-func migrate_settings():
+func migrate_settings(_previousVersion: String):
+    if _previousVersion == "0.0.1" || _previousVersion == "0.0.2" || _previousVersion == "0.0.3":
+        # remove savegames; new save format
+        if DirAccess.dir_exists_absolute("user://saves"):
+            Utils.remove_dir_recursive("user://saves")
     write_missing_settings_as_default()
     settings.set_value("Meta", "GameVersion", Const.GAME_VERSION)
     save_to_disk()

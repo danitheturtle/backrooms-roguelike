@@ -1,23 +1,23 @@
 extends Button
 class_name SaveSlotButton
 
-var data: SaveSlotStats = null
+var data: SaveStats = null
 var hydrated = false
 
-@onready var saveNameLabel: Label = $MarginContainer/VBoxContainer/SaveNameLabel
-@onready var saveScoreLabel: Label = $MarginContainer/VBoxContainer/HBoxContainer/SaveScoreLabel
-@onready var runCountLabel: Label = $MarginContainer/VBoxContainer/HBoxContainer/RunCountLabel
-@onready var playTimeLabel: Label = $MarginContainer/VBoxContainer/HBoxContainer2/PlayTimeLabel
-@onready var gameVersionLabel: Label = $MarginContainer/VBoxContainer/HBoxContainer2/GameVersionLabel
-@onready var lastSavedTimeLabel: Label = $MarginContainer/VBoxContainer/LastSavedTimeLabel
-@onready var oldVersionColorRect: ColorRect = $OldVersionColorRect
-@onready var eraseSaveButton: TextureButton = $EraseSaveButton
+@export var saveNameLabel: Label
+@export var saveScoreLabel: Label
+@export var runCountLabel: Label
+@export var playTimeLabel: Label
+@export var gameVersionLabel: Label
+@export var lastSavedTimeLabel: Label
+@export var oldVersionColorRect: ColorRect
+@export var eraseSaveButton: TextureButton
 
 func _ready() -> void:
     pressed.connect(on_save_slot_pressed)
     eraseSaveButton.pressed.connect(on_erase_save_pressed)
 
-func hydrate(_data: SaveSlotStats):
+func hydrate(_data: SaveStats):
     data = _data
     saveNameLabel.text = _data.customName
     if !Utils.is_version_valid(SaveSlot.oldestCompatibleSaveVersion, _data.gameVersion):
@@ -32,9 +32,9 @@ func hydrate(_data: SaveSlotStats):
 
 func on_save_slot_pressed() -> void:
     if !hydrated || disabled: return
-    SaveSlot.load_slot(data.index)
+    SaveSlot.load_slot(data.sid)
 
 func on_erase_save_pressed() -> void:
-    SaveSlot.erase_slot(data.index)
+    SaveSlot.erase_slot(data.sid)
     SaveSlot.load_stats_for_saves_on_disk()
     queue_free()

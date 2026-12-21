@@ -3,41 +3,21 @@ extends Node
 const oldestCompatibleSaveVersion: Array[int] = [0,0,3]
 
 const savesRootPath = "user://saves"
-func slot_name(slotIndex: int) -> String:
-    return "slot" + str(slotIndex)
-func slot_folder_path(slotIndex: int) -> String:
-    return savesRootPath + "/" + slot_name(slotIndex)
-func slot_savegame_path(slotIndex: int) -> String:
-    return slot_folder_path(slotIndex) + "/savegame.json"
-func slot_node_data_path(slotIndex: int) -> String:
-    return slot_folder_path(slotIndex) + "/node_data.json"
+const statsFileName: String = "stats.tres"
+const saveFileName: String = "savegame.tres"
+
+func slot_name(_save: SaveStats) -> String:
+    return _save.customName.replace(" ", "_") + "-" + str(_save.sid)
+func slot_folder_path(_save: SaveStats) -> String:
+    return savesRootPath + "/" + slot_name(_save)
+func slot_save_stats_path(_save: SaveStats) -> String:
+    return slot_folder_path(_save) + "/" + statsFileName
+func slot_save_path(_save: SaveStats) -> String:
+    return slot_folder_path(_save) + "/" + saveFileName
 
 var inMemoryMode: bool
-var savesOnDisk: Dictionary[int, SaveSlotStats]
-var activeSlot: int # -1 means no active slot
-
-# global serialized data
-var gameVersion: String
-var customName: String
-var runs: Array[Run]
-var exitsFound: Array = []
-var playTime: float
-var lastSavedTime: float
-
-# properties
-var totalScore: int:
-    get:
-        var scoreValue = 0
-        for nextRun in runs:
-            for nextEvent in nextRun.scoreEvents:
-                scoreValue += nextEvent.value
-        return scoreValue
-
-var sortedSaves: Array[SaveSlotStats]:
-    get:
-        var sortedArray = savesOnDisk.values()
-        sortedArray.sort_custom(func(a, b): return a.lastSavedTime > b.lastSavedTime)
-        return sortedArray
+var savesOnDisk: Dictionary[int, SaveStats]
+var save: Save
 
 func _init() -> void:
     inMemoryMode = false
@@ -52,106 +32,75 @@ func _init() -> void:
     load_stats_for_saves_on_disk()
 
 func reinit() -> void:
-    activeSlot = 1
-    customName = "slot1"
-    runs = []
     savesOnDisk = {}
-    if inMemoryMode: return
-    activeSlot = -1
+    if inMemoryMode: save = Save.new()
 
 func load_stats_for_saves_on_disk():
     if inMemoryMode: return
     savesOnDisk = {}
     var saveDirectories: PackedStringArray = DirAccess.get_directories_at(savesRootPath)
-    for nextSave: String in saveDirectories:
-        # strip 'slot' from beginning of string; cast to int
-        var nextSaveIndex = int(nextSave.right(-4))
-        var nextData = Utils.read_first_line_json(slot_savegame_path(nextSaveIndex))
-        savesOnDisk.set(nextSaveIndex, SaveSlotStats.new(nextData))
+    for nextSaveDir: String in saveDirectories:
+        # get sid from end of dirname; cast to int
+        var nextSaveID: int = int(nextSaveDir.split('-',false)[1])
+        var saveStatsPath: String = savesRootPath + "/" + nextSaveDir + "/" + statsFileName
+        if !ResourceLoader.exists(saveStatsPath, "Resource"): continue
+        var nextData: SaveStats = ResourceLoader.load(saveStatsPath, "Resource")
+        savesOnDisk.set(nextSaveID, nextData)
 
-func first_empty_slot_index() -> int:
+func first_empty_slot_id() -> int:
     if inMemoryMode: return 1
-    var emptySlotIndex = 1
-    if SaveSlot.savesOnDisk.size() < emptySlotIndex: return emptySlotIndex
-    while SaveSlot.savesOnDisk.has(emptySlotIndex):
-        emptySlotIndex += 1
-    return emptySlotIndex
+    var emptySlotID = 1
+    if SaveSlot.savesOnDisk.size() < emptySlotID: return emptySlotID
+    while SaveSlot.savesOnDisk.has(emptySlotID):
+        emptySlotID += 1
+    return emptySlotID
 
-func new_slot(slotIndex: int) -> void:
-    erase_slot(slotIndex)
+func new_slot(_slotID: int) -> void:
+    erase_slot(_slotID)
     reinit()
-    activeSlot = slotIndex
+    save = Save.new()
+    save.sid = _slotID
+    save.createdTime = Time.get_unix_time_from_system()
     save_game()
     SignalBus.new_run_started.emit()
 
 func save_game() -> void:
     if inMemoryMode: return
-    if not DirAccess.dir_exists_absolute(slot_folder_path(activeSlot)):
-        var error = DirAccess.make_dir_absolute(slot_folder_path(activeSlot))
+    save.lastSavedTime = Time.get_unix_time_from_system()
+    var nextSaveStats := save.get_save_stats()
+    savesOnDisk.set(nextSaveStats.sid, nextSaveStats)
+    if not DirAccess.dir_exists_absolute(slot_folder_path(nextSaveStats)):
+        var error = DirAccess.make_dir_absolute(slot_folder_path(nextSaveStats))
         if error != OK:
             push_warning("could not create save slot directory", error)
             inMemoryMode = true
             return
-    var savegameFile := FileAccess.open(slot_savegame_path(activeSlot), FileAccess.WRITE)
-    if savegameFile == null:
-        push_warning("could not save game", FileAccess.get_open_error())
+    var saveError = ResourceSaver.save(nextSaveStats, slot_save_stats_path(nextSaveStats))
+    if saveError != OK:
+        push_warning("could not save game stats with id " + str(nextSaveStats.sid) + ":", saveError)
         inMemoryMode = true
-    else:
-        lastSavedTime = Time.get_unix_time_from_system()
-        var textToStore = JSON.stringify(serialize())
-        savegameFile.store_line(textToStore)
-        savegameFile.close()
-        # TODO save nodes in group save_to_disk
+        return
+    saveError = ResourceSaver.save(save, slot_save_path(nextSaveStats))
+    if saveError != OK:
+        push_warning("could not save game with id " + str(nextSaveStats.sid) + ":", saveError)
+        inMemoryMode = true
+        return
 
-func load_slot(slotIndex: int) -> void:
+func load_slot(_slotID: int) -> void:
     if inMemoryMode: return
-    activeSlot = slotIndex
-    var savegameFile := FileAccess.open(slot_savegame_path(activeSlot), FileAccess.READ)
-    if savegameFile == null:
-        push_warning("could not load game", FileAccess.get_open_error())
-        inMemoryMode = true
-    else:
-        var saveData = Utils.read_first_line_json(slot_savegame_path(activeSlot))
-        if saveData.keys().size() > 0:
-            deserialize(saveData)
-        savegameFile.close()
-        # TODO load nodes from group save_to_disk
+    var loadedSave: Save = ResourceLoader.load(slot_save_path(savesOnDisk[_slotID]), "Resource")
+    save = loadedSave
     SignalBus.new_run_started.emit()
 
-func erase_slot(slotIndex: int) -> void:
+func erase_slot(_slotID: int) -> void:
     if inMemoryMode: return
-    var slotAbsolutePath = slot_folder_path(slotIndex)
+    var slotAbsolutePath: String
+    if !savesOnDisk.has(_slotID):
+        slotAbsolutePath = savesRootPath + "/slot-" + str(_slotID)
+    else:
+        slotAbsolutePath = slot_folder_path(savesOnDisk[_slotID])
     if DirAccess.dir_exists_absolute(slotAbsolutePath):
         var deleteResult = Utils.remove_dir_recursive(slotAbsolutePath)
         if deleteResult != OK:
             push_warning("could not clear save slot", deleteResult)
             inMemoryMode = true
-
-# should serialize the full game state
-func serialize() -> Dictionary:
-    var dataDict = {
-        "index": activeSlot,
-        "gameVersion": Const.GAME_VERSION,
-        "customName": "slot" + str(activeSlot),
-        "runs": [],
-        "totalScore": totalScore,
-        "exitsFound": exitsFound,
-        "playTime": playTime,
-        "lastSavedTime": lastSavedTime
-    }
-    for nextRun in runs:
-        dataDict.runs.append(nextRun.serialize())
-    return dataDict
-
-func deserialize(dataDict: Dictionary) -> void:
-    if !Utils.is_version_valid(oldestCompatibleSaveVersion, dataDict.gameVersion):
-        push_error("this save is for an older version of the game")
-        return
-    gameVersion = dataDict.gameVersion
-    customName = dataDict.customName
-    runs = []
-    for nextRun in dataDict.runs:
-        runs.append(Run.new().deserialize(nextRun))
-    exitsFound = dataDict.exitsFound
-    playTime = dataDict.playTime
-    lastSavedTime = dataDict.lastSavedTime

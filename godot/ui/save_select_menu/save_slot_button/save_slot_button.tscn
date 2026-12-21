@@ -3,11 +3,19 @@
 [ext_resource type="Script" uid="uid://bndlb4fpm76n0" path="res://ui/save_select_menu/save_slot_button/save_slot_button.gd" id="1_2i2cx"]
 [ext_resource type="Texture2D" uid="uid://rwg3i6hcwnms" path="res://assets/ui/cancel_icon.png" id="2_eheb3"]
 
-[node name="SaveSlotButton" type="Button" unique_id=604368595]
+[node name="SaveSlotButton" type="Button" unique_id=604368595 node_paths=PackedStringArray("saveNameLabel", "saveScoreLabel", "runCountLabel", "playTimeLabel", "gameVersionLabel", "lastSavedTimeLabel", "oldVersionColorRect", "eraseSaveButton")]
 custom_minimum_size = Vector2(256, 160)
 propagate_maximum_size = true
 clip_contents = true
 script = ExtResource("1_2i2cx")
+saveNameLabel = NodePath("MarginContainer/VBoxContainer/SaveNameLabel")
+saveScoreLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/SaveScoreLabel")
+runCountLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer/RunCountLabel")
+playTimeLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/PlayTimeLabel")
+gameVersionLabel = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/GameVersionLabel")
+lastSavedTimeLabel = NodePath("MarginContainer/VBoxContainer/LastSavedTimeLabel")
+oldVersionColorRect = NodePath("OldVersionColorRect")
+eraseSaveButton = NodePath("EraseSaveButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1205541975]
 layout_mode = 1

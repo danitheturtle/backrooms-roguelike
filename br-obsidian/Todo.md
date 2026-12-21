@@ -1,7 +1,6 @@
 & = targeting next update
 
 - 13 - film photography player behavior that can understand whats being photographed
-	- flash bulb
 	- actually take a photo and store it in the run's folder.
 		- deleting the save deletes the photo. restarting the tutorial deletes previous tutorial photos
 	- film canister ammo, per-canister ammo, remaining ammo indicator. don't need canister prop yet; player just starts with 2

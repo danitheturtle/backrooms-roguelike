@@ -9,6 +9,7 @@ const blurAmount: float = 0.13
 ## 35mm film by default
 const sensorSize: int = 35
 const circleOfConfusion: float = 0.029
+const aspectRatio: float = 1.3333
 
 @export var flashBulb: SpotLight3D
 @export var finderBulb: SpotLight3D
@@ -82,6 +83,10 @@ func take_photo() -> void:
             finderBulb.show()
             flashBulb.hide()
         , 0.5)
+    await RenderingServer.frame_post_draw
+    var photo: Image = get_viewport().get_texture().get_image()
+    var compressedPhoto: PortableCompressedTexture2D = PortableCompressedTexture2D.new()
+    var photoMetadata: PhotoMetadata = get_photo_metadata()
 
 func update_camera_attributes() -> void:
     fov = 100.0 * 2.0 * atan(sensorSize / (2.0 * focalLength))
@@ -108,3 +113,14 @@ func increment_fstop(_step: int) -> void:
 
 func decrement_fstop(_step: int) -> void:
     fStopIndex = fStopIndex - _step
+
+func get_photo_metadata() -> PhotoMetadata:
+    var meta := PhotoMetadata.new()
+    meta.aspectRatio = aspectRatio
+    meta.farLimit = farLimit
+    meta.nearLimit = nearLimit
+    meta.depthOfField = depthOfField
+    meta.fov = fov
+    meta.flashEnabled = false
+    meta.transform = Transform3D(global_transform)
+    return meta

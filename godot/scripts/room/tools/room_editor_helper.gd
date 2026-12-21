@@ -100,7 +100,7 @@ func persist_definitions() -> void:
     if not DirAccess.dir_exists_absolute(definitionsFolder):
         var dirCreateError = DirAccess.make_dir_absolute(definitionsFolder)
         if dirCreateError != OK:
-            print("could not create room definitions directory", dirCreateError)
+            push_warning("could not create room definitions directory", dirCreateError)
             return
         shouldUpdateFilesystem = true
     for definitionIndex: int in definitions.size():
@@ -109,7 +109,7 @@ func persist_definitions() -> void:
         if nextDefinition.resource_path != destinationPath:
             var saveError = ResourceSaver.save(nextDefinition, destinationPath)
             if saveError != OK:
-                print("could not save room definition " + str(definitionIndex), saveError)
+                push_warning("could not save room definition " + str(definitionIndex), saveError)
                 return
             definitions[definitionIndex] = load(destinationPath)
             shouldUpdateFilesystem = true

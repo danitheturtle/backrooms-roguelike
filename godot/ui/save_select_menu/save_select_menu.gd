@@ -3,9 +3,9 @@ class_name SaveSelectMenu
 
 const SaveSlotButtonScene: PackedScene = preload("res://ui/save_select_menu/save_slot_button/save_slot_button.tscn")
 
-@onready var cancelButton: Button = $HBoxContainer/VBoxContainer/MarginContainer2/CancelButton
-@onready var slotButtonsContainer: HFlowContainer = $HBoxContainer/VBoxContainer/HBoxContainer
-@onready var newGameButton: Button = $HBoxContainer/VBoxContainer/HBoxContainer/NewGameButton
+@export var cancelButton: Button
+@export var slotButtonsContainer: HFlowContainer
+@export var newGameButton: Button
 
 var previousMenu: Const.MenuType
 
@@ -21,15 +21,15 @@ func on_goto_save_select_menu(_previousMenu: Const.MenuType):
     var existingSlotButtons: Dictionary[int, SaveSlotButton] = {}
     for nextSlotButton: Node in buttonContainerChildren:
         if not nextSlotButton is SaveSlotButton: continue
-        if !SaveSlot.savesOnDisk.has(nextSlotButton.data.index):
+        if !SaveSlot.savesOnDisk.has(nextSlotButton.data.sid):
             slotButtonsContainer.remove_child(nextSlotButton)
             nextSlotButton.queue_free()
         else:
-            existingSlotButtons.set(nextSlotButton.data.index, nextSlotButton)
-            nextSlotButton.hydrate(SaveSlot.savesOnDisk[nextSlotButton.data.index])
+            existingSlotButtons.set(nextSlotButton.data.sid, nextSlotButton)
+            nextSlotButton.hydrate(SaveSlot.savesOnDisk[nextSlotButton.data.sid])
     var saveSlots = SaveSlot.savesOnDisk.values()
-    for nextSaveSlot: SaveSlotStats in saveSlots:
-        if !existingSlotButtons.has(nextSaveSlot.index):
+    for nextSaveSlot: SaveStats in saveSlots:
+        if !existingSlotButtons.has(nextSaveSlot.sid):
             var nextButton = SaveSlotButtonScene.instantiate()
             slotButtonsContainer.add_child(nextButton)
             nextButton.hydrate(nextSaveSlot)
@@ -39,7 +39,7 @@ func on_cancel_pressed():
     SignalBus.goto_previous_menu.emit(previousMenu)
 
 func on_new_game_pressed():
-    SaveSlot.new_slot(SaveSlot.first_empty_slot_index())
+    SaveSlot.new_slot(SaveSlot.first_empty_slot_id())
 
 func _unhandled_key_input(event: InputEvent) -> void:
     var eventHandled = false

@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://chhnppwpfbd21" path="res://ui/save_select_menu/save_select_menu.gd" id="1_use0v"]
 [ext_resource type="Texture2D" uid="uid://mal7cxe1xw8n" path="res://assets/ui/plus_icon.png" id="3_qxvo6"]
 
-[node name="SaveSelectMenu" type="CanvasLayer" unique_id=1970624827]
+[node name="SaveSelectMenu" type="CanvasLayer" unique_id=1970624827 node_paths=PackedStringArray("cancelButton", "slotButtonsContainer", "newGameButton")]
 process_mode = 2
 script = ExtResource("1_use0v")
+cancelButton = NodePath("HBoxContainer/VBoxContainer/MarginContainer2/CancelButton")
+slotButtonsContainer = NodePath("HBoxContainer/VBoxContainer/HBoxContainer")
+newGameButton = NodePath("HBoxContainer/VBoxContainer/HBoxContainer/NewGameButton")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=319382384]
 anchors_preset = 15
