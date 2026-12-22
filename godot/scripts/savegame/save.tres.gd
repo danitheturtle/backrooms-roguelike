@@ -13,9 +13,9 @@ extends Resource
 var totalScore: int:
     get:
         var scoreValue = 0
-        for nextRun in runs:
-            for nextEvent in nextRun.scoreEvents:
-                scoreValue += nextEvent.value
+        #for nextRun in runs:
+            #for nextEvent in nextRun.scoreEvents:
+                #scoreValue += nextEvent.value
         return scoreValue
 
 func get_save_stats() -> SaveStats:

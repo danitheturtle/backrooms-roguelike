@@ -85,8 +85,8 @@ func take_photo() -> void:
         , 0.5)
     await RenderingServer.frame_post_draw
     var photo: Image = get_viewport().get_texture().get_image()
-    var compressedPhoto: PortableCompressedTexture2D = PortableCompressedTexture2D.new()
     var photoMetadata: PhotoMetadata = get_photo_metadata()
+    # store photo on disk. if in memory, compress
 
 func update_camera_attributes() -> void:
     fov = 100.0 * 2.0 * atan(sensorSize / (2.0 * focalLength))
@@ -116,11 +116,6 @@ func decrement_fstop(_step: int) -> void:
 
 func get_photo_metadata() -> PhotoMetadata:
     var meta := PhotoMetadata.new()
-    meta.aspectRatio = aspectRatio
-    meta.farLimit = farLimit
-    meta.nearLimit = nearLimit
-    meta.depthOfField = depthOfField
-    meta.fov = fov
-    meta.flashEnabled = false
-    meta.transform = Transform3D(global_transform)
+    meta.objects = ["everyPhotoWorthTen"]
+    meta.scores = [10]
     return meta

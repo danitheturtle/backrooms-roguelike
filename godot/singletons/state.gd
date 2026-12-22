@@ -12,3 +12,4 @@ func reinit() -> void:
     if rng != null:
         rng.free()
         rng = null
+    rng = RandomNumberGenerator.new()

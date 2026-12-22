@@ -6,6 +6,7 @@
 	- film canister ammo, per-canister ammo, remaining ammo indicator. don't need canister prop yet; player just starts with 2
 	- winding / refill behavior.
 	- ui for focus distance, zoom, and fstop
+- 3 - refactor player input handling so multiple actions can be triggered by the same key press. rely on state machine to prevent behaviors happening when they shouldn't. make better, more selective use of eventHandled
 - 8 - Photo scoring system with tagging and multipliers
 - 5 - add a greybox start room  on seprate visibility layer from rest of game so it can be lit differently
 - 2 - stop sprinting if moveDir has negative dot product with camera z

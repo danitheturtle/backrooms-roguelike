@@ -39,7 +39,7 @@ func on_cancel_pressed():
     SignalBus.goto_previous_menu.emit(previousMenu)
 
 func on_new_game_pressed():
-    SaveSlot.new_slot(SaveSlot.first_empty_slot_id())
+    SignalBus.game_created.emit()
 
 func _unhandled_key_input(event: InputEvent) -> void:
     var eventHandled = false

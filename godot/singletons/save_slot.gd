@@ -1,4 +1,8 @@
 extends Node
+## This singleton's lifecycle is controlled by main.gd
+
+signal save_finished
+signal load_finished
 
 const oldestCompatibleSaveVersion: Array[int] = [0,0,3]
 
@@ -33,7 +37,8 @@ func _init() -> void:
 
 func reinit() -> void:
     savesOnDisk = {}
-    if inMemoryMode: save = Save.new()
+    if inMemoryMode:
+        save = Save.new()
 
 func load_stats_for_saves_on_disk():
     if inMemoryMode: return
@@ -54,15 +59,6 @@ func first_empty_slot_id() -> int:
     while SaveSlot.savesOnDisk.has(emptySlotID):
         emptySlotID += 1
     return emptySlotID
-
-func new_slot(_slotID: int) -> void:
-    erase_slot(_slotID)
-    reinit()
-    save = Save.new()
-    save.sid = _slotID
-    save.createdTime = Time.get_unix_time_from_system()
-    save_game()
-    SignalBus.new_run_started.emit()
 
 func save_game() -> void:
     if inMemoryMode: return
@@ -85,12 +81,34 @@ func save_game() -> void:
         push_warning("could not save game with id " + str(nextSaveStats.sid) + ":", saveError)
         inMemoryMode = true
         return
+    save_finished.emit()
 
-func load_slot(_slotID: int) -> void:
+func create_game() -> void:
+    var nextSlotID: int = first_empty_slot_id()
+    # called because there might be stray save data on disk
+    erase_slot(nextSlotID)
+    reinit()
+    save = Save.new()
+    save.sid = nextSlotID
+    save.createdTime = Time.get_unix_time_from_system()
+    SignalBus.game_saved.emit()
+
+func load_game(_slotID: int) -> void:
     if inMemoryMode: return
-    var loadedSave: Save = ResourceLoader.load(slot_save_path(savesOnDisk[_slotID]), "Resource")
-    save = loadedSave
-    SignalBus.new_run_started.emit()
+    if !ResourceLoader.exists(slot_save_path(savesOnDisk[_slotID]), "Resource"):
+        push_warning("could not load save with id " + str(_slotID) + ". Creating new game instead")
+        SignalBus.game_created.emit()
+    else:
+        var loadedSave: Save = ResourceLoader.load(slot_save_path(savesOnDisk[_slotID]), "Resource")
+        save = loadedSave
+        load_finished.emit()
+
+func start_new_run(_nextSeed: int = -1) -> Run:
+    var nextRun: Run = Run.new()
+    nextRun.runSeed = _nextSeed
+    save.runs.append(nextRun)
+    save_game()
+    return nextRun
 
 func erase_slot(_slotID: int) -> void:
     if inMemoryMode: return

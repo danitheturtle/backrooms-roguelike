@@ -28,15 +28,14 @@ func on_goto_main_menu() -> void:
         loadGameButton.hide()
 
 func on_continue_pressed() -> void:
-    pass
     # go directly to latest save
-    #SaveSlot.load_stats_for_saves_on_disk()
-    #if SaveSlot.savesOnDisk.keys().size() > 0:
-        #SaveSlot.load_slot(SaveSlot.sortedSaves[0].index)
+    SaveSlot.load_stats_for_saves_on_disk()
+    if SaveSlot.savesOnDisk.keys().size() > 0:
+        SignalBus.game_loaded.emit(SaveSlot.savesOnDisk.keys()[0])
 
 func on_new_game_pressed() -> void:
     SaveSlot.load_stats_for_saves_on_disk()
-    SaveSlot.new_slot(SaveSlot.first_empty_slot_id())
+    SignalBus.game_created.emit()
 
 func on_load_game_pressed() -> void:
     SaveSlot.load_stats_for_saves_on_disk()

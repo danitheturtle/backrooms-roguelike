@@ -32,7 +32,7 @@ func hydrate(_data: SaveStats):
 
 func on_save_slot_pressed() -> void:
     if !hydrated || disabled: return
-    SaveSlot.load_slot(data.sid)
+    SignalBus.game_loaded.emit(data.sid)
 
 func on_erase_save_pressed() -> void:
     SaveSlot.erase_slot(data.sid)

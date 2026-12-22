@@ -1,4 +1,5 @@
 extends Node
+## This singleton's lifecycle is controlled by main.gd
 
 signal level_ready
 signal room_spawned
@@ -12,7 +13,6 @@ var allDefinitions: Array[RoomDefinition] = []
 var generator: TreeLevelGenerator = null
 var root: LevelRoot = null
 var levelActive: bool = false
-var currentLevelSeed: int = 0
 var roomInstances: Dictionary[StringName, Room] = {}
 var connectorInstances: Dictionary[StringName, RoomConnector] = {}
 var generationActive: bool = false
@@ -24,7 +24,7 @@ func _init() -> void:
     generator.update_definitions(allDefinitions)
 
 # called when a run ends or player switches game modes
-func reinit(nextSeed: int = -1) -> void:
+func reinit() -> void:
     for nextLoadedRoom in roomInstances.values():
         if is_instance_valid(nextLoadedRoom):
             nextLoadedRoom.free()
@@ -36,14 +36,6 @@ func reinit(nextSeed: int = -1) -> void:
     # reinit player
     if State.player != null:
         State.player.reinit()
-    # reset random number gen
-    State.rng = RandomNumberGenerator.new()
-    if nextSeed != -1:
-        State.rng.seed = nextSeed
-        currentLevelSeed = nextSeed
-    else:
-        State.rng.randomize()
-        currentLevelSeed = State.rng.seed
 
 func _process(_delta: float) -> void:
     if !levelActive: return
@@ -53,18 +45,19 @@ func _process(_delta: float) -> void:
         if newlyAddedRoom != null:
             place_room_in_level(newlyAddedRoom)
 
-# tutorial is its own game mode since it has no rng
 func load_tutorial() -> void:
+    reinit()
     var tutorialRoom: Room = rooms["tutorial"].instantiate()
     var tutorialInstance: GeneratedRoom = GeneratedRoom.new(tutorialRoom.definitions[0])
     tutorialRoom.setup(tutorialInstance)
     root.add_child(tutorialRoom)
     tutorialRoom.owner = root
     roomInstances[tutorialInstance.roomInstanceId] = tutorialRoom
-    on_level_ready()
+    finalize_level()
 
-# called at the start of a run
-func generate_initial_level() -> void:
+func start_new_run() -> void:
+    reinit()
+    # TODO replace with reusable entrance room
     var firstRoomInstance: GeneratedRoom = generator.reinit(0, State.rng.seed, 1)
     var firstRoom: Room = rooms[firstRoomInstance.roomName].instantiate()
     firstRoom.setup(firstRoomInstance)
@@ -72,10 +65,14 @@ func generate_initial_level() -> void:
     firstRoom.owner = root
     roomInstances[firstRoomInstance.roomInstanceId] = firstRoom
     generationActive = true
-    on_level_ready()
+    finalize_level()
 
-func on_level_ready() -> void:
-    await get_tree().physics_frame
+func load_game() -> void:
+    # TODO actually load the saved level
+    # for now just reuse the last seed
+    start_new_run()
+
+func finalize_level() -> void:
     await get_tree().physics_frame
     # this causes the player to always spawn at the first and highest PlayerSpawn in the tree
     # the tree can have many player spawns but the first one found is used
