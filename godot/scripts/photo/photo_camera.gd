@@ -87,6 +87,8 @@ func take_photo() -> void:
     var photo: Image = get_viewport().get_texture().get_image()
     var photoMetadata: PhotoMetadata = get_photo_metadata()
     # store photo on disk. if in memory, compress
+    SaveManager.add_photo(photo, photoMetadata)
+    SignalBus.game_saved.emit()
 
 func update_camera_attributes() -> void:
     fov = 100.0 * 2.0 * atan(sensorSize / (2.0 * focalLength))

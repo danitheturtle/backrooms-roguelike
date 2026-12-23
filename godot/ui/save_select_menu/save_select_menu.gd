@@ -16,18 +16,18 @@ func _ready() -> void:
 
 func on_goto_save_select_menu(_previousMenu: Const.MenuType):
     previousMenu = _previousMenu
-    SaveSlot.load_stats_for_saves_on_disk()
+    SaveManager.load_stats_for_saves_on_disk()
     var buttonContainerChildren: Array[Node] = slotButtonsContainer.get_children()
     var existingSlotButtons: Dictionary[int, SaveSlotButton] = {}
     for nextSlotButton: Node in buttonContainerChildren:
         if not nextSlotButton is SaveSlotButton: continue
-        if !SaveSlot.savesOnDisk.has(nextSlotButton.data.sid):
+        if !SaveManager.savesOnDisk.has(nextSlotButton.data.sid):
             slotButtonsContainer.remove_child(nextSlotButton)
             nextSlotButton.queue_free()
         else:
             existingSlotButtons.set(nextSlotButton.data.sid, nextSlotButton)
-            nextSlotButton.hydrate(SaveSlot.savesOnDisk[nextSlotButton.data.sid])
-    var saveSlots = SaveSlot.savesOnDisk.values()
+            nextSlotButton.hydrate(SaveManager.savesOnDisk[nextSlotButton.data.sid])
+    var saveSlots = SaveManager.savesOnDisk.values()
     for nextSaveSlot: SaveStats in saveSlots:
         if !existingSlotButtons.has(nextSaveSlot.sid):
             var nextButton = SaveSlotButtonScene.instantiate()

@@ -18,8 +18,8 @@ func _ready() -> void:
     SignalBus.game_saved.connect(on_game_saved)
     SignalBus.tutorial_started.connect(on_tutorial_started)
     SignalBus.new_run_started.connect(on_new_run_started)
-    SaveSlot.load_finished.connect(on_load_finished)
-    SaveSlot.save_finished.connect(on_save_finished)
+    SaveManager.load_finished.connect(on_load_finished)
+    SaveManager.save_finished.connect(on_save_finished)
     LevelManager.level_ready.connect(on_level_ready)
     # init state
     State.reinit()
@@ -45,28 +45,31 @@ func on_game_exited() -> void:
 
 func on_game_created() -> void:
     get_tree().paused = false
-    SaveSlot.create_game()
+    SaveManager.create_game()
     SignalBus.new_run_started.emit()
+    SignalBus.game_saved.emit()
     # debug
     #get_tree().paused = true
     #SignalBus.release_mouse.emit()
 
 func on_game_loaded(_saveID: int) -> void:
     get_tree().paused = false
-    SaveSlot.load_game(_saveID)
+    SaveManager.load_game(_saveID)
 
 func on_load_finished() -> void:
-    State.rng.seed = SaveSlot.save.runs[SaveSlot.save.runs.size()-1].runSeed
+    State.rng.seed = SaveManager.save.runs[SaveManager.save.runs.size()-1].runSeed
     LevelManager.load_game()
+    await LevelManager.level_ready
 
 func on_game_saved() -> void:
-    SaveSlot.save_game()
+    SaveManager.save_game()
 
 func on_save_finished() -> void:
     pass
 
 func on_tutorial_started() -> void:
     get_tree().paused = false
+    SaveManager.restart_tutorial()
     LevelManager.load_tutorial()
 
 func on_new_run_started(_nextSeed: int = -1) -> void:
@@ -75,7 +78,8 @@ func on_new_run_started(_nextSeed: int = -1) -> void:
         State.rng.seed = _nextSeed
     else:
         State.rng.randomize()
-    SaveSlot.start_new_run(State.rng.seed)
+    SaveManager.create_run_in_save(State.rng.seed)
+    SaveManager.create_container_in_save()
     LevelManager.start_new_run()
 
 func on_level_ready() -> void:

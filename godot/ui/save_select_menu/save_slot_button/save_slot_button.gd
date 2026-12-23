@@ -20,7 +20,7 @@ func _ready() -> void:
 func hydrate(_data: SaveStats):
     data = _data
     saveNameLabel.text = _data.customName
-    if !Utils.is_version_valid(SaveSlot.oldestCompatibleSaveVersion, _data.gameVersion):
+    if !Utils.is_version_valid(SaveManager.oldestCompatibleSaveVersion, _data.gameVersion):
         oldVersionColorRect.show()
         disabled = true
     saveScoreLabel.text = "Score: " + str(_data.totalScore)
@@ -35,6 +35,6 @@ func on_save_slot_pressed() -> void:
     SignalBus.game_loaded.emit(data.sid)
 
 func on_erase_save_pressed() -> void:
-    SaveSlot.erase_slot(data.sid)
-    SaveSlot.load_stats_for_saves_on_disk()
+    SaveManager.erase_slot(data.sid)
+    SaveManager.load_stats_for_saves_on_disk()
     queue_free()

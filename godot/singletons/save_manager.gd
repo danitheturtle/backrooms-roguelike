@@ -14,14 +14,21 @@ func slot_name(_save: SaveStats) -> String:
     return _save.customName.replace(" ", "_") + "-" + str(_save.sid)
 func slot_folder_path(_save: SaveStats) -> String:
     return savesRootPath + "/" + slot_name(_save)
-func slot_save_stats_path(_save: SaveStats) -> String:
+func slot_stats_path(_save: SaveStats) -> String:
     return slot_folder_path(_save) + "/" + statsFileName
 func slot_save_path(_save: SaveStats) -> String:
     return slot_folder_path(_save) + "/" + saveFileName
+func slot_run_path(_save: SaveStats, _runIndex: int) -> String:
+    return slot_folder_path(_save) + "/run-" + str(_runIndex)
+func slot_raw_photo_path(_save: SaveStats) -> String:
+    return slot_folder_path(_save) + "/raw"
+func slot_next_photo_path(_save: SaveStats, _photoID: int) -> String:
+    return slot_raw_photo_path(_save) + "/" + str(_photoID)
 
 var inMemoryMode: bool
 var savesOnDisk: Dictionary[int, SaveStats]
 var save: Save
+var loadedPhotos: Dictionary[String, ImageTexture]
 
 func _init() -> void:
     inMemoryMode = false
@@ -37,6 +44,9 @@ func _init() -> void:
 
 func reinit() -> void:
     savesOnDisk = {}
+    for nextPhoto in loadedPhotos.values():
+        nextPhoto.free()
+    loadedPhotos = {}
     if inMemoryMode:
         save = Save.new()
 
@@ -52,39 +62,54 @@ func load_stats_for_saves_on_disk():
         var nextData: SaveStats = ResourceLoader.load(saveStatsPath, "Resource")
         savesOnDisk.set(nextSaveID, nextData)
 
-func first_empty_slot_id() -> int:
-    if inMemoryMode: return 1
-    var emptySlotID = 1
-    if SaveSlot.savesOnDisk.size() < emptySlotID: return emptySlotID
-    while SaveSlot.savesOnDisk.has(emptySlotID):
-        emptySlotID += 1
-    return emptySlotID
+func first_empty_id(_dictName: StringName) -> int:
+    var emptyID: int = 1
+    if self[_dictName].size() < emptyID: return emptyID
+    while self[_dictName].has(emptyID):
+        emptyID += 1
+    return emptyID
 
 func save_game() -> void:
     if inMemoryMode: return
     save.lastSavedTime = Time.get_unix_time_from_system()
     var nextSaveStats := save.get_save_stats()
     savesOnDisk.set(nextSaveStats.sid, nextSaveStats)
+    # ensure folder for save slot
     if not DirAccess.dir_exists_absolute(slot_folder_path(nextSaveStats)):
         var error = DirAccess.make_dir_absolute(slot_folder_path(nextSaveStats))
         if error != OK:
             push_warning("could not create save slot directory", error)
             inMemoryMode = true
             return
-    var saveError = ResourceSaver.save(nextSaveStats, slot_save_stats_path(nextSaveStats))
-    if saveError != OK:
-        push_warning("could not save game stats with id " + str(nextSaveStats.sid) + ":", saveError)
+    # save the stats
+    var saveStatsError = ResourceSaver.save(nextSaveStats, slot_stats_path(nextSaveStats))
+    if saveStatsError != OK:
+        push_warning("could not save game stats with id " + str(nextSaveStats.sid) + ":", saveStatsError)
         inMemoryMode = true
         return
-    saveError = ResourceSaver.save(save, slot_save_path(nextSaveStats))
+    # then save the full save resource
+    var saveError = ResourceSaver.save(save, slot_save_path(nextSaveStats))
     if saveError != OK:
         push_warning("could not save game with id " + str(nextSaveStats.sid) + ":", saveError)
         inMemoryMode = true
         return
+    # ensure folder for raw images
+    if not DirAccess.dir_exists_absolute(slot_raw_photo_path(nextSaveStats)):
+        var error = DirAccess.make_dir_absolute(slot_raw_photo_path(nextSaveStats))
+        if error != OK:
+            push_warning("could not create raw photo directory", error)
+            inMemoryMode = true
+            return
+    # persist photos that don't yet exist on disk
+    for nextPhotoPath: String in loadedPhotos.keys():
+        if ResourceLoader.exists(nextPhotoPath): continue
+        loadedPhotos[nextPhotoPath].get_image().save_png(nextPhotoPath)
     save_finished.emit()
 
 func create_game() -> void:
-    var nextSlotID: int = first_empty_slot_id()
+    var nextSlotID: int = 1
+    if !inMemoryMode:
+        nextSlotID = first_empty_id(&"savesOnDisk")
     # called because there might be stray save data on disk
     erase_slot(nextSlotID)
     reinit()
@@ -103,12 +128,30 @@ func load_game(_slotID: int) -> void:
         save = loadedSave
         load_finished.emit()
 
-func start_new_run(_nextSeed: int = -1) -> Run:
+func create_container_in_save() -> PhotoContainer:
+    # create photo container for start of run
+    var nextContainer = PhotoContainer.new()
+    save.containers.append(nextContainer)
+    save.activeContainerIndex = save.containers.size() - 1
+    return nextContainer
+
+func create_run_in_save(_nextSeed: int) -> Run:
     var nextRun: Run = Run.new()
     nextRun.runSeed = _nextSeed
     save.runs.append(nextRun)
-    save_game()
     return nextRun
+
+# delete tutorial folder and all contents, then re-create defaults
+func restart_tutorial() -> void:
+    pass
+
+func add_photo(_photo: Image, _meta: PhotoMetadata) -> void:
+    var currentSaveStats: SaveStats = savesOnDisk.get(save.sid)
+    var photoPath: String = slot_next_photo_path(currentSaveStats, save.nextPhotoID) + ".png"
+    var currentContainer: PhotoContainer = save.currentContainer
+    currentContainer.photosLeft -= 1
+    currentContainer.photos.set(photoPath, _meta)
+    loadedPhotos.set(photoPath, ImageTexture.create_from_image(_photo))
 
 func erase_slot(_slotID: int) -> void:
     if inMemoryMode: return

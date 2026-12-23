@@ -5,6 +5,10 @@ extends Resource
 @export var gameVersion: String = Const.GAME_VERSION
 @export var customName: String = "slot"
 @export var runs: Array[Run] = []
+@export var containers: Array[PhotoContainer] = []
+@export var activeContainerIndex: int = -1
+@export var savedPhotos: Dictionary[String,PhotoMetadata] = {}
+@export var photoCounter: int = 0
 @export var exitsFound: Array = []
 @export var playTime: float = 0.0
 @export var createdTime: float = 0.0
@@ -12,11 +16,25 @@ extends Resource
 
 var totalScore: int:
     get:
-        var scoreValue = 0
-        #for nextRun in runs:
-            #for nextEvent in nextRun.scoreEvents:
-                #scoreValue += nextEvent.value
+        var scoreValue: int = 0
+        for nextRun in runs:
+            scoreValue += nextRun.score
         return scoreValue
+
+var currentRun: Run:
+    get:
+        if runs.size() == 0: return null
+        return runs[runs.size() - 1]
+
+var currentContainer: PhotoContainer:
+    get:
+        if activeContainerIndex == -1: return null
+        return containers[activeContainerIndex]
+
+var nextPhotoID: int:
+    get:
+        photoCounter += 1
+        return photoCounter - 1
 
 func get_save_stats() -> SaveStats:
     var stats := SaveStats.new()

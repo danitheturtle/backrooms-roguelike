@@ -2,6 +2,7 @@ class_name Run
 extends Resource
 
 @export var runSeed: int = 0
-@export var photoPaths: Array[String] = []
-@export var photoTextures: Array[PortableCompressedTexture2D] = []
-@export var photoMetadata: Array[PhotoMetadata] = []
+@export var photos: Dictionary[String, PhotoMetadata]
+
+var score: int:
+    get: return 0

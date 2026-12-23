@@ -19,8 +19,8 @@ func _ready() -> void:
     on_goto_main_menu()
 
 func on_goto_main_menu() -> void:
-    SaveSlot.load_stats_for_saves_on_disk()
-    if SaveSlot.savesOnDisk.keys().size() > 0:
+    SaveManager.load_stats_for_saves_on_disk()
+    if SaveManager.savesOnDisk.keys().size() > 0:
         continueButton.show()
         loadGameButton.show()
     else:
@@ -29,16 +29,16 @@ func on_goto_main_menu() -> void:
 
 func on_continue_pressed() -> void:
     # go directly to latest save
-    SaveSlot.load_stats_for_saves_on_disk()
-    if SaveSlot.savesOnDisk.keys().size() > 0:
-        SignalBus.game_loaded.emit(SaveSlot.savesOnDisk.keys()[0])
+    SaveManager.load_stats_for_saves_on_disk()
+    if SaveManager.savesOnDisk.keys().size() > 0:
+        SignalBus.game_loaded.emit(SaveManager.savesOnDisk.keys()[0])
 
 func on_new_game_pressed() -> void:
-    SaveSlot.load_stats_for_saves_on_disk()
+    SaveManager.load_stats_for_saves_on_disk()
     SignalBus.game_created.emit()
 
 func on_load_game_pressed() -> void:
-    SaveSlot.load_stats_for_saves_on_disk()
+    SaveManager.load_stats_for_saves_on_disk()
     SignalBus.goto_save_select_menu.emit(Const.MenuType.MAIN)
 
 func on_tutorial_pressed() -> void:
