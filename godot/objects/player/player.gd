@@ -504,6 +504,8 @@ func handle_key_input(event: InputEvent ) -> void:
     elif (event.is_action_pressed(&"pause_game")):
         if b.photo.active:
             b.photo.stop_action()
+        elif b.debug.active:
+            b.debug.stop_action()
         else:
             SignalBus.game_paused.emit()
             SignalBus.goto_pause_menu.emit()
@@ -513,6 +515,11 @@ func handle_key_input(event: InputEvent ) -> void:
             skippedTutorialStart = true
             global_position = Vector3(17.25, 3.5, 68.0)
         eventHandled = true
+    elif (event.is_action_pressed(&"debug_menu")):
+        if b.debug.can_act():
+            b.debug.start_action()
+        elif b.debug.active:
+            b.debug.stop_action()
     moveDir = moveDir.normalized()
     moveDirLength = moveDir.length()
     # if the player just stopped moving and jump isn't held, stop trying to vault and fall to the floor instead

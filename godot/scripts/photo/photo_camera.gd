@@ -118,6 +118,7 @@ func decrement_fstop(_step: int) -> void:
 
 func get_photo_metadata() -> PhotoMetadata:
     var meta := PhotoMetadata.new()
+    meta.pid = SaveManager.save.nextPhotoID
     meta.objects = ["everyPhotoWorthTen"]
     meta.scores = [10]
     return meta

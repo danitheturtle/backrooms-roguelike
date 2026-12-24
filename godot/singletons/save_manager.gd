@@ -62,13 +62,6 @@ func load_stats_for_saves_on_disk():
         var nextData: SaveStats = ResourceLoader.load(saveStatsPath, "Resource")
         savesOnDisk.set(nextSaveID, nextData)
 
-func first_empty_id(_dictName: StringName) -> int:
-    var emptyID: int = 1
-    if self[_dictName].size() < emptyID: return emptyID
-    while self[_dictName].has(emptyID):
-        emptyID += 1
-    return emptyID
-
 func save_game() -> void:
     if inMemoryMode: return
     save.lastSavedTime = Time.get_unix_time_from_system()
@@ -109,7 +102,7 @@ func save_game() -> void:
 func create_game() -> void:
     var nextSlotID: int = 1
     if !inMemoryMode:
-        nextSlotID = first_empty_id(&"savesOnDisk")
+        nextSlotID = Utils.first_empty_id(savesOnDisk)
     # called because there might be stray save data on disk
     erase_slot(nextSlotID)
     reinit()
@@ -131,8 +124,9 @@ func load_game(_slotID: int) -> void:
 func create_container_in_save() -> PhotoContainer:
     # create photo container for start of run
     var nextContainer = PhotoContainer.new()
-    save.containers.append(nextContainer)
-    save.activeContainerIndex = save.containers.size() - 1
+    nextContainer.cid = Utils.first_empty_id(save.containers)
+    save.containers.set(nextContainer.cid, nextContainer)
+    save.activeContainerID = nextContainer.cid
     return nextContainer
 
 func create_run_in_save(_nextSeed: int) -> Run:
@@ -147,11 +141,18 @@ func restart_tutorial() -> void:
 
 func add_photo(_photo: Image, _meta: PhotoMetadata) -> void:
     var currentSaveStats: SaveStats = savesOnDisk.get(save.sid)
-    var photoPath: String = slot_next_photo_path(currentSaveStats, save.nextPhotoID) + ".png"
+    var photoPath: String = slot_next_photo_path(currentSaveStats, _meta.pid) + ".png"
     var currentContainer: PhotoContainer = save.currentContainer
     currentContainer.photosLeft -= 1
     currentContainer.photos.set(photoPath, _meta)
     loadedPhotos.set(photoPath, ImageTexture.create_from_image(_photo))
+
+func load_container_to_memory(_containerID: int) -> void:
+    var containerToLoad = save.containers[_containerID]
+    for nextPhotoPath: String in containerToLoad.photos.keys():
+        if loadedPhotos.has(nextPhotoPath): continue
+        var newImageTexture := ImageTexture.create_from_image(Image.load_from_file(nextPhotoPath))
+        loadedPhotos.set(nextPhotoPath, newImageTexture)
 
 func erase_slot(_slotID: int) -> void:
     if inMemoryMode: return

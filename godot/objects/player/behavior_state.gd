@@ -15,6 +15,7 @@ var look: LookBehavior
 var move: MoveBehavior
 var shimmy: ShimmyBehavior
 var gravity: GravityBehavior
+var photo: PhotoBehavior
 var stairstep: StairstepBehavior
 var rope: RopeBehavior
 
@@ -28,8 +29,8 @@ var drag: DragBehavior # holdable
 var unstuck: UnstuckBehavior
 
 ## Non-physics behaviors
-var photo: PhotoBehavior
 var flashlight: FlashlightBehavior
+var debug: DebugBehavior
 
 func _init(_player: Player) -> void:
     stand = StandBehavior.new(_player)
@@ -55,6 +56,7 @@ func _init(_player: Player) -> void:
     unstuck = UnstuckBehavior.new(_player)
     photo = PhotoBehavior.new(_player)
     flashlight = FlashlightBehavior.new(_player)
+    debug = DebugBehavior.new(_player)
 
 ## all behaviors in update order
 func all() -> Array[PlayerBehavior]:
@@ -63,7 +65,7 @@ func all() -> Array[PlayerBehavior]:
         vault, jump, # call order dependant; vaulting prevents jump
         climb, sprint, look, move, shimmy, gravity, rope, photo, stairstep, # velocity modifying behaviors
         shove, target, throw, grab, rotate, drag, unstuck, # velocity inheriting behaviors
-        flashlight # non-physics behaviors
+        flashlight, debug # non-physics behaviors
     ]
 
 func subset(_subset: Array[StringName]) -> Array[PlayerBehavior]:

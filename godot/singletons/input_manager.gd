@@ -66,7 +66,7 @@ func _input(event: InputEvent) -> void:
         take_screenshot()
         eventHandled = true
     # cursor capture. lets player get mouse back to interact with UI
-    elif (event.is_action_pressed(&"capture_mouse") && !mouseCaptured && !get_tree().paused):
+    elif (event.is_action_pressed(&"capture_mouse") && !State.player.behaviors.debug.active && !mouseCaptured && !get_tree().paused):
         SignalBus.capture_mouse.emit()
         eventHandled = true
     elif (event.is_action_pressed(&"toggle_mouse")):

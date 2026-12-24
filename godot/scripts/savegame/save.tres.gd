@@ -5,9 +5,12 @@ extends Resource
 @export var gameVersion: String = Const.GAME_VERSION
 @export var customName: String = "slot"
 @export var runs: Array[Run] = []
-@export var containers: Array[PhotoContainer] = []
-@export var activeContainerIndex: int = -1
+## dictionary of photo containers used in the savegame - either film canisters or sd cards
+@export var containers: Dictionary[int,PhotoContainer] = {}
+@export var activeContainerID: int = -1
+## photos the player has chosen to save but not use for run scoring. part of other game systems
 @export var savedPhotos: Dictionary[String,PhotoMetadata] = {}
+## per-save unique ID incrementor for photos
 @export var photoCounter: int = 0
 @export var exitsFound: Array = []
 @export var playTime: float = 0.0
@@ -28,13 +31,13 @@ var currentRun: Run:
 
 var currentContainer: PhotoContainer:
     get:
-        if activeContainerIndex == -1: return null
-        return containers[activeContainerIndex]
+        if activeContainerID == -1: return null
+        return containers[activeContainerID]
 
 var nextPhotoID: int:
     get:
         photoCounter += 1
-        return photoCounter - 1
+        return photoCounter
 
 func get_save_stats() -> SaveStats:
     var stats := SaveStats.new()

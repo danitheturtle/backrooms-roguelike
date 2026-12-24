@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cepclfu3fgjun"]
+
+[ext_resource type="Script" uid="uid://h8desx8guc8h" path="res://ui/overlay_menu/overlays/debug/debug_overlay.gd" id="1_t6q7o"]
+[ext_resource type="PackedScene" uid="uid://dugfxloiqxrlg" path="res://ui/overlay_menu/overlays/debug/photo_container_foldable.tscn" id="2_au0na"]
+
+[node name="DebugOverlay" type="MarginContainer" unique_id=608410590 node_paths=PackedStringArray("foldablesWrapper")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+script = ExtResource("1_t6q7o")
+photoContainerFoldableScene = ExtResource("2_au0na")
+foldablesWrapper = NodePath("TabContainer/PhotoContainers/VBoxFoldableWrapper")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=992130670]
+layout_mode = 2
+current_tab = 1
+
+[node name="Cheats" type="PanelContainer" parent="TabContainer" unique_id=2010437124]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Button" type="Button" parent="TabContainer/Cheats" unique_id=1796907478]
+layout_mode = 2
+text = "+10 Rope"
+
+[node name="PhotoContainers" type="PanelContainer" parent="TabContainer" unique_id=1917558289]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxFoldableWrapper" type="VBoxContainer" parent="TabContainer/PhotoContainers" unique_id=1778441601]
+layout_mode = 2

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dugfxloiqxrlg"]
+
+[ext_resource type="Script" uid="uid://bims1f26c5g6g" path="res://ui/overlay_menu/overlays/debug/photo_container_foldable.gd" id="1_odio5"]
+
+[node name="PhotoContainer" type="FoldableContainer" unique_id=165802287 node_paths=PackedStringArray("wrapper")]
+script = ExtResource("1_odio5")
+wrapper = NodePath("HFlowContainer")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=856461705]
+layout_mode = 2
